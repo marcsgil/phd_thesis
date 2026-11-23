@@ -23,6 +23,8 @@
 
 \newtheorem{alg}{Algorithm}
 \newtheorem{exe}{Exercise}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
 
 \title{PhD Thesis}
 \author{M. Gil de Oliveira}
@@ -30,15 +32,13 @@
 
 \begin{document}
 
+\hypersetup{pageanchor=false}
 \maketitle
+\hypersetup{pageanchor=true}
 
-\chapter{Wave Optics}
+\chapter{Paraxial Systems}
 
-\section{Propagation in free space}
-
-Although we aim to study the propagation of light in turbulent media, it is important to first understand how light propagates in free space. This will provide us with a solid foundation for understanding the effects of turbulence on light propagation.
-
-\subsection{The paraxial wave equation}
+\section{The paraxial wave equation}
 
 Our starting point will be the wave equation for the electric field, which is derived from Maxwell's equations. In free space, the wave equation can be expressed as
 \begin{equation}
@@ -51,11 +51,11 @@ A well known class of solutions are the plane waves $E(\mathbf{r}, t) = E_0 e^{i
 
 Nonetheless, this class of solutions is nonphysical, as the electric field is not localized in space and contains an infinite amount of energy. A more physically relevant solution can be obtained by considering a field of the form
 \begin{equation}
-    E(\mathbf{r}, t) = u(\mathbf{r}) e^{i(kz - \omega t)},
+    E(\mathbf{r}, t) = \psi(\mathbf{r}) e^{i(kz - \omega t)},
 \end{equation}
-where $u(\mathbf{r})$ is a complex function describing an envelope that modulates the plane wave. By substituting this expression into the wave equation \eqref{eq:wave equation}, we obtain
+where $\psi(\mathbf{r})$ is a complex function describing an envelope that modulates the plane wave. By substituting this expression into the wave equation \eqref{eq:wave equation}, we obtain
 \begin{equation}
-    \nabla^2 u + 2ik \partial_z u= 0.
+    \nabla^2 \psi + 2ik \partial_z \psi= 0.
 \end{equation}
 
 \begin{figure}[h]
@@ -65,324 +65,1220 @@ where $u(\mathbf{r})$ is a complex function describing an envelope that modulate
     \label{fig: paraxial beam}
 \end{figure}
 
-The typical envelope of a laser beam is shown in Fig. \ref{fig: paraxial beam}. The envelope $u(\mathbf{r})$ varies slowly along the $z$ direction. More precisely, the variation of $u$ in the $z$ is much smaller than the scale of variation defined by the wave number $k$. Therefore, we will assume that $\partial_z^2 u \ll k \partial_z u$, which allows us to neglect the second derivative with respect to $z$ in the wave equation. This leads us to the paraxial wave equation
+The typical envelope of a laser beam is shown in Fig. \ref{fig: paraxial beam}. The envelope $\psi(\mathbf{r})$ varies slowly along the $z$ direction. More precisely, the variation of $\psi$ along $z$ is much smaller than the scale of variation defined by the wave number $k$. Therefore, we will assume that $\partial_z^2 \psi \ll k \partial_z \psi$, which allows us to neglect the second derivative with respect to $z$ in the wave equation. This leads us to the paraxial wave equation
 \begin{equation}
 \label{eq:paraxial}
-    \nabla^2_T u + 2ik \partial_z u = 0,
+    \nabla^2 \psi + 2ik \partial_z \psi = 0,
 \end{equation}
-where $\nabla^2_T$ is the Laplacian operator restricted to the transverse plane, i.e., $\nabla^2_T = \partial_x^2 + \partial_y^2$.
+where $\nabla^2$ now acts only on the transverse coordinates, i.e., $\nabla^2 = \partial_x^2 + \partial_y^2$.
 
-\subsection{Solution of the paraxial wave equation}
+\section{Operator Method}
 
-The paraxial wave equation \eqref{eq:paraxial} is a partial differential equation that describes the propagation of light beams in the paraxial approximation. We want to find a solution for this equation, which will allow us to understand how light propagates in free space. In particular, we want to find a solution for the electric field envelope $u(x,y,z)$ given an initial condition $u(x,y,0)$ at $z=0$.
-
-As it the equation is, the most straightforward way to solve it is to use the Fourier transform. Let us then define the Fourier transform of $u(x,y,z)$ as
+There are many possible methods to solve \eqref{eq:paraxial}, each one suited for a particular application. Our first approach will borrow the operator method applied in quantum mechanics. As the equation is symmetric with respect to $x$ and $y$, we may search solutions in terms of separation of variables $\psi(x, y, z) = \psi_x(x, z) \psi_y(y, z)$. This yields an equation
 \begin{equation}
-\label{eq:fourier_transform}
-    \tilde{u}(k_x, k_y,z) = \int_{\mathbb{R}^2} dx dy \ e^{-i(k_x x + k_y y)} u(x,y,z),
+\label{eq:paraxial_1d}
+    \partial_x^2 \psi_x + 2ik \partial_z \psi_x = 0,
 \end{equation}
-which can be inverted as
+with an equivalent one for $y$. We will therefore start working with this simpler version. Once we are ready to study 2D effects, like angular momentum, we will turn back to the full equation. In what follows, we will drop the $x$ subscript from \eqref{eq:paraxial_1d}.
+
+At each plane, we regard the transverse envelope $\psi_z=\psi(\cdot,z)$ as a vector in $L^2(\mathbb{R})$, the space of square-integrable functions. Its inner product is
 \begin{equation}
-\label{eq:inverse_fourier_transform}
-    u(x,y,z) = \frac{1}{(2\pi)^2} \int_{\mathbb{R}^2} dk_x dk_y \ e^{i(k_x x + k_y y)} \tilde{u}(k_x, k_y,z).
+    \langle \phi,\psi\rangle
+    =\int_{\mathbb{R}}\phi(x)^*\psi(x)\,dx.
 \end{equation}
-Substituting this expression into the paraxial wave equation \eqref{eq:paraxial}, we obtain
+We normalize the input envelope so that $\langle\psi_0,\psi_0\rangle=1$, where $\psi_0=\psi(\cdot,0)$. For a normalized state $\psi$, the expectation of an operator $\hat{O}$ is $\langle\psi,\hat{O}\psi\rangle$, whenever it is defined.
+
+We then define the linear operators $\hat{x}$ and $\hat{p}$ that act on these vectors as $\hat{x} \psi(x) = x \psi(x)$ and $\hat{p}\psi(x) = -i \lambdabar \partial_x \psi(x)$, where $\lambdabar = k^{-1}$ is the inverse wavenumber. These operators satisfy the standard commutation relation $\comm{\hat{x}}{\hat{p}} = i \lambdabar \hat{I}$, where $\hat{I}$ is the identity operator.
+
+We can then write
 \begin{equation}
-    \left( -k_x^2 - k_y^2 + 2ik \partial_z \right) \tilde{u}(k_x, k_y,z) = 0.
+    i \lambdabar \partial_z \psi = \hat{H} \psi, \ \ \ \hat{H} = \frac{\hat{p}^2}{2}
 \end{equation}
-This is a simple ordinary differential equation in $z$ for each fixed pair $(k_x, k_y)$. The solution can be written as
+which has a solution
 \begin{equation}
-\label{eq:solution_paraxial_fourier}
-    \tilde{u}(k_x, k_y,z) = \tilde{u}(k_x, k_y,0) e^{-i(k_x^2 + k_y^2)z/2k}.
+    \psi_z=\hat{U}_z\psi_0,
+    \qquad \hat{U}_z=\exp\left(-\frac{iz\hat{H}}{\lambdabar}\right).
 \end{equation}
-
-This provides a step-by-step algorithm for solving the paraxial wave equation:
-\begin{alg}[Angular spectrum method]
-\leavevmode
-\begin{enumerate}
-    \item Compute the Fourier transform $\tilde{u}(k_x, k_y,0)$ of the initial condition $u(x,y,0)$ using \eqref{eq:fourier_transform}.
-    \item For each pair $(k_x, k_y)$, compute the solution $\tilde{u}(k_x, k_y,z)$ using the formula \eqref{eq:solution_paraxial_fourier}.
-    \item Finally, compute the inverse Fourier transform to obtain the solution $u(x,y,z)$.
-\end{enumerate}
-\end{alg}
-
-This is the angular spectrum method, which is a powerful technique for solving the paraxial wave equation. It allows us to compute the solution in the Fourier domain, where the equation becomes much simpler to solve. This is the basis for the method we will use to numerically simulate the propagation of light in turbulent media.
-
-An equivalent way to express the solution of the paraxial equation, that is more simple from the analytical point of view, is obtained by substituting the expression \eqref{eq:solution_paraxial_fourier} into the inverse Fourier transform \eqref{eq:inverse_fourier_transform} and applying the convolution theorem. \footnote{This theorem states that the Fourier transform of convolution is the product of the Fourier transforms.} This leads to the following expression for the solution:
+The propagator is unitary, so $\psi_z$ remains normalized. In the Schrödinger picture, the expectation of a fixed operator $\hat{O}$ at plane $z$ is computed using the propagated state. By the definition of the adjoint,
 \begin{equation}
-\label{eq:fresnel_diffraction}
-    u(x,y,z) = \frac{k}{2\pi i z} \int_{\mathbb{R}^2} dx^\prime dy^\prime u(x^\prime,y^\prime,0) e^{ik\left[ (x-x^\prime)^2 + (y-y^\prime)^2 \right] / 2z}.
+    \langle\psi_z,\hat{O}\psi_z\rangle
+    =\langle\hat{U}_z\psi_0,\hat{O}\hat{U}_z\psi_0\rangle
+    =\langle\psi_0,\hat{U}_z^\dagger\hat{O}\hat{U}_z\psi_0\rangle.
+\end{equation}
+The last expression gives the Heisenberg picture. We keep the state at the input plane and assign the propagation dependence to the operator
+\begin{equation}
+    \hat{O}(z)=\hat{U}_z^\dagger\hat{O}\hat{U}_z.
+\end{equation}
+In the following, $\expval{\hat{O}(z)}$ denotes $\langle\psi_0,\hat{O}(z)\psi_0\rangle$.
+Differentiating with respect to $z$ gives the Heisenberg equation
+\begin{equation}
+    \frac{d\hat{O}(z)}{dz}
+    =\frac{i}{\lambdabar}\comm{\hat{H}}{\hat{O}(z)},
+\end{equation}
+where $\hat{H}$ is independent of $z$ and commutes with $\hat{U}_z$.
+
+For free propagation, $\hat{H}=\hat{p}^2/2$. The canonical commutation relation gives $\comm{\hat{H}}{\hat{x}}=-i\lambdabar\hat{p}$ and $\comm{\hat{H}}{\hat{p}}=0$. Conjugating these commutators by $\hat{U}_z$ gives
+\begin{equation}
+    \frac{d\hat{x}(z)}{dz}=\hat{p}(z),
+    \qquad
+    \frac{d\hat{p}(z)}{dz}=0.
+\end{equation}
+Integrating from the input plane, we obtain
+\begin{equation}
+    \hat{x}(z)=\hat{x}(0)+z\hat{p}(0),
+    \qquad
+    \hat{p}(z)=\hat{p}(0).
 \end{equation}
 
-This is the so-called Fresnel diffraction integral \cite{goodman2017introduction, schmidt2010numerical}.
+We can write the two solutions together as
+\begin{equation}
+    \begin{pmatrix}\hat{x}(z)\\\hat{p}(z)\end{pmatrix}
+    =\mathbf{FP}_z\begin{pmatrix}\hat{x}(0)\\\hat{p}(0)\end{pmatrix},
+    \qquad
+    \mathbf{FP}_z=\begin{pmatrix}1&z\\0&1\end{pmatrix}.
+\end{equation}
+This is the free-space ray matrix. It already determines the trajectory of the beam centroid. The expectation of position can be written in either picture as
+\begin{equation}
+    \expval{\hat{x}(z)}
+    =\int_{\mathbb{R}} x\,|\psi(x,z)|^2\,dx
+    =\expval{\hat{x}(0)}+z\expval{\hat{p}(0)}.
+\end{equation}
+The integral is the centroid of the normalized transverse intensity at plane $z$. On the right, $\expval{\hat{x}(0)}$ is its value at the input plane. We can set it to zero by placing the transverse origin at that centroid. The second term describes the transverse displacement during propagation. Since $\expval{\hat{p}(z)}=\expval{\hat{p}(0)}$, the mean transverse momentum is the constant slope of the centroid trajectory. In the paraxial approximation, we can set this slope to zero by rotating the $z$ axis to follow that trajectory.
 
-\begin{exe}
-    Apply the Fresnel diffraction integral to solve the paraxial wave equation for the initial condition
+In these coordinates, both first moments vanish throughout free propagation. To describe how the beam spreads about its centroid, we turn to the second moments.
+
+\subsection{Second moments and the beam waist}
+
+Define the centered position and momentum operators at plane $z$ by
+\begin{equation}
+    \Delta\hat{x}(z)=\hat{x}(z)-\expval{\hat{x}(z)}\hat{I},
+    \qquad
+    \Delta\hat{p}(z)=\hat{p}(z)-\expval{\hat{p}(z)}\hat{I}.
+\end{equation}
+Their squared expectations give the variances
+$\Delta x_z^2=\expval{(\Delta\hat{x}(z))^2}$ and
+$\Delta p_z^2=\expval{(\Delta\hat{p}(z))^2}$.
+Subtracting the first-moment equations from the operator equations gives
+\begin{equation}
+    \Delta\hat{x}(z)=\Delta\hat{x}(0)+z\Delta\hat{p}(0),
+    \qquad
+    \Delta\hat{p}(z)=\Delta\hat{p}(0).
+\end{equation}
+Squaring the centered position operator and taking the expectation gives
+\begin{equation}
+    \Delta x_z^2
+    =\Delta x_0^2
+    +z\expval{\acomm{\Delta\hat{x}(0)}{\Delta\hat{p}(0)}}
+    +z^2\Delta p_0^2.
+\end{equation}
+
+Completing the square gives the waist position $z_0$ and the position variance there:
+\begin{equation}
+    z_0=-\frac{\expval{\acomm{\Delta\hat{x}(0)}{\Delta\hat{p}(0)}}}{2\Delta p_0^2},
+    \qquad
+    \Delta x_{z_0}^2=\Delta x_0^2-z_0^2\Delta p_0^2.
+\end{equation}
+Here the subscript $0$ refers to the input plane and $z_0$ to the waist plane. The width law is therefore
+\begin{equation}
+    \boxed{\Delta x_z^2=\Delta x_{z_0}^2+\Delta p_0^2(z-z_0)^2.}
+\end{equation}
+The coefficient of the linear term determines whether the beam is initially spreading or narrowing. A positive coefficient puts the waist upstream of the input plane, and a negative one puts it downstream.
+
+This law explains the shape sketched in Fig.~\ref{fig: paraxial beam}. The root-mean-square width is smallest at the waist and grows approximately linearly with distance from it far away. This illustrates the power of the operator method. The operator evolution is independent of the initial state, so the same width law follows for any normalized input envelope with finite position and momentum variances. The input moments determine the entire width evolution in free space without requiring us to solve for the propagated field. Even if the transverse intensity changes shape, its root-mean-square width follows this law.
+
+Far from the waist, $\Delta x_z/|z-z_0|$ approaches $\Delta p_0$, so the momentum variance sets the asymptotic rate of spreading. For a given waist width $\Delta x_{z_0}$, how small can we make this divergence?
+
+\section{Uncertainty principles}
+
+The waist width measures how tightly the field is confined in position, while the divergence measures how narrowly its transverse momentum is distributed. Both are properties of the same field. The position and momentum operators satisfy $\comm{\hat{x}}{\hat{p}}=i\lambdabar\hat{I}$, and this commutator sets a lower bound on how small their spreads can be simultaneously. We can therefore pose the diffraction problem as an uncertainty problem: for a prescribed position variance at the waist, what momentum variance is allowed, and which fields attain the lower bound?
+
+\begin{prop}[Schwarz inequality for operator moments]
+    Let $A$ and $B$ be self-adjoint operators and $\ket{\psi}$ be a normalized state in $D(A^2) \cap D(B^2) \cap D(AB) \cap D(BA)$. Then
     \begin{equation}
-        u(x,y,0) = e^{-(x^2+y^2)/w^2},
+        \expval{A^2} \expval{B^2} \ge \abs{\expval{AB}}^2
+        = \frac{1}{4}\left(\abs{\expval{\acomm{A}{B}}}^2 + \abs{\expval{\comm{A}{B}}}^2\right).
     \end{equation}
-    where $w$ is a constant that defines the width of the beam (waist). 
-\end{exe}
+    The bound is saturated if and only if $A\ket{\psi}$ and $B\ket{\psi}$ are linearly dependent. If $B\ket{\psi} \ne 0$, this is equivalent to
+    \begin{equation}
+        (A - \alpha B)\ket{\psi} = 0
+    \end{equation}
+    for some $\alpha \in \mathbb{C}$. If $B\ket{\psi}=0$, the bound is always saturated, regardless of $A\ket{\psi}$.
+\end{prop}
 
-The Fresnel diffraction formula can be simplified when the distance $z$ is sufficiently large. In fact, assume that our initial condition $u(x,y,0)$ is mostly localized in a disk of radius $w$ around the origin, i.e., $u(x,y,0) \approx 0$ for $x^2+y^2 > w^2$. Then, when $z \gg kw^2/2$, the term $k[(x^\prime)^2 + (y^\prime)^2] / 2z$ in the exponent of \eqref{eq:fresnel_diffraction} does not contribute to the integral, and we can approximate the Fresnel diffraction integral as
+\begin{proof}
+    Applying the Cauchy--Schwarz inequality to $A\ket{\psi}$ and $B\ket{\psi}$ gives
+    \begin{equation}
+        \abs{\expval{AB}}^2
+        = \abs{\langle A\psi \mid B\psi\rangle}^2
+        \le \norm{A\ket{\psi}}^2 \norm{B\ket{\psi}}^2
+        = \expval{A^2}\expval{B^2},
+    \end{equation}
+    with equality precisely when the two vectors are linearly dependent. When $B\ket{\psi}\ne 0$, linear dependence means that $A\ket{\psi}=\alpha B\ket{\psi}$ for some $\alpha\in\mathbb{C}$. When $B\ket{\psi}=0$, both sides of the inequality vanish, so equality holds even if $A\ket{\psi}\ne 0$; in that case, no finite $\alpha$ can satisfy $A\ket{\psi}=\alpha B\ket{\psi}$. Furthermore,
+    \begin{equation}
+        \expval{AB} = \frac{1}{2}\expval{\acomm{A}{B}} + \frac{1}{2}\expval{\comm{A}{B}}.
+    \end{equation}
+    Since $\expval{BA}=\expval{AB}^*$, the anticommutator expectation is real and the commutator expectation is purely imaginary. Taking the squared modulus therefore gives the stated identity.
+\end{proof}
+
+\begin{cor}[Schr\"odinger--Robertson uncertainty relation]
+    Let $a$ and $b$ be self-adjoint operators and $\ket{\psi}$ be a normalized state in $D(a^2) \cap D(b^2) \cap D(ab) \cap D(ba)$. Define the centered operators
+    \begin{equation}
+        A = a - \expval{a}I, \qquad B = b - \expval{b}I,
+    \end{equation}
+    and the variances $(\Delta a)^2=\expval{A^2}$ and $(\Delta b)^2=\expval{B^2}$. Then
+    \begin{equation}
+        (\Delta a)^2(\Delta b)^2
+        \ge \frac{1}{4}\abs{\expval{\comm{a}{b}}}^2
+        + \frac{1}{4}\abs{\expval{\acomm{a}{b}} - 2\expval{a}\expval{b}}^2.
+    \end{equation}
+    Equality holds if and only if $A\ket{\psi}$ and $B\ket{\psi}$ are linearly dependent. In particular, if $B\ket{\psi}\ne 0$, equality holds precisely when $A\ket{\psi}=\alpha B\ket{\psi}$ for some $\alpha\in\mathbb{C}$; if $B\ket{\psi}=0$, equality holds automatically.
+\end{cor}
+
+\begin{proof}
+    Apply the preceding proposition to $A$ and $B$, noting that
+    \begin{equation}
+        \comm{A}{B}=\comm{a}{b}, \qquad
+        \expval{\acomm{A}{B}}=\expval{\acomm{a}{b}}-2\expval{a}\expval{b}.
+    \end{equation}
+    The equality condition follows from the same proposition.
+\end{proof}
+
+\subsection{Beam quality factor}
+
+Keeping only the commutator term in the Schr\"odinger--Robertson inequality gives the Robertson uncertainty relation,
 \begin{equation}
-    u(x,y,z) \approx \frac{k e^{ik\left( x^2 + y^2 \right) / 2z}}{2\pi i z} \int_{\mathbb{R}^2} dx^\prime dy^\prime u(x^\prime,y^\prime,0) e^{ik\left( xx^\prime + yy^\prime \right) / z}.
+    \expval{A^2}\expval{B^2}
+    \ge \frac{1}{4}\abs{\expval{\comm{a}{b}}}^2,
 \end{equation}
-This is known as the Fraunhofer diffraction integral, and it describes the far-field propagation of light. We can then see that, within the Fraunhofer approximation, the propagation of light can be understood as a Fourier transform of the initial condition $u(x,y,0)$, modulated by a quadratic phase factor that depends on the distance $z$.
-
-\subsection{Analogy with quantum mechanics}
-
-The paraxial wave equation \eqref{eq:paraxial} is analogous to the Schrödinger equation in quantum mechanics
+where $A$ and $B$ are the centered operators defined above. For position and transverse momentum, this is the Heisenberg uncertainty inequality,
 \begin{equation}
-    i \partial_t \psi(x, y, t) = -\frac{\hbar^2}{2m} \nabla^2 \psi(x, y, t),
+    \expval{(\Delta\hat{x}(z))^2}\expval{(\Delta\hat{p}(z))^2}
+    \ge \frac{\lambdabar^2}{4}.
 \end{equation}
-which describes the evolution of a free particle with wave function $\psi(x, y, t)$ in a two-dimensional space. The analogy is particularly useful because it allows us to use the same mathematical techniques to solve both equations. In fact, the angular spectrum method can be seen as a Fourier transform method for solving the Schrödinger equation, where the wave function $\psi$ plays the role of the electric field envelope $u$.
+At the waist, the derivative of $\expval{(\Delta\hat{x}(z))^2}$ vanishes. By the free-propagation equations, this derivative is $\expval{\acomm{\Delta\hat{x}(z)}{\Delta\hat{p}(z)}}$, so the anticommutator term in the stronger inequality vanishes there.
 
-If we assume that our wave propagates through a medium with a space-dependent refractive index $n(x,y)$, the paraxial wave equation becomes may be approximated as
+We define the beam quality factor for this transverse direction by
 \begin{equation}
-    \nabla^2_T u + 2ik \partial_z u + k^2(n^2 - 1) u = 0,
+    M^2=\frac{2}{\lambdabar}
+    \sqrt{\expval{(\Delta\hat{x}(z_0))^2}
+          \expval{(\Delta\hat{p}(0))^2}}
+    \ge 1.
 \end{equation}
-which is analogous to the Schrödinger equation with a potential, i.e.,
+The square roots of these two expectations give the RMS waist width and the RMS divergence, respectively. Thus $M^2$ is the ratio of the actual divergence to the minimum divergence for the same waist width. Equivalently, the momentum variance that controls the width law is
 \begin{equation}
-    i \partial_t \psi(x, y, t) = \left( -\frac{\hbar^2}{2m} \nabla^2 + V(x,y) \right) \psi(x, y, t).
+    \expval{(\Delta\hat{p}(0))^2}
+    =\frac{M^4\lambdabar^2}{4\expval{(\Delta\hat{x}(z_0))^2}}.
 \end{equation}
-This is what happens, for example, inside a waveguide, with the refractive index $n(x,y)$ being responsible for confining the light to a specific region of space, just like a potential well confines a quantum particle.
+Can a beam attain $M^2=1$? To answer this, we determine which states saturate the uncertainty relation.
 
-This analogy can also be extended to understand the imaging properties of lenses \cite{Stoler:81}.
+\section{Minimum uncertainty states for position and momentum}
 
-\section{Quadratic Hamiltonians}
+We seek the states that saturate the position--momentum uncertainty relation at a fixed plane. We suppress the plane argument on the operators and write $x_0=\expval{\hat{x}}$ and $p_0=\expval{\hat{p}}$ for the means at that plane. With the centered operators $\Delta\hat{x}$ and $\Delta\hat{p}$ introduced above, the covariance is $C_{xp}=\tfrac{1}{2}\expval{\acomm{\Delta\hat{x}}{\Delta\hat{p}}}$.
+The Schr\"odinger--Robertson relation becomes
+\begin{equation}
+    \expval{(\Delta\hat{x})^2}\expval{(\Delta\hat{p})^2} \ge \frac{\lambdabar^2}{4}+C_{xp}^2.
+\end{equation}
+A normalized state saturates this bound precisely when
+\begin{equation}
+    \Delta\hat{x}\ket{\psi}=\alpha\Delta\hat{p}\ket{\psi}.
+\end{equation}
+Here $\Delta\hat{p}\ket{\psi}$ cannot vanish: a momentum eigenfunction on the full real line is not square-integrable. Likewise, $\alpha=0$ would require a normalizable position eigenstate and is excluded. In the position representation, $u(x)=\braket{x|\psi}$ therefore satisfies
+\begin{equation}
+    (x-x_0)u(x)=\alpha\left(-i\lambdabar\frac{d}{dx}-p_0\right)u(x),
+    \qquad
+    \frac{du}{dx}=\frac{i}{\lambdabar}\left(p_0+\frac{x-x_0}{\alpha}\right)u(x).
+\end{equation}
+Integrating gives a Gaussian with a possible quadratic phase. Writing $\alpha=\alpha_R+i\alpha_I$, its normalized form, up to a constant phase, is
+\begin{equation}
+    \label{eq:minimum_uncertainty_gaussian}
+    u_\alpha(x)=\left(\frac{-\alpha_I}{\pi\lambdabar|\alpha|^2}\right)^{1/4}
+    \exp\left[\frac{ip_0(x-x_0)}{\lambdabar}
+    +\frac{i(x-x_0)^2}{2\lambdabar\alpha}\right],
+    \qquad \alpha_I<0.
+\end{equation}
+Indeed, the real part of the quadratic exponent is $\alpha_I(x-x_0)^2/(2\lambdabar|\alpha|^2)$, so normalizability requires $\alpha_I<0$. The Gaussian integral fixes the prefactor, and the resulting state has means $x_0$ and $p_0$.
 
-We consider hamiltonians of the form
+The equality condition gives the moments in terms of $\alpha$:
 \begin{equation}
-\hat{H} = \frac{1}{2} \sum_{j,k} h_{jk} \hat{\xi}_j \hat{\xi}_k
+    \expval{\Delta\hat{x}\,\Delta\hat{p}}=\alpha^*\expval{(\Delta\hat{p})^2}
+    =C_{xp}+\frac{i\lambdabar}{2},
+    \qquad
+    \expval{(\Delta\hat{x})^2}=|\alpha|^2\expval{(\Delta\hat{p})^2}.
 \end{equation}
-where $\boldsymbol{\hat{\xi}} = (\hat{x}_1, \ldots, \hat{x}_n, \hat{p}_1, \ldots, \hat{p}_n)$ is a vector of position and momentum operators ($\hat{p}_j = -i \lambdabar \partial_{x_j}$) satisfying the canonical commutation relations
+Consequently,
 \begin{equation}
-[\hat{\xi}_j, \hat{\xi}_k] = i \lambdabar \Omega_{jk}
+    \expval{(\Delta\hat{p})^2}=-\frac{\lambdabar}{2\alpha_I}, \qquad
+    \expval{(\Delta\hat{x})^2}=-\frac{\lambdabar|\alpha|^2}{2\alpha_I}, \qquad
+    C_{xp}=-\frac{\lambdabar\alpha_R}{2\alpha_I}.
 \end{equation}
-with
+Thus every state in \eqref{eq:minimum_uncertainty_gaussian} saturates the Schr\"odinger--Robertson relation, whereas the Heisenberg bound from the preceding subsection is saturated only when $\alpha_R=0$. In that case $\alpha=-iz_R$ with $z_R>0$. Its significance will become apparent when we consider free propagation. The normalized field is
 \begin{equation}
-\boldsymbol{\Omega} = \begin{pmatrix}0 & I_n \\ -I_n & 0 \end{pmatrix}
-\end{equation}
-being the symplectic form. Furthermore, $h_{jk}$ are the entries of a real symmetric matrix $\mathbf{h}$. Besides, $\lambdabar = \lambda/(2\pi) = 1/k$ is the reduced wavelength.
-
-A state $\ket{\psi}$ evolves according to the Schrödinger equation
-\begin{equation}
-    \label{eq:schrodinger_like_equation}
-i \lambdabar \frac{\partial}{\partial \eta} \ket{\psi(\eta)} = \hat{H} \ket{\psi(\eta)}
-\end{equation}
-where $\eta$ is an abstract evolution parameter. This has a solution
-\begin{equation}
-    \label{eq:schrodinger_like_solution}
-    \ket{\psi(\eta)} = \hat{U}(\eta) \ket{\psi(0)}
-\end{equation}
-where
-\begin{equation}\hat{U}_\eta = \exp\left(-\frac{i}{\lambdabar} \hat{H} \eta\right)\end{equation}
-is a unitary operator.
-
-In the Heisenberg picture, operators evolve according to
-\begin{equation}
-\frac{d\boldsymbol{\hat{\xi}}}{d\eta} = \frac{i}{\lambdabar} [\hat{H}, \boldsymbol{\hat{\xi}}] = \boldsymbol{\Omega} \mathbf{h} \boldsymbol{\hat{\xi}}
-\end{equation}
-which has the solution
-\begin{equation}
-    \label{eq:double_covering}
-\boldsymbol{\hat{\xi}}(\eta) = \hat{U}_\eta^\dagger \boldsymbol{\hat{\xi}}(0) \hat{U}_\eta  = \mathbf{S}(\eta) \boldsymbol{\hat{\xi}}(0)
-\end{equation}
-where
-\begin{equation}\mathbf{S}(\eta) = \exp(\boldsymbol{\Omega} \mathbf{h} \eta)\end{equation}
-is a symplectic matrix, i.e., it satisfies
-\begin{equation}\mathbf{S}\boldsymbol{\Omega} \mathbf{S}^T = \boldsymbol{\Omega}.\end{equation}
-
-These methods are based on \cite{Stoler:81,Nazarathy:82}
-
-\section{Free Propagation}
-
-The propagation of light within the paraxial approximation is governed by the paraxial wave equation
-\begin{equation}
-    2ik\partial_z u(\mathbf{r}, z) = -\partial_x^2 u(\mathbf{r}, z).
-\end{equation}
-
-This may be put in the form of equation \eqref{eq:schrodinger_like_equation} by identifying $\eta = z$, and
-\begin{equation}
-    \mathbf{h} = \begin{pmatrix}
-        0 & 0 \\
-        0 & 1
-    \end{pmatrix} .
-\end{equation}
-A direct computation shows that $(\boldsymbol{\Omega}\mathbf{h})^2 = \boldsymbol{0}$, so that $\mathbf{S}(z)$, which, in this case, we denote by $\mathbf{FP}_z$, is given by
-\begin{equation}
-    \mathbf{FP}_z = \boldsymbol{I} + \boldsymbol{\Omega}\mathbf{h} z = \begin{pmatrix}
-        1 & z \\
-        0 & 1
-    \end{pmatrix} .
-\end{equation}
-
-\section{Thin lens}
-
-A thin lens of focal length $f$ is described can be described as imposing a phase shift $u \mapsto u e^{-ikx^2/2f}$. Upon comparison with equation \eqref{eq:schrodinger_like_solution}, we see that this corresponds to the Hamiltonian
-\begin{equation}
-    \mathbf{h} = \begin{pmatrix}
-        1 & 0 \\
-        0 & 0
-    \end{pmatrix}
-\end{equation}
-with the parameter $\eta = 1/f$. A direct computation shows that $(\boldsymbol{\Omega}\mathbf{h})^2 = \boldsymbol{0}$, so that $\mathbf{S}(1/f)$, which, in this case, we denote by $\mathbf{L}_f$, is given by
-\begin{equation}
-    \mathbf{L}_f = \boldsymbol{I} + \boldsymbol{\Omega}\mathbf{h} / f = \begin{pmatrix}
-        1 & 0 \\
-        -1/f & 1
-    \end{pmatrix} .
-\end{equation}
-
-\section{Composition}
-
-The composition of optical elements is described by the matrix product of the corresponding symplectic matrices. For example, the propagation through a thin lens of focal length $f$ followed by a free propagation of length $z$ is described by
-\begin{equation}
-    \mathbf{FP}_z \mathbf{L}_f = \begin{pmatrix}
-        1 - z/f & z \\
-        -1/f & 1
-    \end{pmatrix} .
+    u_{-iz_R}(x)=(\pi\lambdabar z_R)^{-1/4}
+    \exp\left[-\frac{(x-x_0)^2}{2\lambdabar z_R}+\frac{ip_0(x-x_0)}{\lambdabar}\right].
 \end{equation}
 
-If we include another free propagation of length $z_1$ before the lens, we have
+This Gaussian has zero centered anticommutator expectation, so the plane considered here is its waist. It attains $M^2=1$.
+
+\subsection{Connection with the complex beam parameter}
+
+The parameter $\alpha$ also encodes the width and wavefront curvature of a Gaussian beam. To connect it with the usual complex beam parameter, define
 \begin{equation}
-    \mathbf{FP}_{z_2} \mathbf{L}_f \mathbf{FP}_{z_1} = \begin{pmatrix}
-        1 - z_2/f & z_1 + z_2 - z_1 z_2 / f \\
-        -1/f & 1 - z_1 / f
-    \end{pmatrix} .
+    q=\alpha^*.
+\end{equation}
+Then $\operatorname{Im}q>0$, and the quadratic factor in \eqref{eq:minimum_uncertainty_gaussian} is
+\begin{equation}
+    \exp\left[\frac{ik(x-x_0)^2}{2q^*}\right].
+\end{equation}
+Writing the same factor in terms of the field radius $w>0$ and wavefront radius of curvature $R$ as
+\begin{equation}
+    \exp\left[-\frac{(x-x_0)^2}{w^2}+\frac{ik(x-x_0)^2}{2R}\right]
+\end{equation}
+shows that
+\begin{equation}
+    \frac{1}{q^*}=\frac{1}{R}+\frac{2i}{kw^2}, \qquad
+    \frac{1}{q}=\frac{1}{R}-\frac{2i}{kw^2}.
+\end{equation}
+Here $w$ is the radius at which the field amplitude falls to $1/e$ of its central value, and $\expval{(\Delta\hat{x})^2}=w^2/4$. The conjugation in the field expression follows from our positive quadratic phase and the convention $\hat{p}=-i\lambdabar\partial_x$.
+
+Under free propagation, the centered operators obey $\Delta\hat{x}(z)=\Delta\hat{x}(0)+z\Delta\hat{p}(0)$ and $\Delta\hat{p}(z)=\Delta\hat{p}(0)$. Thus the equality condition gives $\alpha(z)=\alpha(0)+z$ and hence
+\begin{equation}
+    \label{eq:q_free_propagation}
+    q(z)=q(0)+z.
+\end{equation}
+Taking the waist to be at $z=0$, where $\alpha=-iz_R$, gives
+\begin{equation}
+    q(z)=z+iz_R, \qquad z_R=\frac{kw_0^2}{2},
+\end{equation}
+where $w_0$ is the waist radius and $z_R$ is the Rayleigh range. Consequently,
+\begin{equation}
+    w^2(z)=w_0^2\left(1+\frac{z^2}{z_R^2}\right), \qquad
+    \frac{1}{R(z)}=\frac{z}{z^2+z_R^2}.
+\end{equation}
+The real part of $q$ therefore measures distance from the waist, while its imaginary part fixes the Rayleigh range. These freely propagating Gaussian states saturate the Schr\"odinger--Robertson relation at every plane, with the Heisenberg product reaching its minimum at the waist.
+
+\subsection{Free propagation of the fundamental Gaussian}
+
+For a beam centered at the origin with zero mean momentum, use $\comm{\hat{x}}{\hat{p}}=i\lambdabar I$. For $\operatorname{Im}q>0$, define
+\begin{equation}
+    a(q)=\frac{\hat{x}-q^*\hat{p}}{\sqrt{2\lambdabar\operatorname{Im}q}}.
+\end{equation}
+The normalization factor will be useful later when constructing the higher order modes. The Gaussian state derived above, with $\alpha=q^*$ and $x_0=p_0=0$, satisfies $a(q)\ket{0;q}=0$.
+
+For free propagation, the paraxial evolution operator is
+\begin{equation}
+    U(z)=\exp\left(-\frac{iz\hat{p}^2}{2\lambdabar}\right).
+\end{equation}
+Since $U^\dagger(z)\hat{x}U(z)=\hat{x}+z\hat{p}$ and $U^\dagger(z)\hat{p}U(z)=\hat{p}$, using \eqref{eq:q_free_propagation} with $q_0=q(0)$ gives the intertwining identity
+\begin{equation}
+    U^\dagger(z)a(q(z))U(z)
+    =\frac{\hat{x}+z\hat{p}-(q_0^*+z)\hat{p}}{\sqrt{2\lambdabar\operatorname{Im}q_0}}=a(q_0),
+\end{equation}
+where $\operatorname{Im}q(z)=\operatorname{Im}q_0$, so the normalization is unchanged. Equivalently, $a(q(z))U(z)=U(z)a(q_0)$. Consequently,
+\begin{equation}
+    a(q(z))U(z)\ket{0;q_0}=0.
+\end{equation}
+Since the normalized zero mode of $a(q(z))$ is unique up to an overall phase, there exists a real phase $\theta(z;q_0)$ such that
+\begin{equation}
+    \label{eq:gaussian_propagation_phase}
+    U(z)\ket{0;q_0}=e^{i\theta(z;q_0)}\ket{0;q(z)}.
+\end{equation}
+The intertwining identity does not determine $\theta(z;q_0)$: this phase also depends on the convention used to fix the phase of $\ket{0;q}$. We determine it below by solving the propagation equation with a specified initial phase.
+
+\subsubsection{Derivation of the Gouy phase}
+
+For propagation from a waist, $q(z)=z+iz_R$ with $z_R>0$. The normalized Gaussian determined by the zero-mode equation has the form
+\begin{equation}
+    u_0(x,z)=
+    \left(\frac{\operatorname{Im}q(z)}{\pi\lambdabar|q(z)|^2}\right)^{1/4}
+    \exp\left[\frac{ix^2}{2\lambdabar q(z)^*}+i\theta(z)\right].
+\end{equation}
+Only $\theta(z)$ remains to be determined. We choose $\theta(0)=0$ so that the waist field is real and positive.
+
+At $x=0$, the free paraxial equation gives
+\begin{equation}
+    \frac{\partial_z u_0(0,z)}{u_0(0,z)}
+    =\frac{i\lambdabar}{2}\frac{\partial_x^2u_0(0,z)}{u_0(0,z)}
+    =-\frac{1}{2q(z)^*}.
+\end{equation}
+The on-axis normalization factor is real and positive, so the imaginary part gives
+\begin{equation}
+    \theta'(z)=-\frac{\operatorname{Im}q(z)}{2|q(z)|^2}
+    =-\frac{z_R}{2(z^2+z_R^2)}.
+\end{equation}
+Integrating from the waist yields the fundamental Gouy phase
+\begin{equation}
+    \theta(z)=-\frac{\zeta(z)}{2},
+    \qquad \zeta(z)=\arctan(z/z_R).
 \end{equation}
 
-On the other hand, if we have a lens after the free propagation, we have
+\section{Thin lenses}
+\label{sec:thin_lenses}
+
+Free propagation determines how a Gaussian spreads from its waist. A lens lets us change where that waist forms by changing the wavefront curvature. We first derive the phase introduced by a thin lens, following \cite{saleh2019fundamentals,goodman2017introduction}.
+
+\subsection{Curved surface}
+
+Consider a transparent material of refractive index $n_1$ surrounded by a medium of refractive index $n_0$. A uniform plate adds a constant phase. To change the wavefront, we consider a curved surface with thickness $d(x,y)$. By denoting the maximum thickness of the material as $d_0$, we see that we have to perform the analysis for propagation of a distance $d(x,y)$ through the material, followed by a propagation of distance $d_0 - d(x,y)$ through the surrounding medium. In the thin-element approximation, we neglect reflections and transverse propagation within the material. Adding the phase accumulated in the material and in the surrounding medium, we find that the effect of this curved surface is to introduce a spatially varying phase shift to the incident wave, which can be expressed as
 \begin{equation}
-    \mathbf{L}_{f_2} \mathbf{FP}_{z} \mathbf{L}_{f_1} = \begin{pmatrix}
-        1 - z/f_1 & z \\
-        z / (f_1 f_2) - 1/f_1 - 1/f_2 & 1 - z / f_2
-    \end{pmatrix} .
+    u(x,y,d_0) = u(x,y,0) e^{i k_0 n_1 d(x,y)} e^{i k_0 n_0 [d_0 - d(x,y)]} = u(x,y,0) e^{i k_0 n_0 d_0} e^{i k_0 \Delta n d(x,y)}.
+\end{equation}
+The term $e^{i k_0 n_0 d_0}$ is a constant phase factor that does not depend on position. As this can only be seen in interference experiments, we will ignore it in the following. The term $e^{i k_0 \Delta n d(x,y)}$, where $\Delta n = n_1 - n_0$ and $k_0$ is the vacuum wavenumber, is a spatially varying phase factor that depends on the shape of the surface $d(x,y)$. By properly designing this shape, we can manipulate the wavefront of the incident wave in a desired manner. In the next subsection, we will see how to design a surface that behaves like a lens.
+
+\subsection{Lenses}
+
+A lens is an optical component that is designed to focus or defocus light. From intuition, we know that, for a surface to behave like a lens, it should be curved in such a way that light rays passing through different parts of the lens converge or diverge at a specific point, which is related to its focal length. Mathematically, the curvature of a surface is related to its second derivative. We, therefore, express the thickness $d(x,y)$ as a Taylor expansion up to second order around the optical axis $(x,y) = (0,0)$, which gives
+\begin{equation}
+    d(\mathbf{r}) = d(\boldsymbol{0}) + \nabla d(\boldsymbol{0}) \cdot \mathbf{r} + \frac{1}{2} \mathbf{r}\mathbf{H}_d(\boldsymbol{0}) \mathbf{r}^T.
 \end{equation}
 
-Finally, a telescope like system, in which two lenses of focal lengths $f_1$ and $f_2$ are separated by free space propagation, is described by
+Here, we have introduced the position vector in the transverse plane, $\mathbf{r} = (x,y)$, the gradient of $d$ at the origin, $\nabla d(\boldsymbol{0}) = \left( \frac{\partial d}{\partial x}, \frac{\partial d}{\partial y} \right)_{\mathbf{r} = \boldsymbol{0}}$, and the Hessian matrix of $d$ at the origin,
 \begin{equation}
-    \begin{aligned}
-        &\mathbf{FP}_{z_3} \mathbf{L}_{f_2} \mathbf{FP}_{z_2} \mathbf{L}_{f_1} \mathbf{FP}_{z_1}  = \\ &\begin{pmatrix}
-        (1-z_3/f_2)(1-z_2/f_1) - z_3 / f_1 & (1 - z_3 / f_2)(z_1 + z_2 - z_1 z_2 / f_1) + z_3 (1 - z_1 / f_1) \\
-        z_2 / (f_1 f_2) - 1/f_1 - 1/f_2 & 1 - z_1 / f_1 + (z_1 z_2 / f_1 - z_1 - z_2)/f_2
-    \end{pmatrix} .
-    \end{aligned}
+    \mathbf{H}_d(\boldsymbol{0}) = \begin{pmatrix}
+    \left( \frac{\partial^2 d}{\partial x^2} \right)_{\mathbf{r} = \boldsymbol{0}} & \left( \frac{\partial^2 d}{\partial x \partial y} \right)_{\mathbf{r} = \boldsymbol{0}} \\
+    \left( \frac{\partial^2 d}{\partial y \partial x} \right)_{\mathbf{r} = \boldsymbol{0}} & \left( \frac{\partial^2 d}{\partial y^2} \right)_{\mathbf{r} = \boldsymbol{0}}
+    \end{pmatrix}.
 \end{equation}
 
-\subsection{Imaging}
-
-\subsubsection{Single lens}
-
-By setting $1/f = 1/z_1 + 1/z_2$, we obtain
+We will now perform some simplifications to this expression. First, we ignore the constant term $d(\boldsymbol{0})$, as it only introduces a constant phase factor. Second, we assume that the thickness is stationary on the optical axis, which implies that the first derivative at the origin is zero, i.e., $\nabla d(\boldsymbol{0}) = \boldsymbol{0}$. The effect of this term would be to introduce a tilt to the wavefront, which is not a desired property of a lens, but can show up in misaligned systems or in prisms. Finally, as the Hessian is a symmetric matrix, we can always find a coordinate system where it is diagonal. By choosing such a coordinate system, we can express the effect of a lens on an incident wave as
 \begin{equation}
-    \mathbf{FP}_{z_2} \mathbf{L}_f \mathbf{FP}_{z_1} = \begin{pmatrix}
-        -z_2 / z_1 & 0 \\
-        -1/f & -z_1 / z_2
-    \end{pmatrix} .
+    u(\mathbf{r}, d_0) = u(\mathbf{r}, 0) \exp \left[ -i k_0 \left( \frac{x^2}{2 f_x} + \frac{y^2}{2 f_y} \right) \right].
 \end{equation}
 
-\subsubsection{4f system}
+Here, we have defined $f_x = -\left[\Delta n\left(\frac{\partial^2 d}{\partial x^2} \right)_{\mathbf{r} = \boldsymbol{0}}\right]^{-1}$ and $f_y = -\left[\Delta n\left(\frac{\partial^2 d}{\partial y^2} \right)_{\mathbf{r} = \boldsymbol{0}}\right]^{-1}$ as the focal lengths of the lens in the $x$ and $y$ directions, respectively.
 
-In order to obtain a proper imaging system, we would like to obtain a diagonal matrix. The lower left entry vanishes if $z_2 = f_1 + f_2$. Additionally, the upper right entry vanishes if $z_1 = f_1$ and $z_3 = f_2$. In this case, we obtain 
+Consider, for example, a plano-convex lens, where one surface is flat and the other surface is part of a sphere of radius $R$. Writing $d(0,0)=d_0$ for the on-axis thickness, we have
 \begin{equation}
-    \mathbf{FP}_{f_2} \mathbf{L}_{f_2} \mathbf{FP}_{f_1+f_2} \mathbf{L}_{f_1} \mathbf{FP}_{f_1} = \begin{pmatrix}
-        -f_2 / f_1 & 0 \\
-        0 & -f_1 / f_2
-    \end{pmatrix} .
+    d(x,y) = d_0 - R + \sqrt{R^2 - x^2 - y^2}.
 \end{equation}
-We see that the image is magnified by a factor $m = -f_2 / f_1$, where the minus sign indicates that the image is inverted.
-
-\subsection{Fourier transforming system}
-By setting $z_1 = z_2 = f$, we obtain
+In this case, we can calculate the second derivatives at the origin as
 \begin{equation}
-    \mathbf{L}_f \mathbf{FP}_f \mathbf{L}_f = \begin{pmatrix}
-        0 & f \\
-        -1/f & 0
-    \end{pmatrix} .
+    \left( \frac{\partial^2 d}{\partial x^2} \right)_{\mathbf{r} = \boldsymbol{0}} = \left( \frac{\partial^2 d}{\partial y^2} \right)_{\mathbf{r} = \boldsymbol{0}} = -\frac{1}{R}.
 \end{equation}
-
-On the other hand, by setting $z_1 = 0$ and $z_2 = f$, we obtain
+By substituting these results into the expressions for the focal lengths, we find that
 \begin{equation}
-    \mathbf{L}_f \mathbf{FP}_f = \begin{pmatrix}
-        0 & f \\
-        -1/f & 1
-    \end{pmatrix} .
+    f_x = f_y = f = \frac{R}{\Delta n}.
 \end{equation}
+This result is known as the lensmaker's formula for a plano-convex lens. It shows that the focal length of the lens depends on the radius of curvature of the curved surface and the refractive index difference between the lens material and the surrounding medium.
 
-\subsection{Free Propagation revisited}
-
-The following two decompositions of the free propagation correspond to the Fresnel diffraction integral in the direct and Fourier domains, respectively:
+For a biconvex lens, where both surfaces are part of spheres of signed radii $R_1$ and $R_2$, we can follow a similar procedure to find that the focal length is given by
 \begin{equation}
-    \mathbf{FP}_z = \begin{pmatrix}
-        1 & 0 \\
-        1/z & 1
-    \end{pmatrix} \begin{pmatrix}
-        0 & z \\
-        -1/z & 0
-    \end{pmatrix} \begin{pmatrix}
-        1 & 0 \\
-        1/z & 1
-    \end{pmatrix} = \begin{pmatrix}
-        0 & 1 \\
-        -1 & 0
-    \end{pmatrix} \begin{pmatrix}
-        1 & 0 \\
-        z & 1
-    \end{pmatrix} \begin{pmatrix}
-        0 & 1 \\
-        -1 & 0
-    \end{pmatrix}
+    \frac{1}{f} = \Delta n \left( \frac{1}{R_1} - \frac{1}{R_2} \right).
+\end{equation}
+This is the general lensmaker's formula for a thin lens in air.
+
+On the other hand, for a cylindrical lens, where the curvature is only in one direction, we have that one of the focal lengths is infinite. For example, if the curvature is only in the $x$ direction, we have that $f_x = f$ and $f_y = \infty$. This means that the lens focuses light in the $x$ direction while leaving it unchanged in the $y$ direction.
+
+\subsection{The lens operator and the Gaussian beam parameter}
+
+In one transverse direction, a thin lens of focal length $f$ acts on the field through $\hat{V}_f=\exp[-i\hat{x}^2/(2\lambdabar f)]$. Using the Heisenberg picture introduced above, we find
+\begin{equation}
+    \hat{V}_f^\dagger\hat{x}\hat{V}_f=\hat{x},
+    \qquad
+    \hat{V}_f^\dagger\hat{p}\hat{V}_f=\hat{p}-\frac{\hat{x}}{f}.
+\end{equation}
+The second identity follows by applying $\hat{p}=-i\lambdabar\partial_x$ to the field multiplied by the lens phase. The corresponding ray matrix is
+\begin{equation}
+    \mathbf{L}_f=\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}.
 \end{equation}
 
-Fraunhofer's diffraction is obtained by ignoring the first quadratic phase factor in the first decomposition, on the grounds that it does not contribute significantly to the integral when $z \gg kw^2/2$. We then obtain
+For a Gaussian, multiplication by the lens phase leaves $w$ unchanged and changes $1/R$ by $-1/f$. In terms of the complex beam parameter,
 \begin{equation}
-    \mathbf{FP}_z \approx \begin{pmatrix}
-        1 & 0 \\
-        1/z & 1
-    \end{pmatrix} \begin{pmatrix}
-        0 & z \\
-        -1/z & 0
-    \end{pmatrix} = \begin{pmatrix}
-        0 & z \\
-        -1/z & 1
-    \end{pmatrix} .
+    \frac{1}{q_{\mathrm{out}}}=\frac{1}{q_{\mathrm{in}}}-\frac{1}{f}.
+\end{equation}
+By \eqref{eq:q_free_propagation}, the new waist is at $z=-\operatorname{Re}q_{\mathrm{out}}$, measured along the continuation of the outgoing beam.
+
+\section{Higher order Hermite--Gaussian modes}
+
+Returning to free propagation, we use the fundamental Gaussian to construct the higher order modes. We introduce the adjoint of $a(q)$ and the number operator,
+\begin{equation}
+    a^\dagger(q)=\frac{\hat{x}-q\hat{p}}{\sqrt{2\lambdabar\operatorname{Im}q}}, \qquad
+    N(q)=a^\dagger(q)a(q).
+\end{equation}
+On a common invariant domain, such as the Schwartz space, the canonical commutation relation gives
+\begin{equation}
+    \comm{a(q)}{a^\dagger(q)}
+    =\frac{i\lambdabar(q^*-q)}{2\lambdabar\operatorname{Im}q}I=I.
+\end{equation}
+Consequently,
+\begin{equation}
+    \comm{N(q)}{a(q)}=-a(q), \qquad
+    \comm{N(q)}{a^\dagger(q)}=a^\dagger(q).
+\end{equation}
+Thus $a(q)$ lowers the eigenvalue of the dimensionless number operator $N(q)$ by one, while $a^\dagger(q)$ raises it by one.
+
+In particular, the normalized ladder states
+\begin{equation}
+    \ket{m;q}=\frac{[a^\dagger(q)]^m}{\sqrt{m!}}\ket{0;q},
+    \qquad m=0,1,2,\ldots,
+\end{equation}
+satisfy
+\begin{equation}
+    N(q)\ket{m;q}=m\ket{m;q}, \qquad
+    a(q)\ket{m;q}=\sqrt{m}\ket{m-1;q}.
+\end{equation}
+Their position wavefunctions are Hermite--Gaussian modes, with the Gaussian minimum uncertainty state as the lowest mode.
+
+More generally,
+\begin{equation}
+    N(q(z))U(z)=U(z)N(q_0),
+\end{equation}
+so the entire ladder propagates with the same mode index and unit spacing in the number spectrum. To see this explicitly, taking the adjoint of the annihilation-operator intertwining relation gives
+\begin{equation}
+    a^\dagger(q(z))U(z)=U(z)a^\dagger(q_0).
+\end{equation}
+If $U(z)\ket{0;q_0}=e^{i\theta_0(z)}\ket{0;q(z)}$, then
+\begin{equation}
+    U(z)\ket{m;q_0}
+    =\frac{[a^\dagger(q(z))]^m}{\sqrt{m!}}U(z)\ket{0;q_0}
+    =e^{i\theta_0(z)}\ket{m;q(z)}.
+\end{equation}
+Thus every higher order Hermite--Gaussian mode is preserved under free propagation: its width and wavefront curvature change through $q(z)$, but its order $m$ does not change, and propagation does not mix different orders in this evolving basis. Equivalently, the Hermite polynomial structure and the number of transverse nodes are preserved as the transverse scale changes.
+
+The geometric Gouy angle $\zeta(z)$ depends only on the Gaussian beam parameter, whereas the phase of a mode also depends on its order. The explicit wavefunctions are given by the following proposition.
+
+\begin{prop}[Hermite--Gaussian modes]
+Let $z_R>0$, $q(z)=z+iz_R$, and choose the fundamental waist mode to be real and positive. For every nonnegative integer $m$, the propagated ladder state $u_m(x,z)=\langle x|U(z)|m;iz_R\rangle$ has the expression
+\begin{equation}
+    \label{eq:propagated_hg_modes}
+    u_m(x,z)=\frac{(2/\pi w^2(z))^{1/4}}{\sqrt{2^m m!}}
+    H_m\left(\frac{\sqrt{2}x}{w(z)}\right)
+    \exp\left[-\frac{x^2}{w^2(z)}+\frac{ix^2}{2\lambdabar R(z)}\right]
+    e^{-i(m+1/2)\zeta(z)}.
+\end{equation}
+Here $H_m$ denotes the physicists' Hermite polynomial, and $w(z)$, $R(z)$, and $\zeta(z)$ are the fundamental beam's width, curvature radius, and geometric Gouy angle defined above, with $1/R(0)=0$.
+\end{prop}
+
+\begin{proof}
+We prove the equivalent expression
+\begin{equation}
+    u_m(x,z)=\frac{e^{-im\zeta(z)}}{\sqrt{2^m m!}}
+    H_m\left(\frac{\sqrt{2}x}{w(z)}\right)u_0(x,z).
+\end{equation}
+Here $u_0$ is the propagated fundamental Gaussian already derived, including its phase $e^{-i\zeta/2}$. Since $H_0=1$, the statement holds for $m=0$.
+
+The ladder definition and the intertwining identity give the recursion
+\begin{equation}
+    u_{m+1}(x,z)=\frac{1}{\sqrt{m+1}}a^\dagger(q(z))u_m(x,z).
+\end{equation}
+We therefore only need to calculate how $a^\dagger$ acts on a polynomial multiplying $u_0$. At a fixed propagation plane, abbreviate $t=\sqrt{2}x/w$ and suppress the $z$ arguments. The Gaussian derivative and the creation operator are
+\begin{equation}
+    \partial_x u_0=\frac{ix}{\lambdabar q^*}u_0,\qquad
+    a^\dagger(q)=\frac{x+i\lambdabar q\partial_x}{\sqrt{2\lambdabar z_R}}.
+\end{equation}
+Using the product rule, together with $w^2=2\lambdabar|q|^2/z_R$ and $-iq/|q|=e^{-i\zeta}$, gives, for any polynomial $F$,
+\begin{equation}
+    a^\dagger(q)\bigl[F(t)u_0\bigr]
+    =\frac{e^{-i\zeta}}{\sqrt{2}}
+    \bigl[2tF(t)-F'(t)\bigr]u_0.
+\end{equation}
+In particular, the Hermite recurrence $H_{m+1}(t)=2tH_m(t)-H_m'(t)$ gives
+\begin{equation}
+    a^\dagger(q)\bigl[H_m(t)u_0\bigr]
+    =\frac{e^{-i\zeta}}{\sqrt{2}}H_{m+1}(t)u_0.
+\end{equation}
+Assuming the claimed expression holds at order $m$, substitution into the recursion yields
+\begin{equation}
+    u_{m+1}
+    =\frac{e^{-im\zeta}}{\sqrt{m+1}\sqrt{2^m m!}}
+    \frac{e^{-i\zeta}}{\sqrt{2}}H_{m+1}(t)u_0
+    =\frac{e^{-i(m+1)\zeta}}{\sqrt{2^{m+1}(m+1)!}}H_{m+1}(t)u_0.
+\end{equation}
+This completes the induction. Inserting the explicit expression for $u_0$ gives \eqref{eq:propagated_hg_modes}.
+\end{proof}
+
+In particular, at the waist $\zeta=0$, so the ladder states have the usual real normalized Hermite polynomial prefactors.
+
+The distinction between angle and mode phase is essential: the fundamental contributes $\zeta/2$, and each creation operator contributes another $\zeta$. Thus the order-$m$ mode acquires $(m+1/2)\zeta$, even though the geometric angle itself is independent of $m$. For propagation between arbitrary planes, the corresponding increment is $(m+1/2)[\zeta(z_2)-\zeta(z_1)]$. In the ladder-defined basis $|m;q\rangle$, the factor $e^{-im\zeta}$ is absorbed into the basis state, which explains the common fundamental phase in the earlier intertwining formula. In the real-polynomial convention it is explicit, and superpositions of different orders acquire relative Gouy phases.
+
+
+For a displaced or tilted Gaussian, the same argument applies after replacing $\hat{x}$ by $\hat{x}-x_0(z)I$ and $\hat{p}$ by $\hat{p}-p_0I$ in the ladder operators, where $x_0(z)=x_0(0)+zp_0$. The displacement and tilt affect the centroid trajectory, while the centered beam shape obeys the same propagation law.
+
+
+\section{Composition of paraxial systems}
+
+Consider a beam that propagates a distance $d$ before reaching a thin lens of focal length $f$. At the lens, its position operator is $\hat{x}+d\hat{p}$. The change in transverse momentum produced by the lens is therefore $-(\hat{x}+d\hat{p})/f$. Placing the lens at the input plane instead would give a momentum change of $-\hat{x}/f$. To keep track of the plane at which each element acts, we compose the ray matrices in the order determined by the field propagators.
+
+\subsection{ABCD matrices and symplectic structure}
+
+Write $\hat{\boldsymbol{\xi}}=(\hat{x},\hat{p})^T$. For a centered, lossless first-order system in one transverse dimension, we write its Heisenberg action as
+\begin{equation}
+ U^\dagger\hat{\boldsymbol{\xi}}U=S\hat{\boldsymbol{\xi}},
+ \qquad S=\begin{pmatrix}A&B\\C&D\end{pmatrix}.
+\end{equation}
+If the field encounters system 1 followed by system 2, its propagator is $U_2U_1$. Conjugating the operators gives
+\begin{equation}
+ U_1^\dagger(U_2^\dagger\hat{\boldsymbol{\xi}}U_2)U_1
+ =S_2 U_1^\dagger\hat{\boldsymbol{\xi}}U_1=S_2S_1\hat{\boldsymbol{\xi}}.
+\end{equation}
+Thus the first element encountered appears on the right in the matrix product. For the propagation followed by a lens considered above, the product is
+\begin{equation}
+ \mathbf{L}_f\mathbf{FP}_d=
+ \begin{pmatrix}1&d\\-1/f&1-d/f\end{pmatrix}.
+\end{equation}
+Taking expectations gives the same transformation for the beam centroid and its slope.
+
+Unitary conjugation preserves $[\hat{x},\hat{p}]=i\lambdabar I$. The commutator of $A\hat{x}+B\hat{p}$ and $C\hat{x}+D\hat{p}$ is $(AD-BC)i\lambdabar I$, so $AD-BC=1$. Equivalently,
+\begin{equation}
+ S\Omega S^T=\Omega,\qquad
+ \Omega=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\end{equation}
+This is the symplectic condition. It is preserved under composition.
+
+For a centered Gaussian, the same four entries determine the outgoing beam parameter. Acting on the input state, we have $\hat{x}\ket{\psi}=q_{\rm in}^*\hat{p}\ket{\psi}$. Pulling the corresponding output condition back to the input plane therefore gives $Aq_{\rm in}^*+B=q_{\rm out}^*(Cq_{\rm in}^*+D)$. Since the matrix is real,
+\begin{equation}
+ q_{\rm out}=\frac{Aq_{\rm in}+B}{Cq_{\rm in}+D}.
+\end{equation}
+This expression recovers the free-space and thin-lens laws derived above.
+
+\subsection{Quadratic Hamiltonians}
+
+Why do free propagation and a lens both act linearly on the canonical operators? Their generators are quadratic in position and momentum \cite{Stoler:81,Nazarathy:82}. For a real symmetric matrix $h$, consider
+\begin{equation}
+ H=\tfrac12 h_{11}\hat{x}^2+
+ \tfrac12 h_{12}(\hat{x}\hat{p}+\hat{p}\hat{x})+
+ \tfrac12 h_{22}\hat{p}^2.
+\end{equation}
+Taking the commutator with either canonical operator lowers the degree by one. For evolution generated by $H$ with parameter $\eta$, the Heisenberg equations become
+\begin{equation}
+ \frac{d\hat{\boldsymbol{\xi}}(\eta)}{d\eta}
+ =\begin{pmatrix}h_{12}&h_{22}\\-h_{11}&-h_{12}\end{pmatrix}
+ \hat{\boldsymbol{\xi}}(\eta)=\Omega h\hat{\boldsymbol{\xi}}(\eta).
+\end{equation}
+For constant $h$ the solution is $S(\eta)=\exp(\eta\Omega h)$. With $H=\hat{p}^2/2$ and $\eta=d$, only position changes, giving $\mathbf{FP}_d$. With $H=\hat{x}^2/2$ and $\eta=1/f$, only momentum changes, giving $\mathbf{L}_f$. The mixed generator $(\hat{x}\hat{p}+\hat{p}\hat{x})/2$ scales position by $e^\eta$ and momentum by $e^{-\eta}$.
+
+\subsection{Elementary field transformations}
+
+We now ask how a ray matrix acts on an arbitrary input envelope $u$. Since $U$ and $e^{i\phi}U$ have the same Heisenberg action, we first choose reference operators for the elementary matrices. A physical realization can differ from its reference operator by a spatially uniform phase. First consider the momentum shear and the scaling matrix
+\begin{equation}
+ Q_c=\begin{pmatrix}1&0\\c&1\end{pmatrix},\qquad
+ D_m=\begin{pmatrix}m&0\\0&1/m\end{pmatrix},\quad m\ne0.
+\end{equation}
+The lens calculation with $c=-1/f$ gives the first of the following actions:
+\begin{equation}
+ (U_{Q_c}u)(x)=e^{icx^2/(2\lambdabar)}u(x),\qquad
+ (U_{D_m}u)(x)=|m|^{-1/2}u(x/m).
+\end{equation}
+For the second, evaluating the envelope at $x/m$ moves each input position $x'$ to $mx'$, and the prefactor preserves its squared norm. Differentiating the scaled envelope gives the reciprocal momentum scaling. A negative $m$ includes an inversion.
+
+The third matrix interchanges position and momentum with a scale $b\ne0$,
+\begin{equation}
+ J_b=\begin{pmatrix}0&b\\-1/b&0\end{pmatrix}.
+\end{equation}
+To find its field operator, write $(U_{J_b}u)(x)=\int K_b(x,x')u(x')\,dx'$. From $\hat{x}U_{J_b}=U_{J_b}b\hat{p}$, integration by parts gives $xK_b=ib\lambdabar\,\partial_{x'}K_b$. The second operator identity, $\hat{p}U_{J_b}=-U_{J_b}\hat{x}/b$, gives $-i\lambdabar\,\partial_x K_b=-x'K_b/b$. Together they fix the dependence on both coordinates. Unitarity fixes the modulus of the integration constant. Writing its phase explicitly gives
+\begin{equation}
+ K_b(x,x')=\frac{e^{i\chi}}{\sqrt{2\pi\lambdabar|b|}}
+ \exp\!\left(-\frac{ixx'}{\lambdabar b}\right).
+\end{equation}
+This is a Fourier transform evaluated at transverse wave number $x/(\lambdabar b)$. We denote by $\mathcal F_b$ the reference transform with $\chi=0$. An optical system with matrix $J_b$ acts as $e^{i\chi}\mathcal F_b$, where the optical path fixes $\chi$.
+
+\subsection{Decomposition of ABCD systems}
+
+For $B\ne0$, direct multiplication gives
+\begin{equation}
+ S=Q_{D/B}\,J_B\,Q_{A/B}.
+\end{equation}
+The lower left entry of the product is $(AD-1)/B=C$ by the symplectic condition. The corresponding field operator has the form $e^{i\phi}U_{Q_{D/B}}\mathcal F_B U_{Q_{A/B}}$. The factor $e^{i\phi}$ gives the phase of the realized system relative to these three reference operators.
+
+When $B=0$, the output position is $Ax$ for every input slope. Since $AD=1$, the decomposition and its action on the field are
+\begin{equation}
+ S=Q_{C/A}D_A,\qquad
+ u_{\rm out}(x)=\frac{e^{i\phi_{\rm path}}}{\sqrt{|A|}}
+ \exp\!\left(\frac{iCx^2}{2\lambdabar A}\right)u_{\rm in}(x/A).
+\end{equation}
+This is the imaging condition. The magnification $A$ determines the output intensity profile, while $C/A$ determines the added wavefront curvature.
+
+\subsection{The generalized Fresnel diffraction integral}
+
+Applying the three factors for $B\ne0$ in sequence gives the generalized Fresnel diffraction integral, also called the Collins integral \cite{Collins:70},
+\begin{equation}
+ \label{eq:abcd_fresnel}
+ u_{\rm out}(x)=\frac{e^{i\phi_{\rm path}}}{\sqrt{2\pi\lambdabar|B|}}
+ \int_{\mathbb R}
+ \exp\!\left[\frac{i}{2\lambdabar B}
+ \left(Ax'^2-2xx'+Dx^2\right)\right]u_{\rm in}(x')\,dx'.
+\end{equation}
+Here $Ax'^2$ comes from the input phase, $-2xx'$ from the Fourier kernel, and $Dx^2$ from the output phase. The symbol $\phi_{\rm path}$ denotes the phase for the particular optical path that realizes $S$. Multiplying ray matrices loses this information because $U$ and $e^{i\phi}U$ give the same transformation of $\hat{x}$ and $\hat{p}$. To fix the phase of the envelope, we start with $U(0)=I$ and follow the field propagator through the sequence of free intervals and lens phases. For the purely quadratic generators used here, two optical paths with the same final ray matrix can give field propagators that differ by a sign. We will see this explicitly when we compose two imaging relays below. Any spatially uniform optical phase discarded when defining the envelope must be tracked separately if it is needed for interference.
+
+For free propagation, $A=D=1$ and $B=z$, so the three terms combine into $(x-x')^2$. We will recover the phase of this kernel from the angular spectrum in the next section.
+
+A fractional Fourier transform arises as a special case. Choose a length $b>0$ and consider the family
+\begin{equation}
+ S_\theta=\begin{pmatrix}
+ \cos\theta & b\sin\theta\\
+ -\sin\theta/b & \cos\theta
+ \end{pmatrix}.
+\end{equation}
+In the coordinates $(x/\sqrt{b},\sqrt{b}\,p)$, this matrix is a rotation through angle $-\theta$. The composition law $S_\theta S_\varphi=S_{\theta+\varphi}$ allows the Fourier matrix $J_b=S_{\pi/2}$ to be reached in fractional steps. For $\sin\theta\ne0$, substitution in \eqref{eq:abcd_fresnel} gives the fractional Fourier kernel of order $2\theta/\pi$ up to its conventional overall phase.
+
+\section{Free-space diffraction}
+
+We now use two decompositions of the free-space matrix to find the field at a distance $z$ from a given input plane. In the first decomposition, propagation adds a phase to each transverse plane-wave component. In the second, the output field is a superposition of contributions from points in the input plane. We continue to work with the envelope $u(x,z)$, with the carrier $e^{ikz}$ already factored out.
+
+\subsection{Paraxial angular spectrum}
+
+For any length $b>0$, the elementary matrices of the preceding section give
+\begin{equation}
+    \mathbf{FP}_z=J_b^{-1}Q_{-z/b^2}J_b.
+\end{equation}
+The first factor encountered, $J_b$, maps the input momentum $p$ to a position $bp$. The quadratic phase in that plane is therefore $-zp^2/(2\lambdabar)$, and the inverse transform returns us to the position representation. We can fix the phase of the complete operation directly from the free propagator $U(z)=\exp[-iz\hat{p}^2/(2\lambdabar)]$.
+
+Let $\kappa$ denote transverse wave number and choose the Fourier convention
+\begin{equation}
+    \label{eq:fourier_transform}
+    \widetilde u(\kappa,z)=\frac{1}{\sqrt{2\pi}}
+    \int_{\mathbb R}e^{-i\kappa x}u(x,z)\,dx,\qquad
+    u(x,z)=\frac{1}{\sqrt{2\pi}}
+    \int_{\mathbb R}e^{i\kappa x}\widetilde u(\kappa,z)\,d\kappa.
+\end{equation}
+Each plane wave $e^{i\kappa x}$ has transverse momentum $p=\lambdabar\kappa$. Applying $U(z)$ to each component thus gives
+\begin{equation}
+    \label{eq:paraxial_angular_spectrum}
+    \widetilde u(\kappa,z)=e^{-iz\kappa^2/(2k)}\widetilde u(\kappa,0).
+\end{equation}
+The scale $b$ has disappeared because we have expressed the spectrum in its own coordinate $\kappa$. The term \emph{angular spectrum} reflects the relation $\kappa=k\sin\theta$ for a plane wave traveling at angle $\theta$ to the axis. For a forward propagating component, the exact longitudinal wave number is $\sqrt{k^2-\kappa^2}$. Removing the carrier and expanding for $|\kappa|\ll k$ gives $\sqrt{k^2-\kappa^2}-k\simeq-\kappa^2/(2k)$, in agreement with the phase in \eqref{eq:paraxial_angular_spectrum}.
+
+Free propagation preserves the magnitude of every spectral component. The transverse intensity can nevertheless change because components with different $\kappa^2$ accumulate different phases. Equation~\eqref{eq:paraxial_angular_spectrum} gives the propagation rule used in the numerical chapter: Fourier transform the sampled input field, multiply by the propagation phase, and apply the inverse transform \cite{schmidt2010numerical}.
+
+\subsection{Fresnel diffraction integral}
+
+For any nonzero signed displacement $z$ between the planes, the decomposition in the position representation is
+\begin{equation}
+    \mathbf{FP}_z=Q_{1/z}J_zQ_{1/z}.
+\end{equation}
+The two shears contribute $x'^2/(2\lambdabar z)$ and $x^2/(2\lambdabar z)$ to the phase, where $x'$ is the input coordinate and $x$ the output coordinate. The Fourier transform contributes $-xx'/(\lambdabar z)$. Their sum is $k(x-x')^2/(2z)$, so the kernel depends only on the separation between the two points, as expected from transverse translation symmetry.
+
+To determine its overall phase, insert the Fourier transform of the input into the inverse transform of \eqref{eq:paraxial_angular_spectrum}. The resulting convolution kernel at separation $s=x-x'$ is
+\begin{equation}
+    K_z(s)=\frac{1}{2\pi}\int_{\mathbb R}
+    e^{-iz\kappa^2/(2k)+i\kappa s}\,d\kappa.
+\end{equation}
+We evaluate this oscillatory integral by inserting $e^{-\epsilon\kappa^2}$ and taking $\epsilon\downarrow0$. With $a=\epsilon+iz/(2k)$, the Gaussian integral gives $(4\pi a)^{-1/2}\exp[-s^2/(4a)]$, with the square root continued from positive real $a$. As $\epsilon$ tends to zero, the argument of $a$ approaches $+\pi/2$ for $z>0$ and $-\pi/2$ for $z<0$. The inverse square root therefore contributes the phase $-\operatorname{sgn}(z)\pi/4$. Writing $\lambda=2\pi/k$, we obtain the one-dimensional Fresnel diffraction integral \cite{goodman2017introduction},
+\begin{equation}
+    \label{eq:fresnel_envelope_1d}
+    u(x,z)=\frac{e^{-i\operatorname{sgn}(z)\pi/4}}{\sqrt{\lambda |z|}}
+    \int_{\mathbb R}\exp\!\left[\frac{ik(x-x')^2}{2z}\right]u(x',0)\,dx'.
+\end{equation}
+Positive $z$ propagates the envelope downstream. Negative $z$ reconstructs the same beam at an upstream plane: $K_{-z}(s)=K_z(s)^*$ and $U(-z)=U(z)^\dagger$. At $z=0$ the spectral multiplier is unity, so the propagator is the identity and its kernel is $\delta(s)$.
+
+To see how the Gouy phase emerges, apply this kernel to the real waist Gaussian $u_0(x,0)\propto\exp[-kx^2/(2z_R)]$. At the beam center the Gaussian integral gives
+\begin{equation}
+    \frac{u_0(0,z)}{u_0(0,0)}
+    =\left(1+i\frac{z}{z_R}\right)^{-1/2}.
+\end{equation}
+The input condition fixes the square root to $+1$ at $z=0$, and free propagation continues this branch to the observation plane. Its phase is $-\tfrac12\arctan(z/z_R)$, the fundamental Gouy phase derived earlier. Thus the phase accumulated by the mode includes the coherent sum over the input field as well as the kernel prefactor.
+
+In two transverse dimensions, the spectral phase factors into independent $x$ and $y$ contributions, so the kernel is the product of two one-dimensional kernels. For $\mathbf r=(x,y)$ this gives
+\begin{equation}
+    u(\mathbf r,z)=\frac{1}{i\lambda z}\int_{\mathbb R^2}
+    \exp\!\left[\frac{ik|\mathbf r-\mathbf r'|^2}{2z}\right]
+    u(\mathbf r',0)\,d^2\mathbf r'.
+\end{equation}
+This expression applies also to fields whose input envelope does not factor into separate functions of $x$ and $y$. The Fresnel integral and the paraxial angular spectrum give the same continuous propagation operator. Their numerical implementations differ in how they sample the quadratic phase and evaluate the field on the output grid.
+
+\subsection{Fraunhofer diffraction}
+
+Suppose the input field is appreciable only over $|x'|\le a$. Expanding $(x-x')^2=x^2-2xx'+x'^2$ in \eqref{eq:fresnel_envelope_1d}, we see that the input quadratic phase has magnitude at most $ka^2/(2|z|)$ over this region. When $ka^2/(2|z|)\ll1$, we may set $\exp[ikx'^2/(2z)]\simeq1$ in the integrand. The cross term supplies the Fourier kernel at $\kappa=kx/z$. With the normalization of \eqref{eq:fourier_transform}, this gives the Fraunhofer formula
+\begin{equation}
+    u(x,z)\simeq
+    e^{-i\operatorname{sgn}(z)\pi/4}
+    \sqrt{\frac{k}{|z|}}\,
+    e^{ikx^2/(2z)}\,
+    \widetilde u\!\left(\frac{kx}{z},0\right).
+\end{equation}
+The output quadratic phase describes the curvature of the far-field wavefront. It drops out of the intensity, so a measurement at transverse position $x$ samples the input spectral intensity at the paraxial angle $x/z$, with $|u(x,z)|^2\simeq(k/|z|)\,|\widetilde u(kx/z,0)|^2$.
+
+\section{Imaging and Fourier-transforming systems}
+
+A single converging lens can form an image of an input field or bring its angular spectrum into focus. Which field we observe depends on where we place the input and output planes \cite{goodman2017introduction}. Let $d_1$ be the distance from the input plane to a thin lens of focal length $f>0$, and $d_2$ the distance from the lens to the output plane. We assume an ideal lens whose aperture transmits the entire beam. In one transverse direction, the system matrix is
+\begin{equation}
+    S=\mathbf{FP}_{d_2}\mathbf{L}_f\mathbf{FP}_{d_1}
+    =\begin{pmatrix}
+        1-d_2/f & d_1+d_2-d_1d_2/f\\
+        -1/f & 1-d_1/f
+    \end{pmatrix}.
 \end{equation}
 
-\subsection{Effect on the field}
+\subsection{Single-lens imaging}
 
-We have seen that we can decompose many transformations in terms of simpler ones. However, we have not yet seen how these transformations affect the field $u(x,z)$. The effect of the thin lens has already been introduced. Let us analyze the effect of the matrix of the form
+For a point $x'$ in the input plane to have a unique image, every ray leaving it must arrive at the same output position, whatever its initial slope. Since $x_{\rm out}=Ax'+Bp_{\rm in}$, this requires $B=0$. For positive $d_1$ and $d_2$, the condition gives the thin-lens equation and the transverse magnification $m$,
 \begin{equation}
-    \mathbf{S} = \begin{pmatrix}
-        0 & B \\
-        -B^{-1} & 0
-    \end{pmatrix},
+    \frac{1}{d_1}+\frac{1}{d_2}=\frac{1}{f},
+    \qquad m=A=1-\frac{d_2}{f}=-\frac{d_2}{d_1}.
 \end{equation}
-which will correspond to a certain unitary operator $\hat{U}$. Let us define the matrix element $g(x,x^\prime) = \bra{x} \hat{U} \ket{x^\prime}$, where $\ket{x}$ are the eigenstates of the position operator $\hat{x}$. In this way, we have
+The decomposition for $B=0$ gives $S=Q_{-1/(fm)}D_m$. For the envelope convention of this chapter, the overall phase follows by composing the two positive-distance Fresnel kernels with the lens. The coefficient of the squared lens-plane coordinate vanishes by the imaging condition. The remaining integral is a Fourier representation of a delta function, which selects the input point $x/m$ and contributes a real positive normalization. The two Fresnel prefactors each contribute $e^{-i\pi/4}$, giving
 \begin{equation}
-    \overline{u}(x) = \bra{x} \hat{U} \ket{\psi} = \int dx^\prime \bra{x} \hat{U} \ket{x^\prime} \braket{x^\prime | \psi} = \int dx^\prime g(x,x^\prime) u(x^\prime).
+    u_{\rm out}(x)=\frac{-i}{\sqrt{|m|}}
+    \exp\!\left[-\frac{ikx^2}{2fm}\right]u_{\rm in}(x/m).
 \end{equation}
+The negative magnification gives an inverted image. Its intensity is $|u_{\rm in}(x/m)|^2/|m|$, so a camera in the image plane records the scaled input intensity. The quadratic phase changes the wavefront curvature and must be retained if the image field propagates through another optical element.
 
-By invoking equation \eqref{eq:double_covering}, we may deduce the system of equations
+\subsection{Fourier transforms with a thin lens}
 
+Placing the observation plane one focal length behind the lens gives $A=0$ and $B=f$ for any $d_1$. In this plane $x_{\rm out}=fp_{\rm in}$, so each input transverse wave number $\kappa=kp_{\rm in}$ is mapped to the position $x=f\kappa/k$. The remaining entry $D=1-d_1/f$ determines the output quadratic phase. To fix the constant phase, first apply the lens and then the free-space kernel for distance $f$. The lens phase cancels the input quadratic phase in that kernel, leaving $e^{-i\pi/4}$ times a scaled Fourier transform and an output quadratic phase. Propagation over $d_1$ before the lens multiplies the input spectrum by $e^{-id_1\kappa^2/(2k)}$ at $\kappa=kx/f$. Combining the phases gives
 \begin{equation}
-    \begin{aligned}
-        \partial_x g(x,x^\prime) &= -\frac{ik}{B} x^\prime g(x,x^\prime) \\
-        \partial_{x^\prime} g(x,x^\prime) &= -\frac{ik}{B} x g(x,x^\prime)
-    \end{aligned},
+    u_{\rm out}(x)=e^{-i\pi/4}\sqrt{\frac{k}{f}}\,
+    \exp\!\left[\frac{ikx^2}{2f}\left(1-\frac{d_1}{f}\right)\right]
+    \widetilde u_{\rm in}\!\left(\frac{kx}{f}\right).
 \end{equation}
-from which we obtain a solution
+If the input field is specified immediately before the lens ($d_1=0$), the back focal plane carries the spectral intensity together with a quadratic phase in the field. If the input field is specified in the front focal plane ($d_1=f$), the output quadratic phase vanishes. The matrix between the two focal planes is then
 \begin{equation}
-    g(x,x^\prime) = \frac{1}{\sqrt{i \lambda B}} e^{-ik x x^\prime / B}.
+    \mathbf{FP}_f\mathbf{L}_f\mathbf{FP}_f
+    =\begin{pmatrix}0&f\\-1/f&0\end{pmatrix}=J_f.
 \end{equation}
+The field operator between these planes is therefore $e^{-i\pi/4}\mathcal F_f$ with the carrier and constant lens phase removed.
 
-We see therefore that this is simply a Fourier transform.
-The modulus of the normalization factor is fixed by the unitarity of $\hat{U}$. This implies that $\norm{\overline{u}}_2 = \norm{u}_2$. Then, by applying Plancherel's theorem, we obtain the desired result. I still do not have a good argument for the phase of the normalization factor.
+\subsection{The 4\(f\) relay}
+
+Place a second converging lens so that its front focal plane coincides with the back focal plane of the first. For focal lengths $f_1$ and $f_2$, the lenses are separated by $f_1+f_2$. With the input one focal length before the first lens and the output one focal length beyond the second, each stage performs the focal-plane Fourier transform derived above. Their product is
+\begin{equation}
+    J_{f_2}J_{f_1}
+    =\begin{pmatrix}-f_2/f_1&0\\0&-f_1/f_2\end{pmatrix}
+    =D_m,\qquad m=-\frac{f_2}{f_1}.
+\end{equation}
+Both $B$ and $C$ vanish. The two reference Fourier transforms compose to the scaled inversion $U_{D_m}$, and the two focal-plane stages each contribute $e^{-i\pi/4}$. The relay field is therefore
+\begin{equation}
+    u_{\rm out}(x)=-i\,|m|^{-1/2}u_{\rm in}(x/m).
+\end{equation}
+For equal focal lengths the input and output planes are separated by $4f$, and the field is $-i\,u_{\rm in}(-x)$. Passing through a second identical relay gives $-u_{\rm in}(x)$, although the complete ray matrix is $J_f^4=I$. A reference field that undergoes identity evolution has the same ray matrix and retains its original phase.
+
+The common focal plane gives access to the spectrum of the input while the final plane contains its image. In particular, a mask of amplitude transmittance $t(X)$ at coordinate $X$ in the common plane weights each input spectral component by $t(f_1\kappa/k)$. The second lens then forms the image of the filtered field.
+
+\chapter{Two transverse dimensions and astigmatic mode conversion}
+
+\section{Cartesian and circular ladder operators}
+
+In two transverse dimensions, $\hat{p}_x=-i\lambdabar\partial_x$ and $\hat{p}_y=-i\lambdabar\partial_y$, with $\comm{\hat{x}}{\hat{p}_x}=\comm{\hat{y}}{\hat{p}_y}=i\lambdabar I$ and all cross commutators zero. Define
+\begin{equation}
+ a_x(q_x)=\frac{\hat{x}-q_x^*\hat{p}_x}{\sqrt{2\lambdabar\operatorname{Im}q_x}},\qquad
+ a_y(q_y)=\frac{\hat{y}-q_y^*\hat{p}_y}{\sqrt{2\lambdabar\operatorname{Im}q_y}}.
+\end{equation}
+These satisfy $\comm{a_j}{a_k^\dagger}=\delta_{jk}I$ and $\comm{a_j}{a_k}=0$. Their common normalized vacuum is the product of the two one-dimensional Gaussian vacua. The states
+\begin{equation}
+ |n,m;q_x,q_y\rangle_{\mathrm{HG}}
+ =\frac{(a_x^\dagger)^n(a_y^\dagger)^m}{\sqrt{n!m!}}|0,0;q_x,q_y\rangle
+\end{equation}
+are Hermite--Gaussian modes aligned with the transverse axes. Their total order is $M=n+m$, the eigenvalue of $N_x+N_y$. Free propagation preserves $n,m$. If $q_x\ne q_y$, the beam is astigmatic; if $q_x=q_y=q$, the vacuum is circularly symmetric.
+
+For the circular case, define
+\begin{equation}
+ a_+^\dagger=\frac{a_x^\dagger+i a_y^\dagger}{\sqrt{2}},\qquad
+ a_-^\dagger=\frac{a_x^\dagger-i a_y^\dagger}{\sqrt{2}},
+\end{equation}
+with annihilation operators given by their adjoints. This unitary change of basis preserves the canonical ladder algebra and the vacuum. We define the dimensionless orbital angular momentum operator by
+\begin{equation}
+ \hat{L}_z=\frac{\hat{x}\hat{p}_y-\hat{y}\hat{p}_x}{\lambdabar}
+ =-i(a_x^\dagger a_y-a_y^\dagger a_x)
+ =N_+-N_-.
+\end{equation}
+In particular, $\comm{\hat{L}_z}{a_\pm^\dagger}=\pm a_\pm^\dagger$. The circular number states
+\begin{equation}
+ |n_+,n_-;q\rangle_{\mathrm{LG}}
+ =\frac{(a_+^\dagger)^{n_+}(a_-^\dagger)^{n_-}}{\sqrt{n_+!n_-!}}|0,0;q\rangle
+\end{equation}
+are simultaneous eigenstates of total order and angular momentum, with eigenvalues $n_++n_-$ and $n_+-n_-$. We now derive their position wavefunctions using these two occupation numbers.
+
+For the wavefunction, use the conventional indices
+\begin{equation}
+ \ell=n_+-n_-,\qquad p=\min(n_+,n_-),\qquad
+ n_++n_-=2p+|\ell|.
+\end{equation}
+The induction below remains indexed by the occupations $n_+,n_-$.
+
+\begin{prop}[Laguerre--Gaussian modes]
+Let $q(z)=z+iz_R$, with $z_R>0$, and choose the fundamental waist mode to be real and positive. Write $\rho=\sqrt{2}r/w(z)$ and denote the propagated two-dimensional fundamental Gaussian by
+\begin{equation}
+ G(r,z)=\sqrt{\frac{2}{\pi w^2(z)}}
+ \exp\left[-\frac{r^2}{w^2(z)}+\frac{ikr^2}{2R(z)}\right]e^{-i\zeta(z)}.
+\end{equation}
+The propagated circular ladder state has wavefunction
+\begin{equation}
+ \label{eq:circular_mode_laguerre}
+ u_{n_+,n_-}(r,\phi,z)
+ =(-1)^p\sqrt{\frac{p!}{(p+|\ell|)!}}\,
+ \rho^{|\ell|} L_p^{|\ell|}(\rho^2)e^{i\ell\phi}
+ e^{-i(n_++n_-)\zeta(z)}G(r,z),
+\end{equation}
+where $L_p^{|\ell|}$ is an associated Laguerre polynomial. Propagation is generated by $U_2(z)=\exp[-iz(\hat{p}_x^2+\hat{p}_y^2)/(2\lambdabar)]$.
+\end{prop}
+
+\begin{proof}
+The base case is $u_{0,0}=G$. By symmetry between the two circular operators, it suffices first to prove the expression for $n_+=j\ge k=n_-$. Put $\ell=j-k$, $\eta=\rho e^{i\phi}$, and $s=\eta\eta^*$. In this region the claimed expression is simply
+\begin{equation}
+ u_{jk}=(-1)^k\sqrt{\frac{k!}{j!}}\,
+ e^{-i(j+k)\zeta}\eta^\ell L_k^\ell(s)G.
+\end{equation}
+At a fixed plane, the product rule used in the HG proof gives
+\begin{equation}
+ a_+^\dagger[FG]=e^{-i\zeta}(\eta-\partial_{\eta^*})F\,G,
+ \qquad
+ a_-^\dagger[FG]=e^{-i\zeta}(\eta^*-\partial_\eta)F\,G.
+\end{equation}
+Here $\eta$ and $\eta^*$ are treated as independent variables in polynomial derivatives. Apply these operators to $F=\eta^\ell L_k^\ell(s)$ and use the two Laguerre recurrences
+\begin{equation}
+ \begin{aligned}
+ L_k^\ell-(L_k^\ell)'&=L_k^{\ell+1},\\
+ (s-\ell)L_k^\ell-s(L_k^\ell)'&=-(k+1)L_{k+1}^{\ell-1},\qquad \ell\ge1,
+ \end{aligned}
+\end{equation}
+where the prime denotes differentiation with respect to $s$. The first raises the power of $\eta$ by one; the second lowers it by one and raises the Laguerre degree. Including the normalization and phase factors, this gives
+\begin{equation}
+ \begin{aligned}
+ \frac{a_+^\dagger u_{jk}}{\sqrt{j+1}}
+ &=(-1)^k\sqrt{\frac{k!}{(j+1)!}}\,
+ e^{-i(j+k+1)\zeta}\eta^{\ell+1}L_k^{\ell+1}(s)G,\\
+ \frac{a_-^\dagger u_{jk}}{\sqrt{k+1}}
+ &=(-1)^{k+1}\sqrt{\frac{(k+1)!}{j!}}\,
+ e^{-i(j+k+1)\zeta}\eta^{\ell-1}L_{k+1}^{\ell-1}(s)G,
+ \qquad j>k.
+ \end{aligned}
+\end{equation}
+These are exactly the claimed expressions at $(j+1,k)$ and $(j,k+1)$. By the intertwining identities, they are also the actual propagated ladder states. Starting from $(0,0)$, these steps reach every pair with $j\ge k$: first raise the positive occupation to $j$, then the negative occupation to $k\le j$. This proves that half of the occupation lattice by induction.
+
+Exchanging the two circular operators replaces $\eta$ by $\eta^*$ in the spatial polynomial and exchanges $j,k$, while leaving $G$ and the total Gouy phase unchanged. The same proof therefore establishes $j<k$, completing the result.
+\end{proof}
+
+The phase has two sources: $G$ contributes $e^{-i\zeta}$, and the $n_++n_-$ creation operators contribute $e^{-i(n_++n_-)\zeta}$. Thus the total Gouy factor is $e^{-i(n_++n_-+1)\zeta}$, already fixed by the ladder construction.
+
+\section{Radial and azimuthal indices}
+
+In this notation, the proposition reads
+\begin{equation}
+ \begin{aligned}
+ u_{p\ell}(r,\phi,z)
+ &=\frac{(-1)^p}{w(z)}\sqrt{\frac{2p!}{\pi(p+|\ell|)!}}
+ \left(\frac{\sqrt{2}r}{w(z)}\right)^{|\ell|}
+ L_p^{|\ell|}\left(\frac{2r^2}{w^2(z)}\right)\\
+ &\quad\times\exp\left[-\frac{r^2}{w^2(z)}+\frac{ikr^2}{2R(z)}+i\ell\phi\right]
+ e^{-i(2p+|\ell|+1)\zeta(z)}.
+ \end{aligned}
+\end{equation}
+The constant factor $(-1)^p$ follows from our ladder definitions and the positive real fundamental waist mode. It can be absorbed into a different phase convention for individual modes, but is required for equality with the kets defined above. The index $p$ counts radial nodes away from the origin, and $\ell$ fixes the azimuthal phase and angular momentum:
+\begin{equation}
+ \hat{L}_z u_{p\ell}=-i\partial_\phi u_{p\ell}
+ =\ell u_{p\ell}.
+\end{equation}
+The eigenvalue $\ell$ is dimensionless; the corresponding orbital angular momentum per photon is $\hbar\ell$. Isotropic free propagation preserves both indices. The order $2p+|\ell|$ in the Gouy phase is simply the total circular occupation $n_++n_-$.
+
+\section{An arbitrary-angle astigmatic converter}
+
+Consider a mode built on a circular Gaussian incident on the first of two astigmatic lenses. The first lens, at $z=0$, introduces unequal wavefront curvatures along its principal axes. The beam then propagates freely to the second lens, placed where the transverse widths agree again. This lens restores equal curvatures, producing a circular output Gaussian. We calculate the relative phase of the two ladder operators through this complete system; HG-to-LG conversion is the quarter-wave case.
+
+The second lens changes the wavefront but not the intensity at its plane. It can therefore be omitted when only that intensity is required. Without it, the field generally retains an astigmatic phase and its converted intensity need not persist under further propagation. We include both lenses in the derivation below.
+
+We describe the first lens by its principal focal lengths $f_x$ and $f_y$, with $1/f_j=0$ for an unfocused axis and negative $f_j$ for a diverging axis. In an ideal quadratic-phase description, these can also represent the effective focal lengths of a tilted lens; their dependence on mechanical tilt and any higher aberrations are outside the present model. Write the incident circular beam parameter as
+\begin{equation}
+ \frac{1}{q_{\mathrm{in}}}=\frac{1}{R_{\mathrm{in}}}-i\frac{2\lambdabar}{w_{\mathrm{in}}^2}.
+\end{equation}
+Here $w_{\mathrm{in}}$ is the beam radius at the lens, not necessarily its waist radius. The first lens operator is
+\begin{equation}
+ V_1=\exp\left[-\frac{i}{2\lambdabar}
+ \left(\frac{\hat{x}^2}{f_x}+\frac{\hat{y}^2}{f_y}\right)\right].
+\end{equation}
+It preserves the circular amplitude at its plane while imposing different curvatures. The input kets and ladder operators are the original ones defined on the common Gaussian $q_{\mathrm{in}}$; no axis-dependent rephasing of the input basis is required.
+
+\subsection{The equal-width observation plane}
+
+Immediately after the first lens, let $q_j^+=q_{\mathrm{in}}/(1-q_{\mathrm{in}}/f_j)$. Applying \eqref{eq:q_free_propagation} along each axis gives
+\begin{equation}
+ q_j(z)=q_j^++z,\qquad
+ \frac{1}{q_j^+}=\frac{1}{q_{\mathrm{in}}}-\frac{1}{f_j},\qquad j=x,y.
+\end{equation}
+Define the dimensionless propagation factor
+\begin{equation}
+ h_j(z)=1+z\left(\frac{1}{q_{\mathrm{in}}}-\frac{1}{f_j}\right).
+\end{equation}
+Using $1/q_j(z)=1/R_j(z)-2i\lambdabar/w_j^2(z)$ gives
+\begin{equation}
+ \label{eq:converter_widths}
+ w_j^2(z)=w_{\mathrm{in}}^2|h_j(z)|^2
+ =w_{\mathrm{in}}^2\left\{\left[1+z\left(\frac{1}{R_{\mathrm{in}}}-\frac{1}{f_j}\right)\right]^2
+ +\left(\frac{2\lambdabar z}{w_{\mathrm{in}}^2}\right)^2\right\}.
+\end{equation}
+Their difference factors as
+\begin{equation}
+ w_x^2(z)-w_y^2(z)
+ =w_{\mathrm{in}}^2z\left(\frac{1}{f_y}-\frac{1}{f_x}\right)
+ \left[2+z\left(\frac{2}{R_{\mathrm{in}}}-\frac{1}{f_x}-\frac{1}{f_y}\right)\right].
+\end{equation}
+For $1/f_x\ne1/f_y$, the widths agree at the lens plane and at the nonzero plane
+\begin{equation}
+ \label{eq:converter_equal_width_plane}
+ \boxed{z_*=\frac{2}{1/f_x+1/f_y-2/R_{\mathrm{in}}}.}
+\end{equation}
+A downstream observation plane requires $1/f_x+1/f_y>2/R_{\mathrm{in}}$. If the denominator vanishes, there is no finite nonzero equal-width plane; if it is negative, the second plane lies in the backward continuation of the propagated beam. For $1/f_x=1/f_y$, the beam remains circular at every plane and there is no differential conversion phase. We henceforth consider the nontrivial case $z_*>0$.
+
+Equal widths determine where the second lens can restore a circular Gaussian by adjusting the curvatures. They do not yet imply HG-to-LG conversion: the relative operator phase through the system remains to be calculated.
+
+\subsection{The second lens and the system ray matrices}
+
+Immediately before the second lens, the beam has width $w_*=w_x(z_*)=w_y(z_*)$ and generally unequal radii $R_x(z_*)$ and $R_y(z_*)$. Let the second lens have principal focal lengths $f_{2x}$ and $f_{2y}$. To produce a common output radius $R_{\mathrm{out}}$, choose
+\begin{equation}
+ \label{eq:converter_output_lens}
+ \frac{1}{f_{2j}}=\frac{1}{R_j(z_*)}-\frac{1}{R_{\mathrm{out}}},
+ \qquad j=x,y.
+\end{equation}
+Equivalently, its differential focusing must satisfy
+\begin{equation}
+ \frac{1}{f_{2x}}-\frac{1}{f_{2y}}
+ =\frac{1}{R_x(z_*)}-\frac{1}{R_y(z_*)}.
+\end{equation}
+The common output curvature need not vanish. For example, a cylindrical second lens with $1/f_{2y}=0$ leaves $R_{\mathrm{out}}=R_y(z_*)$ and corrects only the $x$ curvature. The output Gaussian has parameter
+\begin{equation}
+ \frac{1}{q_{\mathrm{out}}}=\frac{1}{R_{\mathrm{out}}}
+ -i\frac{2\lambdabar}{w_*^2}.
+\end{equation}
+The second lens and complete propagation operators are
+\begin{equation}
+ V_2=\exp\left[-\frac{i}{2\lambdabar}
+ \left(\frac{\hat{x}^2}{f_{2x}}+\frac{\hat{y}^2}{f_{2y}}\right)\right],
+ \qquad U=V_2U_{\mathrm{FP}}(z_*)V_1.
+ \label{eq:converter_system_operator}
+\end{equation}
+For each transverse axis, the system ray matrix is
+\begin{equation}
+ \begin{aligned}
+ S_j&=\begin{pmatrix}1&0\\-1/f_{2j}&1\end{pmatrix}
+ \begin{pmatrix}1&z_*\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-1/f_j&1\end{pmatrix}\\
+ &=\begin{pmatrix}
+ 1-z_*/f_j&z_*\\
+ -1/f_j-(1-z_*/f_j)/f_{2j}&1-z_*/f_{2j}
+ \end{pmatrix}
+ =\begin{pmatrix}A_j&B_j\\C_j&D_j\end{pmatrix}.
+ \end{aligned}
+\end{equation}
+By \eqref{eq:converter_output_lens}, both matrices send $q_{\mathrm{in}}$ to the same $q_{\mathrm{out}}$. In what follows, $q_j(z_*)$ always denotes the parameter just before the second lens, whereas $q_{\mathrm{out}}$ denotes the common parameter just after it.
+
+\subsection{Transporting the original creation operators}
+
+For a real ray matrix $S=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$ with $AD-BC=1$, our convention is $U^\dagger\boldsymbol{\hat\xi}U=S\boldsymbol{\hat\xi}$. Transporting a creation operator uses the inverse conjugation:
+\begin{equation}
+ U\hat{x}U^\dagger=D\hat{x}-B\hat{p},\qquad
+ U\hat{p}U^\dagger=-C\hat{x}+A\hat{p}.
+\end{equation}
+Consequently,
+\begin{equation}
+ \begin{aligned}
+ U(\hat{x}-q_{\mathrm{in}}\hat{p})U^\dagger
+ &=(Cq_{\mathrm{in}}+D)\hat{x}-(Aq_{\mathrm{in}}+B)\hat{p}\\
+ &=(Cq_{\mathrm{in}}+D)(\hat{x}-q_{\mathrm{out}}\hat{p}),
+ \end{aligned}
+\end{equation}
+where $q_{\mathrm{out}}=(Aq_{\mathrm{in}}+B)/(Cq_{\mathrm{in}}+D)$. Since
+\begin{equation}
+ \operatorname{Im}q_{\mathrm{out}}
+ =\frac{\operatorname{Im}q_{\mathrm{in}}}{|Cq_{\mathrm{in}}+D|^2},
+\end{equation}
+the normalization of $a^\dagger(q)$ absorbs the modulus, leaving
+\begin{equation}
+ \label{eq:converter_abcd_ladder}
+ Ua^\dagger(q_{\mathrm{in}})U^\dagger
+ =\gamma a^\dagger(q_{\mathrm{out}}),\qquad
+ \gamma=\frac{Cq_{\mathrm{in}}+D}{|Cq_{\mathrm{in}}+D|}.
+\end{equation}
+For free propagation alone, $C=0$ and $D=1$, so $\gamma=1$. This is the earlier intertwining identity with an evolving output parameter. In \eqref{eq:converter_system_operator}, however, the two lenses and intervening propagation connect circular input and output Gaussians, and the composite factors need not be one.
+
+Applying \eqref{eq:converter_abcd_ladder} to $S_x$ and $S_y$ gives
+\begin{equation}
+ Ua_j^\dagger(q_{\mathrm{in}})U^\dagger
+ =\gamma_j a_j^\dagger(q_{\mathrm{out}}),\qquad
+ \frac{\gamma_x}{\gamma_y}=e^{-i\theta}.
+\end{equation}
+This defines $\theta$ as the full relative phase, modulo $2\pi$. In particular, $\theta=\pi/2$ is a quarter-wave converter.
+
+\subsection{The converter angle}
+
+The phase can be evaluated directly from the system matrices. Using the second-lens relation $1/q_{\mathrm{out}}=1/q_j(z_*)-1/f_{2j}$ gives
+\begin{equation}
+ \begin{aligned}
+ C_jq_{\mathrm{in}}+D_j
+ &=\left(1-\frac{q_{\mathrm{in}}}{f_j}\right)
+ -\frac{(1-z_*/f_j)q_{\mathrm{in}}+z_*}{f_{2j}}\\
+ &=\left(\frac{1}{q_j(z_*)}-\frac{1}{f_{2j}}\right)
+ \bigl[(1-z_*/f_j)q_{\mathrm{in}}+z_*\bigr]\\
+ &=\frac{q_{\mathrm{in}}}{q_{\mathrm{out}}}h_j(z_*).
+ \end{aligned}
+\end{equation}
+The prefactor is common to both axes, so
+\begin{equation}
+ \frac{\gamma_x}{\gamma_y}
+ =\frac{h_x(z_*)/|h_x(z_*)|}{h_y(z_*)/|h_y(z_*)|}.
+\end{equation}
+A branch-safe expression for the relative phase is therefore
+\begin{equation}
+ \label{eq:converter_phase_general}
+ \begin{aligned}
+ \theta(z)&=\arg\left[1+z\left(\frac{1}{q_{\mathrm{in}}^*}-\frac{1}{f_x}\right)\right]\\
+ &\quad-\arg\left[1+z\left(\frac{1}{q_{\mathrm{in}}^*}-\frac{1}{f_y}\right)\right].
+ \end{aligned}
+\end{equation}
+For $z>0$, both complex numbers lie in the upper half-plane. Their arguments can be evaluated with
+\begin{equation}
+ \operatorname{atan2}\left(\frac{2\lambdabar z}{w_{\mathrm{in}}^2},
+ 1+z\left[\frac{1}{R_{\mathrm{in}}}-\frac{1}{f_j}\right]\right).
+\end{equation}
+At general $z$, this expression gives the differential Gouy increment in the astigmatic propagation interval. The converter angle is its value at $z_*$, where the second lens can restore a circular output Gaussian.
+
+The equal-width condition gives
+\begin{equation}
+ \begin{aligned}
+ 1+z_*\left(\frac{1}{R_{\mathrm{in}}}-\frac{1}{f_x}\right)
+ &=-\frac{z_*}{2}\left(\frac{1}{f_x}-\frac{1}{f_y}\right),\\
+ 1+z_*\left(\frac{1}{R_{\mathrm{in}}}-\frac{1}{f_y}\right)
+ &=\frac{z_*}{2}\left(\frac{1}{f_x}-\frac{1}{f_y}\right).
+ \end{aligned}
+\end{equation}
+The two complex numbers in \eqref{eq:converter_phase_general} therefore have opposite real parts and the same positive imaginary part. Their argument difference is
+\begin{equation}
+ \label{eq:converter_angle}
+ \boxed{\theta=2\arctan\left[\frac{w_{\mathrm{in}}^2}{4\lambdabar}
+ \left(\frac{1}{f_x}-\frac{1}{f_y}\right)\right].}
+\end{equation}
+This selects the representative $-\pi<\theta<\pi$ for the downstream plane. The sum of the inverse focal lengths and the incident curvature determine $z_*$; their difference and the incident beam width determine the angle there. For a prescribed angle in this range,
+\begin{equation}
+ \frac{1}{f_x}-\frac{1}{f_y}=\frac{4\lambdabar}{w_{\mathrm{in}}^2}\tan(\theta/2),
+\end{equation}
+together with $1/f_x+1/f_y>2/R_{\mathrm{in}}$ to ensure a downstream equal-width plane.
+
+\subsection{Connection with differential Gouy phase}
+
+The ABCD result also identifies the differential phase accumulated in the astigmatic interval. Define $\zeta(q)=\arctan[\operatorname{Re}q/\operatorname{Im}q]$, so that $q/|q|=i e^{-i\zeta(q)}$. For any thin lens,
+\begin{equation}
+ q_{\mathrm{out}}=\frac{q_{\mathrm{in}}}{1-q_{\mathrm{in}}/f}
+ \quad\Longrightarrow\quad
+ \gamma_{\mathrm{lens}}
+ =e^{i[\zeta(q_{\mathrm{out}})-\zeta(q_{\mathrm{in}})]}.
+\end{equation}
+The first lens contributes $e^{i[\zeta(q_j^+)-\zeta(q_{\mathrm{in}})]}$, free propagation contributes one, and the second lens contributes $e^{i[\zeta(q_{\mathrm{out}})-\zeta(q_j(z_*))]}$. Their product is
+\begin{equation}
+ \gamma_j=e^{i[\zeta(q_{\mathrm{out}})-\zeta(q_{\mathrm{in}})]}e^{-i\Delta\zeta_j},\qquad
+ \Delta\zeta_j=\zeta(q_j^++z_*)-\zeta(q_j^+).
+\end{equation}
+The common input and output contribution cancels in the ratio:
+\begin{equation}
+ \theta=\Delta\zeta_x-\Delta\zeta_y\pmod{2\pi}.
+\end{equation}
+Indeed, $q_j^++z=q_j^+h_j(z)$ gives $\Delta\zeta_j=-\arg h_j(z)$ with the continuous free-propagation branch, reproducing \eqref{eq:converter_phase_general}. Thus a unit scalar factor for free propagation in the evolving ladder basis is consistent with a nonzero differential Gouy phase through the full system with circular input and output Gaussians.
+
+\subsection{Action on arbitrary modes and the quarter-wave case}
+
+The adjoint of \eqref{eq:converter_abcd_ladder} shows that the propagated vacuum is annihilated by both output annihilation operators. Unitarity and uniqueness of the Gaussian vacuum therefore give
+\begin{equation}
+ U|0,0;q_{\mathrm{in}},q_{\mathrm{in}}\rangle
+ =e^{i\phi_0}|0,0;q_{\mathrm{out}},q_{\mathrm{out}}\rangle.
+\end{equation}
+Only this fundamental phase needs to be carried separately. Repeated application of the creation operators yields
+\begin{equation}
+ U|n,m;q_{\mathrm{in}},q_{\mathrm{in}}\rangle_{\mathrm{HG}}
+ =e^{i\phi_0}\gamma_x^n\gamma_y^m
+ |n,m;q_{\mathrm{out}},q_{\mathrm{out}}\rangle_{\mathrm{HG}}.
+\end{equation}
+Within a fixed total order $M=n+m$, the factor is a common $e^{i\phi_0}\gamma_y^M$ times $e^{-in\theta}$. This determines the arbitrary-angle transformation of any superposition at that order, without introducing a separate higher order Gouy-phase law.
+
+For example, a diagonal first-order HG input transforms, up to a common phase, into
+\begin{equation}
+ \frac{e^{-i\theta}|1,0;q_{\mathrm{out}},q_{\mathrm{out}}\rangle_{\mathrm{HG}}
+       +|0,1;q_{\mathrm{out}},q_{\mathrm{out}}\rangle_{\mathrm{HG}}}{\sqrt{2}}.
+\end{equation}
+For arbitrary order, define the diagonal input operators
+\begin{equation}
+ d_{1,2}^\dagger=\frac{a_x^\dagger(q_{\mathrm{in}})\pm a_y^\dagger(q_{\mathrm{in}})}{\sqrt{2}}.
+\end{equation}
+Their transforms are
+\begin{equation}
+ Ud_{1,2}^\dagger U^\dagger
+ =\frac{\gamma_x}{\sqrt{2}}
+ \left[a_x^\dagger(q_{\mathrm{out}})\pm e^{i\theta}a_y^\dagger(q_{\mathrm{out}})\right].
+\end{equation}
+At $\theta=\pi/2$, these are $\gamma_x a_+^\dagger$ and $\gamma_x a_-^\dagger$. Abbreviating the input vacuum as $|0,0\rangle_{\mathrm{in}}$, we obtain
+\begin{equation}
+ U\frac{(d_1^\dagger)^n(d_2^\dagger)^m}{\sqrt{n!m!}}|0,0\rangle_{\mathrm{in}}
+ =e^{i\phi_0}\gamma_x^{n+m}|n_+=n,n_-=m;q_{\mathrm{out}}\rangle_{\mathrm{LG}}.
+\end{equation}
+Thus $p=\min(n,m)$ and $\ell=n-m$. For $\theta=-\pi/2$, the circular operators are exchanged and $\ell$ changes sign. Equation \eqref{eq:converter_angle} gives the quarter-wave condition $1/f_x-1/f_y=\pm4\lambdabar/w_{\mathrm{in}}^2$, in addition to the downstream-plane condition.
+
+The second lens restores a common wavefront curvature, so the quarter-wave output is a full LG mode. The following examples determine its focal length together with the incident beam and lens separation.
+
+\section{Examples of astigmatic converters}
+
+We now design quarter-wave converters with two cylindrical lenses focusing along the same axis, requiring circular input and output Gaussians. There are two natural choices: prescribe a flat incident wavefront and determine the two focal lengths, or prescribe identical lenses and determine the incident curvature.
+
+\subsection{Prescribing a flat incident wavefront}
+
+First require $1/R_{\mathrm{in}}=0$, placing the incident waist at the first lens. Let this lens have $f_x=f>0$ and $1/f_y=0$, and leave the focal length of the second lens to be determined. Equations \eqref{eq:converter_equal_width_plane} and \eqref{eq:converter_angle} give
+\begin{equation}
+ z_*=2f,\qquad
+ \theta=2\arctan\frac{w_{\mathrm{in}}^2}{4\lambdabar f}.
+\end{equation}
+The equal-width plane is fixed by $f$, while the input waist radius sets the converter angle. A quarter-wave converter requires
+\begin{equation}
+ w_{\mathrm{in}}^2=4\lambdabar f.
+\end{equation}
+Immediately before the second lens, a diagonal HG input already has LG intensity at $z=2f$, but the wavefront is still astigmatic:
+\begin{equation}
+ \frac{1}{R_x(2f)}=\frac{3}{4f},\qquad
+ \frac{1}{R_y(2f)}=\frac{1}{4f}.
+\end{equation}
+Their difference is $1/(2f)$. Denoting the second lens's focal length by $f_2$, equality of the output curvatures requires
+\begin{equation}
+ \frac{1}{R_x(2f)}-\frac{1}{f_2}=\frac{1}{R_y(2f)}
+ \quad\Longrightarrow\quad
+ \boxed{f_2=2f,\qquad L=2f.}
+\end{equation}
+Thus a flat incident wavefront requires unequal focal lengths in this arrangement: the second lens has twice the focal length of the first.
+
+\subsection{Prescribing identical lenses}
+
+This choice gives the $\pi/2$ converter of Beijersbergen et al.\ \cite[Fig.~3(a)]{beijersbergen_astigmatic_1993}.
+
+Alternatively, require both cylindrical lenses to have the same focal length $f>0$, and let their separation $L$ and the incident curvature be determined by the conversion conditions. Both lenses focus in $x$. As before, we require quarter-wave conversion and equal widths and curvatures after the second lens.
+
+The first lens and free propagation must produce equal widths and the relative phase $\theta=\pi/2$. The general formulas give
+\begin{equation}
+ L=\frac{2}{1/f-2/R_{\mathrm{in}}},\qquad
+ w_{\mathrm{in}}^2=4\lambdabar f.
+\end{equation}
+It remains to impose curvature matching by the second lens. To compute the curvature difference immediately before it, use $q_j(L)=q_j^+h_j(L)$. For the first cylindrical lens,
+\begin{equation}
+ \frac{1}{q_x(L)}-\frac{1}{q_y(L)}
+ =\frac{-1/f}{h_x(L)h_y(L)}.
+\end{equation}
+At the equal-width plane, the quarter-wave width condition gives
+\begin{equation}
+ h_x(L)=-\frac{L}{2f}(1+i),\qquad
+ h_y(L)=\frac{L}{2f}(1-i),\qquad
+ h_x(L)h_y(L)=-\frac{L^2}{2f^2}.
+\end{equation}
+The inverse-parameter difference is therefore real, as expected for equal widths, and
+\begin{equation}
+ \frac{1}{R_x(L)}-\frac{1}{R_y(L)}=\frac{2f}{L^2}.
+\end{equation}
+The second lens subtracts $1/f$ from the $x$ curvature and leaves the $y$ curvature unchanged. Thus equal output curvatures require
+\begin{equation}
+ \frac{2f}{L^2}-\frac{1}{f}=0
+ \quad\Longrightarrow\quad
+ \boxed{L=\sqrt{2}\,f.}
+\end{equation}
+Substituting this separation into the equal-width condition fixes the incident curvature:
+\begin{equation}
+ \boxed{\frac{1}{R_{\mathrm{in}}}=\frac{1-\sqrt{2}}{2f},\qquad
+ w_{\mathrm{in}}^2=4\lambdabar f.}
+\end{equation}
+The required incident curvature is nonzero and negative: the beam must be converging at the first lens. Thus identical lenses require moving the incident waist away from the first lens. Equivalently, the required input beam parameter is
+\begin{equation}
+ q_{\mathrm{in}}
+ =-\frac{f}{\sqrt{2}}+i\left(1+\frac{1}{\sqrt{2}}\right)f.
+\end{equation}
+Since neither lens focuses in $y$, the common parameter immediately after the second lens is
+\begin{equation}
+ q_{\mathrm{out}}=q_{\mathrm{in}}+L
+ =\frac{f}{\sqrt{2}}+i\left(1+\frac{1}{\sqrt{2}}\right)f.
+\end{equation}
+The first lens and propagation provide the quarter-wave intensity conversion; the second lens preserves that intensity while restoring equal curvatures. Consequently, a diagonal HG input of orders $(n,m)$ becomes a full LG field with $p=\min(n,m)$ and $\ell=n-m$, up to a common phase. Interchanging the focusing axes reverses the handedness.
 
 \chapter{Numerical solution}
 
-From the analytical point of view, the Fresnel diffraction integral \eqref{eq:fresnel_diffraction} would be the most straightforward way to compute the solution of the paraxial wave equation. However, it is often not practical to compute this integral directly. Instead, we will use a numerical method based on the angular spectrum method, which is often more efficient from a computational point of view.
+From the analytical point of view, the Fresnel diffraction integral \eqref{eq:fresnel_envelope_1d} would be the most straightforward way to compute the solution of the paraxial wave equation. However, it is often not practical to compute this integral directly. Instead, we will use a numerical method based on the angular spectrum method, which is often more efficient from a computational point of view.
 
 To simplify the notation, we will assume a single transverse dimension, i.e., we will consider the paraxial wave equation in 1 transverse dimension, with a solution $u(x,z)$. The extension to two transverse  is straightforward.
 
