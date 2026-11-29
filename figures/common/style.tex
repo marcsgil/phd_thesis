@@ -1,0 +1,9 @@
+% Shared TikZ styles for thesis figures. Loaded once in the preamble:
+%   \usepackage{tikz}
+%   \input{figures/common/style.tex}
+\tikzset{
+  figure overlay/.style={>=stealth, font=\normalsize},   % labels use the body font
+  dimension/.style={<->, thin},                          % dimension arrows
+  guide/.style={thin, gray},                             % extension / guide lines
+  axis arrow/.style={->, thin},                          % coordinate triads
+}

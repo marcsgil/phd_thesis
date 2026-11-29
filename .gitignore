@@ -22,3 +22,8 @@ wheels/
 *plots
 
 *.DS_Store
+
+# Blender backups
+*.blend1
+
+Claude outputs

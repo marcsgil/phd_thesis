@@ -12,6 +12,8 @@
             bottom=3cm]{geometry}
 
 \usepackage{graphicx}
+\usepackage{tikz}
+\input{figures/common/style.tex}
 
 \usepackage{hyperref}
 \hypersetup{
@@ -61,7 +63,7 @@ where $\psi(\mathbf{r})$ is a complex function describing an envelope that modul
 \end{equation}
 
 \begin{figure}[h]
-    \includegraphics[scale=0.7]{images/feixe_paraxial.png}
+    \includegraphics[scale=0.7]{figures/paraxial_beam/paraxial_beam.png}
     \centering
     \caption{Envelope of a paraxial beam.}
     \label{fig: paraxial beam}
@@ -1158,7 +1160,7 @@ Equivalently, its differential focusing must satisfy
  \frac{1}{f_{2x}}-\frac{1}{f_{2y}}
  =\frac{1}{R_x(z_*)}-\frac{1}{R_y(z_*)}.
 \end{equation}
-The common output curvature need not vanish. For example, a cylindrical second lens with $1/f_{2y}=0$ leaves $R_{\mathrm{out}}=R_y(z_*)$ and corrects only the $x$ curvature. The output Gaussian has parameter
+The common output curvature need not vanish. For example, a cylindrical second lens with $1/f_{2x}=0$ leaves $R_{\mathrm{out}}=R_x(z_*)$ and corrects only the $y$ curvature. The output Gaussian has parameter
 \begin{equation}
  \frac{1}{q_{\mathrm{out}}}=\frac{1}{R_{\mathrm{out}}}
  -i\frac{2\lambdabar}{w_*^2}.
@@ -1218,7 +1220,7 @@ Applying \eqref{eq:converter_abcd_ladder} to $S_x$ and $S_y$ gives
 \begin{equation}
  Ua_j^\dagger(q_{\mathrm{in}})U^\dagger
  =\gamma_j a_j^\dagger(q_{\mathrm{out}}),\qquad
- \frac{\gamma_x}{\gamma_y}=e^{-i\theta}.
+ \frac{\gamma_y}{\gamma_x}=e^{-i\theta}.
 \end{equation}
 This defines $\theta$ as the full relative phase, modulo $2\pi$. In particular, $\theta=\pi/2$ is a quarter-wave converter.
 
@@ -1237,15 +1239,15 @@ The phase can be evaluated directly from the system matrices. Using the second-l
 \end{equation}
 The prefactor is common to both axes, so
 \begin{equation}
- \frac{\gamma_x}{\gamma_y}
- =\frac{h_x(z_*)/|h_x(z_*)|}{h_y(z_*)/|h_y(z_*)|}.
+ \frac{\gamma_y}{\gamma_x}
+ =\frac{h_y(z_*)/|h_y(z_*)|}{h_x(z_*)/|h_x(z_*)|}.
 \end{equation}
 A branch-safe expression for the relative phase is therefore
 \begin{equation}
  \label{eq:converter_phase_general}
  \begin{aligned}
- \theta(z)&=\arg\left[1+z\left(\frac{1}{q_{\mathrm{in}}^*}-\frac{1}{f_x}\right)\right]\\
- &\quad-\arg\left[1+z\left(\frac{1}{q_{\mathrm{in}}^*}-\frac{1}{f_y}\right)\right].
+ \theta(z)&=\arg\left[1+z\left(\frac{1}{q_{\mathrm{in}}^*}-\frac{1}{f_y}\right)\right]\\
+ &\quad-\arg\left[1+z\left(\frac{1}{q_{\mathrm{in}}^*}-\frac{1}{f_x}\right)\right].
  \end{aligned}
 \end{equation}
 For $z>0$, both complex numbers lie in the upper half-plane. Their arguments can be evaluated with
@@ -1258,21 +1260,21 @@ At general $z$, this expression gives the differential Gouy increment in the ast
 The equal-width condition gives
 \begin{equation}
  \begin{aligned}
- 1+z_*\left(\frac{1}{R_{\mathrm{in}}}-\frac{1}{f_x}\right)
- &=-\frac{z_*}{2}\left(\frac{1}{f_x}-\frac{1}{f_y}\right),\\
  1+z_*\left(\frac{1}{R_{\mathrm{in}}}-\frac{1}{f_y}\right)
- &=\frac{z_*}{2}\left(\frac{1}{f_x}-\frac{1}{f_y}\right).
+ &=-\frac{z_*}{2}\left(\frac{1}{f_y}-\frac{1}{f_x}\right),\\
+ 1+z_*\left(\frac{1}{R_{\mathrm{in}}}-\frac{1}{f_x}\right)
+ &=\frac{z_*}{2}\left(\frac{1}{f_y}-\frac{1}{f_x}\right).
  \end{aligned}
 \end{equation}
 The two complex numbers in \eqref{eq:converter_phase_general} therefore have opposite real parts and the same positive imaginary part. Their argument difference is
 \begin{equation}
  \label{eq:converter_angle}
  \boxed{\theta=2\arctan\left[\frac{w_{\mathrm{in}}^2}{4\lambdabar}
- \left(\frac{1}{f_x}-\frac{1}{f_y}\right)\right].}
+ \left(\frac{1}{f_y}-\frac{1}{f_x}\right)\right].}
 \end{equation}
 This selects the representative $-\pi<\theta<\pi$ for the downstream plane. The sum of the inverse focal lengths and the incident curvature determine $z_*$; their difference and the incident beam width determine the angle there. For a prescribed angle in this range,
 \begin{equation}
- \frac{1}{f_x}-\frac{1}{f_y}=\frac{4\lambdabar}{w_{\mathrm{in}}^2}\tan(\theta/2),
+ \frac{1}{f_y}-\frac{1}{f_x}=\frac{4\lambdabar}{w_{\mathrm{in}}^2}\tan(\theta/2),
 \end{equation}
 together with $1/f_x+1/f_y>2/R_{\mathrm{in}}$ to ensure a downstream equal-width plane.
 
@@ -1292,7 +1294,7 @@ The first lens contributes $e^{i[\zeta(q_j^+)-\zeta(q_{\mathrm{in}})]}$, free pr
 \end{equation}
 The common input and output contribution cancels in the ratio:
 \begin{equation}
- \theta=\Delta\zeta_x-\Delta\zeta_y\pmod{2\pi}.
+ \theta=\Delta\zeta_y-\Delta\zeta_x\pmod{2\pi}.
 \end{equation}
 Indeed, $q_j^++z=q_j^+h_j(z)$ gives $\Delta\zeta_j=-\arg h_j(z)$ with the continuous free-propagation branch, reproducing \eqref{eq:converter_phase_general}. Thus a unit scalar factor for free propagation in the evolving ladder basis is consistent with a nonzero differential Gouy phase through the full system with circular input and output Gaussians.
 
@@ -1309,29 +1311,29 @@ Only this fundamental phase needs to be carried separately. Repeated application
  =e^{i\phi_0}\gamma_x^n\gamma_y^m
  |n,m;q_{\mathrm{out}},q_{\mathrm{out}}\rangle_{\mathrm{HG}}.
 \end{equation}
-Within a fixed total order $M=n+m$, the factor is a common $e^{i\phi_0}\gamma_y^M$ times $e^{-in\theta}$. This determines the arbitrary-angle transformation of any superposition at that order, without introducing a separate higher order Gouy-phase law.
+Within a fixed total order $M=n+m$, the factor is a common $e^{i\phi_0}\gamma_x^M$ times $e^{-im\theta}$. This determines the arbitrary-angle transformation of any superposition at that order, without introducing a separate higher order Gouy-phase law.
 
 For example, a diagonal first-order HG input transforms, up to a common phase, into
 \begin{equation}
- \frac{e^{-i\theta}|1,0;q_{\mathrm{out}},q_{\mathrm{out}}\rangle_{\mathrm{HG}}
-       +|0,1;q_{\mathrm{out}},q_{\mathrm{out}}\rangle_{\mathrm{HG}}}{\sqrt{2}}.
+ \frac{|1,0;q_{\mathrm{out}},q_{\mathrm{out}}\rangle_{\mathrm{HG}}
+       +e^{-i\theta}|0,1;q_{\mathrm{out}},q_{\mathrm{out}}\rangle_{\mathrm{HG}}}{\sqrt{2}}.
 \end{equation}
 For arbitrary order, define the diagonal input operators
 \begin{equation}
- d_{1,2}^\dagger=\frac{a_x^\dagger(q_{\mathrm{in}})\pm a_y^\dagger(q_{\mathrm{in}})}{\sqrt{2}}.
+ d_{1,2}^\dagger=\frac{a_x^\dagger(q_{\mathrm{in}})\mp a_y^\dagger(q_{\mathrm{in}})}{\sqrt{2}}.
 \end{equation}
 Their transforms are
 \begin{equation}
  Ud_{1,2}^\dagger U^\dagger
  =\frac{\gamma_x}{\sqrt{2}}
- \left[a_x^\dagger(q_{\mathrm{out}})\pm e^{i\theta}a_y^\dagger(q_{\mathrm{out}})\right].
+ \left[a_x^\dagger(q_{\mathrm{out}})\mp e^{-i\theta}a_y^\dagger(q_{\mathrm{out}})\right].
 \end{equation}
 At $\theta=\pi/2$, these are $\gamma_x a_+^\dagger$ and $\gamma_x a_-^\dagger$. Abbreviating the input vacuum as $|0,0\rangle_{\mathrm{in}}$, we obtain
 \begin{equation}
  U\frac{(d_1^\dagger)^n(d_2^\dagger)^m}{\sqrt{n!m!}}|0,0\rangle_{\mathrm{in}}
  =e^{i\phi_0}\gamma_x^{n+m}|n_+=n,n_-=m;q_{\mathrm{out}}\rangle_{\mathrm{LG}}.
 \end{equation}
-Thus $p=\min(n,m)$ and $\ell=n-m$. For $\theta=-\pi/2$, the circular operators are exchanged and $\ell$ changes sign. Equation \eqref{eq:converter_angle} gives the quarter-wave condition $1/f_x-1/f_y=\pm4\lambdabar/w_{\mathrm{in}}^2$, in addition to the downstream-plane condition.
+Thus $p=\min(n,m)$ and $\ell=n-m$. For $\theta=-\pi/2$, the circular operators are exchanged and $\ell$ changes sign. Equation \eqref{eq:converter_angle} gives the quarter-wave condition $1/f_y-1/f_x=\pm4\lambdabar/w_{\mathrm{in}}^2$, in addition to the downstream-plane condition.
 
 The second lens restores a common wavefront curvature, so the quarter-wave output is a full LG mode. The following examples determine its focal length together with the incident beam and lens separation.
 
@@ -1341,7 +1343,7 @@ We now design quarter-wave converters with two cylindrical lenses focusing along
 
 \subsection{Prescribing a flat incident wavefront}
 
-First require $1/R_{\mathrm{in}}=0$, placing the incident waist at the first lens. Let this lens have $f_x=f>0$ and $1/f_y=0$, and leave the focal length of the second lens to be determined. Equations \eqref{eq:converter_equal_width_plane} and \eqref{eq:converter_angle} give
+First require $1/R_{\mathrm{in}}=0$, placing the incident waist at the first lens. Let this lens have $f_y=f>0$ and $1/f_x=0$, and leave the focal length of the second lens to be determined. Equations \eqref{eq:converter_equal_width_plane} and \eqref{eq:converter_angle} give
 \begin{equation}
  z_*=2f,\qquad
  \theta=2\arctan\frac{w_{\mathrm{in}}^2}{4\lambdabar f}.
@@ -1352,12 +1354,12 @@ The equal-width plane is fixed by $f$, while the input waist radius sets the con
 \end{equation}
 Immediately before the second lens, a diagonal HG input already has LG intensity at $z=2f$, but the wavefront is still astigmatic:
 \begin{equation}
- \frac{1}{R_x(2f)}=\frac{3}{4f},\qquad
- \frac{1}{R_y(2f)}=\frac{1}{4f}.
+ \frac{1}{R_y(2f)}=\frac{3}{4f},\qquad
+ \frac{1}{R_x(2f)}=\frac{1}{4f}.
 \end{equation}
 Their difference is $1/(2f)$. Denoting the second lens's focal length by $f_2$, equality of the output curvatures requires
 \begin{equation}
- \frac{1}{R_x(2f)}-\frac{1}{f_2}=\frac{1}{R_y(2f)}
+ \frac{1}{R_y(2f)}-\frac{1}{f_2}=\frac{1}{R_x(2f)}
  \quad\Longrightarrow\quad
  \boxed{f_2=2f,\qquad L=2f.}
 \end{equation}
@@ -1367,7 +1369,14 @@ Thus a flat incident wavefront requires unequal focal lengths in this arrangemen
 
 This choice gives the $\pi/2$ converter of Beijersbergen et al.\ \cite[Fig.~3(a)]{beijersbergen_astigmatic_1993}.
 
-Alternatively, require both cylindrical lenses to have the same focal length $f>0$, and let their separation $L$ and the incident curvature be determined by the conversion conditions. Both lenses focus in $x$. As before, we require quarter-wave conversion and equal widths and curvatures after the second lens.
+\begin{figure}[h]
+  \centering
+  \input{figures/mode_converter/mode_converter.tex}
+  \caption{Astigmatic $\pi/2$ converter with identical cylindrical lenses of focal length $f$, both focusing along $y$ and separated by $L=\sqrt{2}\,f$. The transverse profiles are the computed intensities of a diagonal first-order HG input, which leaves the converter as an LG mode.}
+  \label{fig:beijersbergen_converter}
+\end{figure}
+
+Alternatively, require both cylindrical lenses to have the same focal length $f>0$, and let their separation $L$ and the incident curvature be determined by the conversion conditions. Both lenses focus in $y$. As before, we require quarter-wave conversion and equal widths and curvatures after the second lens.
 
 The first lens and free propagation must produce equal widths and the relative phase $\theta=\pi/2$. The general formulas give
 \begin{equation}
@@ -1376,20 +1385,20 @@ The first lens and free propagation must produce equal widths and the relative p
 \end{equation}
 It remains to impose curvature matching by the second lens. To compute the curvature difference immediately before it, use $q_j(L)=q_j^+h_j(L)$. For the first cylindrical lens,
 \begin{equation}
- \frac{1}{q_x(L)}-\frac{1}{q_y(L)}
+ \frac{1}{q_y(L)}-\frac{1}{q_x(L)}
  =\frac{-1/f}{h_x(L)h_y(L)}.
 \end{equation}
 At the equal-width plane, the quarter-wave width condition gives
 \begin{equation}
- h_x(L)=-\frac{L}{2f}(1+i),\qquad
- h_y(L)=\frac{L}{2f}(1-i),\qquad
+ h_y(L)=-\frac{L}{2f}(1+i),\qquad
+ h_x(L)=\frac{L}{2f}(1-i),\qquad
  h_x(L)h_y(L)=-\frac{L^2}{2f^2}.
 \end{equation}
 The inverse-parameter difference is therefore real, as expected for equal widths, and
 \begin{equation}
- \frac{1}{R_x(L)}-\frac{1}{R_y(L)}=\frac{2f}{L^2}.
+ \frac{1}{R_y(L)}-\frac{1}{R_x(L)}=\frac{2f}{L^2}.
 \end{equation}
-The second lens subtracts $1/f$ from the $x$ curvature and leaves the $y$ curvature unchanged. Thus equal output curvatures require
+The second lens subtracts $1/f$ from the $y$ curvature and leaves the $x$ curvature unchanged. Thus equal output curvatures require
 \begin{equation}
  \frac{2f}{L^2}-\frac{1}{f}=0
  \quad\Longrightarrow\quad
@@ -1405,12 +1414,12 @@ The required incident curvature is nonzero and negative: the beam must be conver
  q_{\mathrm{in}}
  =-\frac{f}{\sqrt{2}}+i\left(1+\frac{1}{\sqrt{2}}\right)f.
 \end{equation}
-Since neither lens focuses in $y$, the common parameter immediately after the second lens is
+Since neither lens focuses in $x$, the common parameter immediately after the second lens is
 \begin{equation}
  q_{\mathrm{out}}=q_{\mathrm{in}}+L
  =\frac{f}{\sqrt{2}}+i\left(1+\frac{1}{\sqrt{2}}\right)f.
 \end{equation}
-The first lens and propagation provide the quarter-wave intensity conversion; the second lens preserves that intensity while restoring equal curvatures. Consequently, a diagonal HG input of orders $(n,m)$ becomes a full LG field with $p=\min(n,m)$ and $\ell=n-m$, up to a common phase. Interchanging the focusing axes reverses the handedness.
+The first lens and propagation provide the quarter-wave intensity conversion; the second lens preserves that intensity while restoring equal curvatures. Consequently, the diagonal HG input $(d_1^\dagger)^n(d_2^\dagger)^m|0,0\rangle_{\mathrm{in}}/\sqrt{n!m!}$ becomes a full LG field with $p=\min(n,m)$ and $\ell=n-m$, up to a common phase. Interchanging the focusing axes reverses the handedness.
 
 \chapter{Tomography}
 

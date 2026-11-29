@@ -1,0 +1,21 @@
+% Mode-converter schematic: Blender render + LaTeX labels (text uses the document font).
+% Requires tikz and figures/common/style.tex. Coordinates are fractions of the image width/height;
+% they are projections of 3D points of the Blender camera, so recompute them if the camera or crop changes.
+\begin{tikzpicture}[figure overlay]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+    {\includegraphics[width=0.93\linewidth]{figures/mode_converter/mode_converter.png}};
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    % focal lengths
+    \node[above] at (0.3584,0.6557) {$f$};
+    \node[above] at (0.6693,0.7987) {$f$};
+    % separation
+    \draw[guide] (0.4345,0.1501) -- (0.4352,0.0792);
+    \draw[guide] (0.7333,0.3704) -- (0.7323,0.3092);
+    \draw[dimension] (0.4352,0.0792) -- node[sloped, below] {$L=\sqrt{2}\,f$} (0.7323,0.3092);
+    % beam parameters at the first lens (input) and after the second lens (output)
+    \draw[guide] (0.2902,0.6058) -- (0.25,0.76)
+      node[anchor=south, text=black] {$q_{\mathrm{in}}=-\frac{f}{\sqrt{2}}+i\left(1+\frac{1}{\sqrt{2}}\right)f$};
+    \draw[guide] (0.7374,0.4451) -- (0.84,0.20)
+      node[anchor=north, text=black] {$q_{\mathrm{out}}=\frac{f}{\sqrt{2}}+i\left(1+\frac{1}{\sqrt{2}}\right)f$};
+  \end{scope}
+\end{tikzpicture}
