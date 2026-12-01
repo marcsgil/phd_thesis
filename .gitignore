@@ -16,8 +16,12 @@ wheels/
 *.fls
 *.log
 *.out
-*.pdf
 *.synctex.gz
+*.ind
+*.ilg
+*.idx
+*.brf
+*.toc
 
 *plots
 

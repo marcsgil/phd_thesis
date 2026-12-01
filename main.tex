@@ -1,4 +1,77 @@
-\documentclass[10pt,a4paper]{report}
+%% abtex2-modelo-trabalho-academico.tex, v-1.9.2 laurocesar
+%% Copyright 2012-2014 by abnTeX2 group at http://abntex2.googlecode.com/ 
+%%
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%%   http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 2005/12/01 or later.
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%% 
+%% The Current Maintainer of this work is the abnTeX2 team, led
+%% by Lauro César Araujo. Further information are available on 
+%% http://abntex2.googlecode.com/
+%%
+%% This work consists of the files abntex2-modelo-trabalho-academico.tex,
+%% abntex2-modelo-include-comandos and abntex2-modelo-references.bib
+%%
+
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+% abnTeX2: Modelo de Trabalho Academico (tese de doutorado, dissertacao de
+% mestrado e trabalhos monograficos em geral) em conformidade com 
+% ABNT NBR 14724:2011: Informacao e documentacao - Trabalhos academicos -
+% Apresentacao
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+
+\documentclass[
+	% -- opções da classe memoir --
+	12pt,				% tamanho da fonte
+	openright,			% capítulos começam em pág ímpar (insere página vazia caso preciso)
+	twoside,			% para impressão em verso e anverso. Oposto a oneside
+	a4paper,			% tamanho do papel. 
+	% -- opções da classe abntex2 --
+	%chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	%subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE,% títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	brazil,			% idioma adicional para hifenização
+	french,				% idioma adicional para hifenização
+	spanish,			% idioma adicional para hifenização
+	english				% o último idioma é o principal do documento
+	]{abntex2}
+
+\AtBeginDocument{\addtocontents{toc}{\changetocdepth{1}}}
+% ---
+% Pacotes básicos 
+% ---
+\usepackage{lmodern}			% Usa a fonte Latin Modern			
+\usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
+\usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
+\usepackage{lastpage}			% Usado pela Ficha catalográfica
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\usepackage{microtype} 			% para melhorias de justificação
+% ---
+		
+% ---
+% Pacotes adicionais, usados apenas no âmbito do Modelo Canônico do abnteX2
+% ---
+\usepackage{lipsum}				% para geração de dummy text
+% ---
+
+% ---
+% Pacotes de citações
+% ---
+\usepackage[brazilian,hyperpageref]{backref}	 % Paginas com as citações na bibl
+\usepackage[num]{abntex2cite}	% Citações padrão ABNT
+
 \usepackage{amsmath, amsfonts, amssymb, physics}
 \usepackage{revsymb}
 
@@ -28,21 +101,409 @@
 \newtheorem{prop}{Proposition}
 \newtheorem{cor}{Corollary}
 
-\title{Structured Fields in Classical and Quantum Optics}
-\author{M. Gil de Oliveira}
-\date{\today}
 
+% --- 
+% CONFIGURAÇÕES DE PACOTES
+% --- 
+
+% ---
+% Configurações do pacote backref
+% Usado sem a opção hyperpageref de backref
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+% Texto padrão antes do número das páginas
+\renewcommand{\backref}{}
+% Define os textos da citação
+\renewcommand*{\backrefalt}[4]{
+	\ifcase #1 %
+		Nenhuma citação no texto.%
+	\or
+		Citado na página #2.%
+	\else
+		Citado #1 vezes nas páginas #2.%
+	\fi}%
+% ---
+
+% ---
+% Informações de dados para CAPA e FOLHA DE ROSTO
+% ---
+\titulo{Structured Fields in Classical and Quantum Optics}
+\autor{Marcos Gil de Oliveira}
+\local{Brasil}
+\data{\today}
+\orientador{Antonio Zelaquett Khoury}
+% \coorientador{Equipe \abnTeX}
+\instituicao{%
+  Universidade Federal Fluminense -- UFF
+  \par
+  Instituto de Física
+  \par
+  Programa de Pós-Graduação}
+\tipotrabalho{Tese (Doutorado)}
+% O preambulo deve conter o tipo do trabalho, o objetivo, 
+% o nome da instituição e a área de concentração 
+\preambulo{Modelo canônico de trabalho monográfico acadêmico em conformidade com
+as normas ABNT apresentado à comunidade de usuários \LaTeX.}
+% ---
+
+
+% ---
+% Configurações de aparência do PDF final
+
+% alterando o aspecto da cor azul
+\definecolor{blue}{RGB}{41,5,195}
+
+% informações do PDF
+\makeatletter
+\hypersetup{
+     	%pagebackref=true,
+		pdftitle={\@title}, 
+		pdfauthor={\@author},
+    	pdfsubject={\imprimirpreambulo},
+	    pdfcreator={LaTeX with abnTeX2},
+		pdfkeywords={abnt}{latex}{abntex}{abntex2}{trabalho acadêmico}, 
+		colorlinks=true,       		% false: boxed links; true: colored links
+    	linkcolor=blue,          	% color of internal links
+    	citecolor=blue,        		% color of links to bibliography
+    	filecolor=magenta,      		% color of file links
+		urlcolor=blue,
+		bookmarksdepth=4
+}
+\makeatother
+% --- 
+
+% --- 
+% Espaçamentos entre linhas e parágrafos 
+% --- 
+
+% O tamanho do parágrafo é dado por:
+\setlength{\parindent}{1.3cm}
+
+% Controle do espaçamento entre um parágrafo e outro:
+\setlength{\parskip}{0.2cm}  % tente também \onelineskip
+
+% ---
+% compila o indice
+% ---
+\makeindex
+% ---
+
+% ----
+% Início do documento
+% ----
 \begin{document}
 
-\hypersetup{pageanchor=false}
-\maketitle
-\hypersetup{pageanchor=true}
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing 
 
-\tableofcontents
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+% \pretextual
 
-\chapter{Paraxial Systems}
+% ---
+% Capa
+% ---
+\imprimircapa
+% ---
 
-\section{The paraxial wave equation}
+% ---
+% Folha de rosto
+% (o * indica que haverá a ficha bibliográfica)
+% ---
+\imprimirfolhaderosto*
+% ---
+
+% ---
+% Inserir a ficha bibliografica
+% ---
+
+% Isto é um exemplo de Ficha Catalográfica, ou ``Dados internacionais de
+% catalogação-na-publicação''. Você pode utilizar este modelo como referência. 
+% Porém, provavelmente a biblioteca da sua universidade lhe fornecerá um PDF
+% com a ficha catalográfica definitiva após a defesa do trabalho. Quando estiver
+% com o documento, salve-o como PDF no diretório do seu projeto e substitua todo
+% o conteúdo de implementação deste arquivo pelo comando abaixo:
+%
+% \begin{fichacatalografica}
+%     \includepdf{fig_ficha_catalografica.pdf}
+% \end{fichacatalografica}
+\begin{fichacatalografica}
+	\vspace*{\fill}					% Posição vertical
+	\hrule							% Linha horizontal
+	\begin{center}					% Minipage Centralizado
+	\begin{minipage}[c]{12.5cm}		% Largura
+	
+	\imprimirautor
+	
+	\hspace{0.5cm} \imprimirtitulo  / \imprimirautor. --
+	\imprimirlocal, \imprimirdata-
+	
+	\hspace{0.5cm} \pageref{LastPage} p. : il. (algumas color.) ; 30 cm.\\
+	
+	\hspace{0.5cm} \imprimirorientadorRotulo~\imprimirorientador\\
+	
+	\hspace{0.5cm}
+	\parbox[t]{\textwidth}{\imprimirtipotrabalho~--~\imprimirinstituicao,
+	\imprimirdata.}\\
+	
+	\hspace{0.5cm}
+		1. Palavra-chave1.
+		2. Palavra-chave2.
+		I. Orientador.
+		II. Universidade xxx.
+		III. Faculdade de xxx.
+		IV. Título\\ 			
+	
+	\hspace{8.75cm} CDU 02:141:005.7\\
+	
+	\end{minipage}
+	\end{center}
+	\hrule
+\end{fichacatalografica}
+% ---
+
+% ---
+% Inserir errata
+% ---
+% \begin{errata}
+% Elemento opcional da \citeonline[4.2.1.2]{NBR14724:2011}. Exemplo:
+
+% \vspace{\onelineskip}
+
+% FERRIGNO, C. R. A. \textbf{Tratamento de neoplasias ósseas apendiculares com
+% reimplantação de enxerto ósseo autólogo autoclavado associado ao plasma
+% rico em plaquetas}: estudo crítico na cirurgia de preservação de membro em
+% cães. 2011. 128 f. Tese (Livre-Docência) - Faculdade de Medicina Veterinária e
+% Zootecnia, Universidade de São Paulo, São Paulo, 2011.
+
+% \begin{table}[htb]
+% \center
+% \footnotesize
+% \begin{tabular}{|p{1.4cm}|p{1cm}|p{3cm}|p{3cm}|}
+%   \hline
+%    \textbf{Folha} & \textbf{Linha}  & \textbf{Onde se lê}  & \textbf{Leia-se}  \\
+%     \hline
+%     1 & 10 & auto-conclavo & autoconclavo\\
+%    \hline
+% \end{tabular}
+% \end{table}
+
+% \end{errata}
+% ---
+
+% ---
+% Inserir folha de aprovação
+% ---
+
+% Isto é um exemplo de Folha de aprovação, elemento obrigatório da NBR
+% 14724/2011 (seção 4.2.1.3). Você pode utilizar este modelo até a aprovação
+% do trabalho. Após isso, substitua todo o conteúdo deste arquivo por uma
+% imagem da página assinada pela banca com o comando abaixo:
+%
+% \includepdf{folhadeaprovacao_final.pdf}
+%
+\begin{folhadeaprovacao}
+
+  \begin{center}
+    {\ABNTEXchapterfont\large\imprimirautor}
+
+    \vspace*{\fill}\vspace*{\fill}
+    \begin{center}
+      \ABNTEXchapterfont\bfseries\Large\imprimirtitulo
+    \end{center}
+    \vspace*{\fill}
+    
+    \hspace{.45\textwidth}
+    \begin{minipage}{.5\textwidth}
+        \imprimirpreambulo
+    \end{minipage}%
+    \vspace*{\fill}
+   \end{center}
+        
+   Trabalho aprovado. \imprimirlocal, 24 de novembro de 2012:
+
+   \assinatura{\textbf{\imprimirorientador} \\ Orientador} 
+   \assinatura{\textbf{Professor} \\ Convidado 1}
+   \assinatura{\textbf{Professor} \\ Convidado 2}
+   %\assinatura{\textbf{Professor} \\ Convidado 3}
+   %\assinatura{\textbf{Professor} \\ Convidado 4}
+      
+   \begin{center}
+    \vspace*{0.5cm}
+    {\large\imprimirlocal}
+    \par
+    {\large\imprimirdata}
+    \vspace*{1cm}
+  \end{center}
+  
+\end{folhadeaprovacao}
+% ---
+
+% ---
+% Dedicatória
+% ---
+\begin{dedicatoria}
+   \vspace*{\fill}
+   \centering
+   \noindent
+   \textit{ Este trabalho é dedicado às crianças adultas que,\\
+   quando pequenas, sonharam em se tornar cientistas.} \vspace*{\fill}
+\end{dedicatoria}
+% ---
+
+% ---
+% Agradecimentos
+% ---
+\begin{agradecimentos}
+Os agradecimentos principais são direcionados à Gerald Weber, Miguel Frasson,
+Leslie H. Watter, Bruno Parente Lima, Flávio de Vasconcellos Corrêa, Otavio Real
+Salvador, Renato Machnievscz\footnote{Os nomes dos integrantes do primeiro
+projeto abn\TeX\ foram extraídos de
+\url{http://codigolivre.org.br/projects/abntex/}} e todos aqueles que
+contribuíram para que a produção de trabalhos acadêmicos conforme
+as normas ABNT com \LaTeX\ fosse possível.
+
+Agradecimentos especiais são direcionados ao Centro de Pesquisa em Arquitetura
+da Informação\footnote{\url{http://www.cpai.unb.br/}} da Universidade de
+Brasília (CPAI), ao grupo de usuários
+\emph{latex-br}\footnote{\url{http://groups.google.com/group/latex-br}} e aos
+novos voluntários do grupo
+\emph{\abnTeX}\footnote{\url{http://groups.google.com/group/abntex2} e
+\url{http://abntex2.googlecode.com/}}~que contribuíram e que ainda
+contribuirão para a evolução do \abnTeX.
+
+\end{agradecimentos}
+% ---
+
+% ---
+% Epígrafe
+% ---
+\begin{epigrafe}
+    \vspace*{\fill}
+	\begin{flushright}
+		\textit{``Não vos amoldeis às estruturas deste mundo, \\
+		mas transformai-vos pela renovação da mente, \\
+		a fim de distinguir qual é a vontade de Deus: \\
+		o que é bom, o que Lhe é agradável, o que é perfeito.\\
+		(Bíblia Sagrada, Romanos 12, 2)}
+	\end{flushright}
+\end{epigrafe}
+% ---
+
+% ---
+% RESUMOS
+% ---
+
+% resumo em português
+\setlength{\absparsep}{18pt} % ajusta o espaçamento dos parágrafos do resumo
+\begin{resumo}
+ Segundo a \citeonline[3.1-3.2]{NBR6028:2003}, o resumo deve ressaltar o
+ objetivo, o método, os resultados e as conclusões do documento. A ordem e a extensão
+ destes itens dependem do tipo de resumo (informativo ou indicativo) e do
+ tratamento que cada item recebe no documento original. O resumo deve ser
+ precedido da referência do documento, com exceção do resumo inserido no
+ próprio documento. (\ldots) As palavras-chave devem figurar logo abaixo do
+ resumo, antecedidas da expressão Palavras-chave:, separadas entre si por
+ ponto e finalizadas também por ponto.
+
+ \textbf{Palavras-chaves}: latex. abntex. editoração de texto.
+\end{resumo}
+
+% resumo em inglês
+\begin{resumo}[Abstract]
+ \begin{otherlanguage*}{english}
+   This is the english abstract.
+
+   \vspace{\onelineskip}
+ 
+   \noindent 
+   \textbf{Key-words}: latex. abntex. text editoration.
+ \end{otherlanguage*}
+\end{resumo}
+
+% resumo em francês 
+% \begin{resumo}[Résumé]
+%  \begin{otherlanguage*}{french}
+%     Il s'agit d'un résumé en français.
+ 
+%    \textbf{Mots-clés}: latex. abntex. publication de textes.
+%  \end{otherlanguage*}
+% \end{resumo}
+
+% resumo em espanhol
+% \begin{resumo}[Resumen]
+%  \begin{otherlanguage*}{spanish}
+%    Este es el resumen en español.
+  
+%    \textbf{Palabras clave}: latex. abntex. publicación de textos.
+%  \end{otherlanguage*}
+% \end{resumo}
+% % ---
+
+% ---
+% inserir lista de ilustrações
+% ---
+% \pdfbookmark[0]{\listfigurename}{lof}
+% \listoffigures*
+% \cleardoublepage
+% ---
+
+% ---
+% inserir lista de tabelas
+% ---
+% \pdfbookmark[0]{\listtablename}{lot}
+% \listoftables*
+% \cleardoublepage
+% ---
+
+% ---
+% inserir lista de abreviaturas e siglas
+% ---
+% \begin{siglas}
+%   \item[ABNT] Associação Brasileira de Normas Técnicas
+%   \item[abnTeX] ABsurdas Normas para TeX
+% \end{siglas}
+% ---
+
+% ---
+% inserir lista de símbolos
+% ---
+% \begin{simbolos}
+%   \item[$ \Gamma $] Letra grega Gama
+%   \item[$ \Lambda $] Lambda
+%   \item[$ \zeta $] Letra grega minúscula zeta
+%   \item[$ \in $] Pertence
+% \end{simbolos}
+% ---
+
+% ---
+% inserir o sumario
+% ---
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+% ---
+
+
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\textual
+
+% ----------------------------------------------------------
+% Introdução (exemplo de capítulo sem numeração, mas presente no Sumário)
+% ----------------------------------------------------------
+\chapter{Introduction}
+% ----------------------------------------------------------
+
+Introducing.
+
+\part{Linear Paraxial Systems}
+
+\chapter{Free propagation of paraxial systems}
+
+\section{Paraxial wave equation and the transverse structure of light}
 
 Our starting point will be the wave equation for the electric field, which is derived from Maxwell's equations. In free space, the wave equation can be expressed as
 \begin{equation}
@@ -76,7 +537,7 @@ The typical envelope of a laser beam is shown in Fig. \ref{fig: paraxial beam}. 
 \end{equation}
 where $\nabla^2$ now acts only on the transverse coordinates, i.e., $\nabla^2 = \partial_x^2 + \partial_y^2$.
 
-\section{Operator Method}
+\section{Operator representation}
 
 There are many possible methods to solve \eqref{eq:paraxial}, each one suited for a particular application. Our first approach will borrow the operator method applied in quantum mechanics. As the equation is symmetric with respect to $x$ and $y$, we may search solutions in terms of separation of variables $\psi(x, y, z) = \psi_x(x, z) \psi_y(y, z)$. This yields an equation
 \begin{equation}
@@ -141,7 +602,11 @@ We can write the two solutions together as
     \qquad
     \mathbf{FP}_z=\begin{pmatrix}1&z\\0&1\end{pmatrix}.
 \end{equation}
-This is the free-space ray matrix. It already determines the trajectory of the beam centroid. The expectation of position can be written in either picture as
+This is the free-space ray matrix. 
+
+\subsection{First moments: the beam trajectory}
+
+It already determines the trajectory of the beam centroid. The expectation of position can be written in either picture as
 \begin{equation}
     \expval{\hat{x}(z)}
     =\int_{\mathbb{R}} x\,|\psi(x,z)|^2\,dx
@@ -151,7 +616,7 @@ The integral is the centroid of the normalized transverse intensity at plane $z$
 
 In these coordinates, both first moments vanish throughout free propagation. To describe how the beam spreads about its centroid, we turn to the second moments.
 
-\subsection{Second moments and the beam waist}
+\subsection{Second moments: beam spreading}
 
 Define the centered position and momentum operators at plane $z$ by
 \begin{equation}
@@ -192,7 +657,9 @@ This law explains the shape sketched in Fig.~\ref{fig: paraxial beam}. The root-
 
 Far from the waist, $\Delta x_z/|z-z_0|$ approaches $\Delta p_0$, so the momentum variance sets the asymptotic rate of spreading. For a given waist width $\Delta x_{z_0}$, how small can we make this divergence?
 
-\section{Uncertainty principles}
+\section{Minimally diverging beams: the Gaussian profile}
+
+\subsection{Uncertainty relations}
 
 The waist width measures how tightly the field is confined in position, while the divergence measures how narrowly its transverse momentum is distributed. Both are properties of the same field. The position and momentum operators satisfy $\comm{\hat{x}}{\hat{p}}=i\lambdabar\hat{I}$, and this commutator sets a lower bound on how small their spreads can be simultaneously. We can therefore pose the diffraction problem as an uncertainty problem: for a prescribed position variance at the waist, what momentum variance is allowed, and which fields attain the lower bound?
 
@@ -275,7 +742,7 @@ The square roots of these two expectations give the RMS waist width and the RMS 
 \end{equation}
 Can a beam attain $M^2=1$? To answer this, we determine which states saturate the uncertainty relation.
 
-\section{Minimum uncertainty states for position and momentum}
+\subsection{Minimally diverging solution}
 
 We seek the states that saturate the position--momentum uncertainty relation at a fixed plane. We suppress the plane argument on the operators and write $x_0=\expval{\hat{x}}$ and $p_0=\expval{\hat{p}}$ for the means at that plane. With the centered operators $\Delta\hat{x}$ and $\Delta\hat{p}$ introduced above, the covariance is $C_{xp}=\tfrac{1}{2}\expval{\acomm{\Delta\hat{x}}{\Delta\hat{p}}}$.
 The Schr\"odinger--Robertson relation becomes
@@ -323,7 +790,7 @@ Thus every state in \eqref{eq:minimum_uncertainty_gaussian} saturates the Schr\"
 
 This Gaussian has zero centered anticommutator expectation, so the plane considered here is its waist. It attains $M^2=1$.
 
-\subsection{Connection with the complex beam parameter}
+\subsection{Complex beam parameter}
 
 The parameter $\alpha$ also encodes the width and wavefront curvature of a Gaussian beam. To connect it with the usual complex beam parameter, define
 \begin{equation}
@@ -388,7 +855,7 @@ Since the normalized zero mode of $a(q(z))$ is unique up to an overall phase, th
 \end{equation}
 The intertwining identity does not determine $\theta(z;q_0)$: this phase also depends on the convention used to fix the phase of $\ket{0;q}$. We determine it below by solving the propagation equation with a specified initial phase.
 
-\subsubsection{Derivation of the Gouy phase}
+\subsubsection{Gouy phase}
 
 For propagation from a waist, $q(z)=z+iz_R$ with $z_R>0$. The normalized Gaussian determined by the zero-mode equation has the form
 \begin{equation}
@@ -414,82 +881,6 @@ Integrating from the waist yields the fundamental Gouy phase
     \theta(z)=-\frac{\zeta(z)}{2},
     \qquad \zeta(z)=\arctan(z/z_R).
 \end{equation}
-
-\section{Thin lenses}
-\label{sec:thin_lenses}
-
-Free propagation determines how a Gaussian spreads from its waist. A lens lets us change where that waist forms by changing the wavefront curvature. We first derive the phase introduced by a thin lens, following \cite{saleh2019fundamentals,goodman2017introduction}.
-
-\subsection{Curved surface}
-
-Consider a transparent material of refractive index $n_1$ surrounded by a medium of refractive index $n_0$. A uniform plate adds a constant phase. To change the wavefront, we consider a curved surface with thickness $d(x,y)$. By denoting the maximum thickness of the material as $d_0$, we see that we have to perform the analysis for propagation of a distance $d(x,y)$ through the material, followed by a propagation of distance $d_0 - d(x,y)$ through the surrounding medium. In the thin-element approximation, we neglect reflections and transverse propagation within the material. Adding the phase accumulated in the material and in the surrounding medium, we find that the effect of this curved surface is to introduce a spatially varying phase shift to the incident wave, which can be expressed as
-\begin{equation}
-    u(x,y,d_0) = u(x,y,0) e^{i k_0 n_1 d(x,y)} e^{i k_0 n_0 [d_0 - d(x,y)]} = u(x,y,0) e^{i k_0 n_0 d_0} e^{i k_0 \Delta n d(x,y)}.
-\end{equation}
-The term $e^{i k_0 n_0 d_0}$ is a constant phase factor that does not depend on position. As this can only be seen in interference experiments, we will ignore it in the following. The term $e^{i k_0 \Delta n d(x,y)}$, where $\Delta n = n_1 - n_0$ and $k_0$ is the vacuum wavenumber, is a spatially varying phase factor that depends on the shape of the surface $d(x,y)$. By properly designing this shape, we can manipulate the wavefront of the incident wave in a desired manner. In the next subsection, we will see how to design a surface that behaves like a lens.
-
-\subsection{Lenses}
-
-A lens is an optical component that is designed to focus or defocus light. From intuition, we know that, for a surface to behave like a lens, it should be curved in such a way that light rays passing through different parts of the lens converge or diverge at a specific point, which is related to its focal length. Mathematically, the curvature of a surface is related to its second derivative. We, therefore, express the thickness $d(x,y)$ as a Taylor expansion up to second order around the optical axis $(x,y) = (0,0)$, which gives
-\begin{equation}
-    d(\mathbf{r}) = d(\boldsymbol{0}) + \nabla d(\boldsymbol{0}) \cdot \mathbf{r} + \frac{1}{2} \mathbf{r}\mathbf{H}_d(\boldsymbol{0}) \mathbf{r}^T.
-\end{equation}
-
-Here, we have introduced the position vector in the transverse plane, $\mathbf{r} = (x,y)$, the gradient of $d$ at the origin, $\nabla d(\boldsymbol{0}) = \left( \frac{\partial d}{\partial x}, \frac{\partial d}{\partial y} \right)_{\mathbf{r} = \boldsymbol{0}}$, and the Hessian matrix of $d$ at the origin,
-\begin{equation}
-    \mathbf{H}_d(\boldsymbol{0}) = \begin{pmatrix}
-    \left( \frac{\partial^2 d}{\partial x^2} \right)_{\mathbf{r} = \boldsymbol{0}} & \left( \frac{\partial^2 d}{\partial x \partial y} \right)_{\mathbf{r} = \boldsymbol{0}} \\
-    \left( \frac{\partial^2 d}{\partial y \partial x} \right)_{\mathbf{r} = \boldsymbol{0}} & \left( \frac{\partial^2 d}{\partial y^2} \right)_{\mathbf{r} = \boldsymbol{0}}
-    \end{pmatrix}.
-\end{equation}
-
-We will now perform some simplifications to this expression. First, we ignore the constant term $d(\boldsymbol{0})$, as it only introduces a constant phase factor. Second, we assume that the thickness is stationary on the optical axis, which implies that the first derivative at the origin is zero, i.e., $\nabla d(\boldsymbol{0}) = \boldsymbol{0}$. The effect of this term would be to introduce a tilt to the wavefront, which is not a desired property of a lens, but can show up in misaligned systems or in prisms. Finally, as the Hessian is a symmetric matrix, we can always find a coordinate system where it is diagonal. By choosing such a coordinate system, we can express the effect of a lens on an incident wave as
-\begin{equation}
-    u(\mathbf{r}, d_0) = u(\mathbf{r}, 0) \exp \left[ -i k_0 \left( \frac{x^2}{2 f_x} + \frac{y^2}{2 f_y} \right) \right].
-\end{equation}
-
-Here, we have defined $f_x = -\left[\Delta n\left(\frac{\partial^2 d}{\partial x^2} \right)_{\mathbf{r} = \boldsymbol{0}}\right]^{-1}$ and $f_y = -\left[\Delta n\left(\frac{\partial^2 d}{\partial y^2} \right)_{\mathbf{r} = \boldsymbol{0}}\right]^{-1}$ as the focal lengths of the lens in the $x$ and $y$ directions, respectively.
-
-Consider, for example, a plano-convex lens, where one surface is flat and the other surface is part of a sphere of radius $R$. Writing $d(0,0)=d_0$ for the on-axis thickness, we have
-\begin{equation}
-    d(x,y) = d_0 - R + \sqrt{R^2 - x^2 - y^2}.
-\end{equation}
-In this case, we can calculate the second derivatives at the origin as
-\begin{equation}
-    \left( \frac{\partial^2 d}{\partial x^2} \right)_{\mathbf{r} = \boldsymbol{0}} = \left( \frac{\partial^2 d}{\partial y^2} \right)_{\mathbf{r} = \boldsymbol{0}} = -\frac{1}{R}.
-\end{equation}
-By substituting these results into the expressions for the focal lengths, we find that
-\begin{equation}
-    f_x = f_y = f = \frac{R}{\Delta n}.
-\end{equation}
-This result is known as the lensmaker's formula for a plano-convex lens. It shows that the focal length of the lens depends on the radius of curvature of the curved surface and the refractive index difference between the lens material and the surrounding medium.
-
-For a biconvex lens, where both surfaces are part of spheres of signed radii $R_1$ and $R_2$, we can follow a similar procedure to find that the focal length is given by
-\begin{equation}
-    \frac{1}{f} = \Delta n \left( \frac{1}{R_1} - \frac{1}{R_2} \right).
-\end{equation}
-This is the general lensmaker's formula for a thin lens in air.
-
-On the other hand, for a cylindrical lens, where the curvature is only in one direction, we have that one of the focal lengths is infinite. For example, if the curvature is only in the $x$ direction, we have that $f_x = f$ and $f_y = \infty$. This means that the lens focuses light in the $x$ direction while leaving it unchanged in the $y$ direction.
-
-\subsection{The lens operator and the Gaussian beam parameter}
-
-In one transverse direction, a thin lens of focal length $f$ acts on the field through $\hat{V}_f=\exp[-i\hat{x}^2/(2\lambdabar f)]$. Using the Heisenberg picture introduced above, we find
-\begin{equation}
-    \hat{V}_f^\dagger\hat{x}\hat{V}_f=\hat{x},
-    \qquad
-    \hat{V}_f^\dagger\hat{p}\hat{V}_f=\hat{p}-\frac{\hat{x}}{f}.
-\end{equation}
-The second identity follows by applying $\hat{p}=-i\lambdabar\partial_x$ to the field multiplied by the lens phase. The corresponding ray matrix is
-\begin{equation}
-    \mathbf{L}_f=\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}.
-\end{equation}
-
-For a Gaussian, multiplication by the lens phase leaves $w$ unchanged and changes $1/R$ by $-1/f$. In terms of the complex beam parameter,
-\begin{equation}
-    \frac{1}{q_{\mathrm{out}}}=\frac{1}{q_{\mathrm{in}}}-\frac{1}{f}.
-\end{equation}
-By \eqref{eq:q_free_propagation}, the new waist is at $z=-\operatorname{Re}q_{\mathrm{out}}$, measured along the continuation of the outgoing beam.
 
 \section{Higher order Hermite--Gaussian modes}
 
@@ -594,9 +985,199 @@ In particular, at the waist $\zeta=0$, so the ladder states have the usual real 
 
 The distinction between angle and mode phase is essential: the fundamental contributes $\zeta/2$, and each creation operator contributes another $\zeta$. Thus the order-$m$ mode acquires $(m+1/2)\zeta$, even though the geometric angle itself is independent of $m$. For propagation between arbitrary planes, the corresponding increment is $(m+1/2)[\zeta(z_2)-\zeta(z_1)]$. In the ladder-defined basis $|m;q\rangle$, the factor $e^{-im\zeta}$ is absorbed into the basis state, which explains the common fundamental phase in the earlier intertwining formula. In the real-polynomial convention it is explicit, and superpositions of different orders acquire relative Gouy phases.
 
-
 For a displaced or tilted Gaussian, the same argument applies after replacing $\hat{x}$ by $\hat{x}-x_0(z)I$ and $\hat{p}$ by $\hat{p}-p_0I$ in the ladder operators, where $x_0(z)=x_0(0)+zp_0$. The displacement and tilt affect the centroid trajectory, while the centered beam shape obeys the same propagation law.
 
+\section{Cartesian and circular ladder operators}
+
+In two transverse dimensions, $\hat{p}_x=-i\lambdabar\partial_x$ and $\hat{p}_y=-i\lambdabar\partial_y$, with $\comm{\hat{x}}{\hat{p}_x}=\comm{\hat{y}}{\hat{p}_y}=i\lambdabar I$ and all cross commutators zero. Define
+\begin{equation}
+ a_x(q_x)=\frac{\hat{x}-q_x^*\hat{p}_x}{\sqrt{2\lambdabar\operatorname{Im}q_x}},\qquad
+ a_y(q_y)=\frac{\hat{y}-q_y^*\hat{p}_y}{\sqrt{2\lambdabar\operatorname{Im}q_y}}.
+\end{equation}
+These satisfy $\comm{a_j}{a_k^\dagger}=\delta_{jk}I$ and $\comm{a_j}{a_k}=0$. Their common normalized vacuum is the product of the two one-dimensional Gaussian vacua. The states
+\begin{equation}
+ |n,m;q_x,q_y\rangle_{\mathrm{HG}}
+ =\frac{(a_x^\dagger)^n(a_y^\dagger)^m}{\sqrt{n!m!}}|0,0;q_x,q_y\rangle
+\end{equation}
+are Hermite--Gaussian modes aligned with the transverse axes. Their total order is $M=n+m$, the eigenvalue of $N_x+N_y$. Free propagation preserves $n,m$. If $q_x\ne q_y$, the beam is astigmatic; if $q_x=q_y=q$, the vacuum is circularly symmetric.
+
+For the circular case, define
+\begin{equation}
+ a_+^\dagger=\frac{a_x^\dagger+i a_y^\dagger}{\sqrt{2}},\qquad
+ a_-^\dagger=\frac{a_x^\dagger-i a_y^\dagger}{\sqrt{2}},
+\end{equation}
+with annihilation operators given by their adjoints. This unitary change of basis preserves the canonical ladder algebra and the vacuum. We define the dimensionless orbital angular momentum operator by
+\begin{equation}
+ \hat{L}_z=\frac{\hat{x}\hat{p}_y-\hat{y}\hat{p}_x}{\lambdabar}
+ =-i(a_x^\dagger a_y-a_y^\dagger a_x)
+ =N_+-N_-.
+\end{equation}
+In particular, $\comm{\hat{L}_z}{a_\pm^\dagger}=\pm a_\pm^\dagger$. The circular number states
+\begin{equation}
+ |n_+,n_-;q\rangle_{\mathrm{LG}}
+ =\frac{(a_+^\dagger)^{n_+}(a_-^\dagger)^{n_-}}{\sqrt{n_+!n_-!}}|0,0;q\rangle
+\end{equation}
+are simultaneous eigenstates of total order and angular momentum, with eigenvalues $n_++n_-$ and $n_+-n_-$. We now derive their position wavefunctions using these two occupation numbers.
+
+For the wavefunction, use the conventional indices
+\begin{equation}
+ \ell=n_+-n_-,\qquad p=\min(n_+,n_-),\qquad
+ n_++n_-=2p+|\ell|.
+\end{equation}
+The induction below remains indexed by the occupations $n_+,n_-$.
+
+\begin{prop}[Laguerre--Gaussian modes]
+Let $q(z)=z+iz_R$, with $z_R>0$, and choose the fundamental waist mode to be real and positive. Write $\rho=\sqrt{2}r/w(z)$ and denote the propagated two-dimensional fundamental Gaussian by
+\begin{equation}
+ G(r,z)=\sqrt{\frac{2}{\pi w^2(z)}}
+ \exp\left[-\frac{r^2}{w^2(z)}+\frac{ikr^2}{2R(z)}\right]e^{-i\zeta(z)}.
+\end{equation}
+The propagated circular ladder state has wavefunction
+\begin{equation}
+ \label{eq:circular_mode_laguerre}
+ u_{n_+,n_-}(r,\phi,z)
+ =(-1)^p\sqrt{\frac{p!}{(p+|\ell|)!}}\,
+ \rho^{|\ell|} L_p^{|\ell|}(\rho^2)e^{i\ell\phi}
+ e^{-i(n_++n_-)\zeta(z)}G(r,z),
+\end{equation}
+where $L_p^{|\ell|}$ is an associated Laguerre polynomial. Propagation is generated by $U_2(z)=\exp[-iz(\hat{p}_x^2+\hat{p}_y^2)/(2\lambdabar)]$.
+\end{prop}
+
+\begin{proof}
+The base case is $u_{0,0}=G$. By symmetry between the two circular operators, it suffices first to prove the expression for $n_+=j\ge k=n_-$. Put $\ell=j-k$, $\eta=\rho e^{i\phi}$, and $s=\eta\eta^*$. In this region the claimed expression is simply
+\begin{equation}
+ u_{jk}=(-1)^k\sqrt{\frac{k!}{j!}}\,
+ e^{-i(j+k)\zeta}\eta^\ell L_k^\ell(s)G.
+\end{equation}
+At a fixed plane, the product rule used in the HG proof gives
+\begin{equation}
+ a_+^\dagger[FG]=e^{-i\zeta}(\eta-\partial_{\eta^*})F\,G,
+ \qquad
+ a_-^\dagger[FG]=e^{-i\zeta}(\eta^*-\partial_\eta)F\,G.
+\end{equation}
+Here $\eta$ and $\eta^*$ are treated as independent variables in polynomial derivatives. Apply these operators to $F=\eta^\ell L_k^\ell(s)$ and use the two Laguerre recurrences
+\begin{equation}
+ \begin{aligned}
+ L_k^\ell-(L_k^\ell)'&=L_k^{\ell+1},\\
+ (s-\ell)L_k^\ell-s(L_k^\ell)'&=-(k+1)L_{k+1}^{\ell-1},\qquad \ell\ge1,
+ \end{aligned}
+\end{equation}
+where the prime denotes differentiation with respect to $s$. The first raises the power of $\eta$ by one; the second lowers it by one and raises the Laguerre degree. Including the normalization and phase factors, this gives
+\begin{equation}
+ \begin{aligned}
+ \frac{a_+^\dagger u_{jk}}{\sqrt{j+1}}
+ &=(-1)^k\sqrt{\frac{k!}{(j+1)!}}\,
+ e^{-i(j+k+1)\zeta}\eta^{\ell+1}L_k^{\ell+1}(s)G,\\
+ \frac{a_-^\dagger u_{jk}}{\sqrt{k+1}}
+ &=(-1)^{k+1}\sqrt{\frac{(k+1)!}{j!}}\,
+ e^{-i(j+k+1)\zeta}\eta^{\ell-1}L_{k+1}^{\ell-1}(s)G,
+ \qquad j>k.
+ \end{aligned}
+\end{equation}
+These are exactly the claimed expressions at $(j+1,k)$ and $(j,k+1)$. By the intertwining identities, they are also the actual propagated ladder states. Starting from $(0,0)$, these steps reach every pair with $j\ge k$: first raise the positive occupation to $j$, then the negative occupation to $k\le j$. This proves that half of the occupation lattice by induction.
+
+Exchanging the two circular operators replaces $\eta$ by $\eta^*$ in the spatial polynomial and exchanges $j,k$, while leaving $G$ and the total Gouy phase unchanged. The same proof therefore establishes $j<k$, completing the result.
+\end{proof}
+
+The phase has two sources: $G$ contributes $e^{-i\zeta}$, and the $n_++n_-$ creation operators contribute $e^{-i(n_++n_-)\zeta}$. Thus the total Gouy factor is $e^{-i(n_++n_-+1)\zeta}$, already fixed by the ladder construction.
+
+\section{Radial and azimuthal indices}
+
+In this notation, the proposition reads
+\begin{equation}
+ \begin{aligned}
+ u_{p\ell}(r,\phi,z)
+ &=\frac{(-1)^p}{w(z)}\sqrt{\frac{2p!}{\pi(p+|\ell|)!}}
+ \left(\frac{\sqrt{2}r}{w(z)}\right)^{|\ell|}
+ L_p^{|\ell|}\left(\frac{2r^2}{w^2(z)}\right)\\
+ &\quad\times\exp\left[-\frac{r^2}{w^2(z)}+\frac{ikr^2}{2R(z)}+i\ell\phi\right]
+ e^{-i(2p+|\ell|+1)\zeta(z)}.
+ \end{aligned}
+\end{equation}
+The constant factor $(-1)^p$ follows from our ladder definitions and the positive real fundamental waist mode. It can be absorbed into a different phase convention for individual modes, but is required for equality with the kets defined above. The index $p$ counts radial nodes away from the origin, and $\ell$ fixes the azimuthal phase and angular momentum:
+\begin{equation}
+ \hat{L}_z u_{p\ell}=-i\partial_\phi u_{p\ell}
+ =\ell u_{p\ell}.
+\end{equation}
+The eigenvalue $\ell$ is dimensionless; the corresponding orbital angular momentum per photon is $\hbar\ell$. Isotropic free propagation preserves both indices. The order $2p+|\ell|$ in the Gouy phase is simply the total circular occupation $n_++n_-$.
+
+\chapter{ABCD Paraxial Systems}
+
+\section{Thin lenses}
+\label{sec:thin_lenses}
+
+Free propagation determines how a Gaussian spreads from its waist. A lens lets us change where that waist forms by changing the wavefront curvature. We first derive the phase introduced by a thin lens, following \cite{saleh2019fundamentals,goodman2017introduction}.
+
+\subsection{Curved surface}
+
+Consider a transparent material of refractive index $n_1$ surrounded by a medium of refractive index $n_0$. A uniform plate adds a constant phase. To change the wavefront, we consider a curved surface with thickness $d(x,y)$. By denoting the maximum thickness of the material as $d_0$, we see that we have to perform the analysis for propagation of a distance $d(x,y)$ through the material, followed by a propagation of distance $d_0 - d(x,y)$ through the surrounding medium. In the thin-element approximation, we neglect reflections and transverse propagation within the material. Adding the phase accumulated in the material and in the surrounding medium, we find that the effect of this curved surface is to introduce a spatially varying phase shift to the incident wave, which can be expressed as
+\begin{equation}
+    u(x,y,d_0) = u(x,y,0) e^{i k_0 n_1 d(x,y)} e^{i k_0 n_0 [d_0 - d(x,y)]} = u(x,y,0) e^{i k_0 n_0 d_0} e^{i k_0 \Delta n d(x,y)}.
+\end{equation}
+The term $e^{i k_0 n_0 d_0}$ is a constant phase factor that does not depend on position. As this can only be seen in interference experiments, we will ignore it in the following. The term $e^{i k_0 \Delta n d(x,y)}$, where $\Delta n = n_1 - n_0$ and $k_0$ is the vacuum wavenumber, is a spatially varying phase factor that depends on the shape of the surface $d(x,y)$. By properly designing this shape, we can manipulate the wavefront of the incident wave in a desired manner. In the next subsection, we will see how to design a surface that behaves like a lens.
+
+\subsection{Lenses}
+
+A lens is an optical component that is designed to focus or defocus light. From intuition, we know that, for a surface to behave like a lens, it should be curved in such a way that light rays passing through different parts of the lens converge or diverge at a specific point, which is related to its focal length. Mathematically, the curvature of a surface is related to its second derivative. We, therefore, express the thickness $d(x,y)$ as a Taylor expansion up to second order around the optical axis $(x,y) = (0,0)$, which gives
+\begin{equation}
+    d(\mathbf{r}) = d(\boldsymbol{0}) + \nabla d(\boldsymbol{0}) \cdot \mathbf{r} + \frac{1}{2} \mathbf{r}\mathbf{H}_d(\boldsymbol{0}) \mathbf{r}^T.
+\end{equation}
+
+Here, we have introduced the position vector in the transverse plane, $\mathbf{r} = (x,y)$, the gradient of $d$ at the origin, $\nabla d(\boldsymbol{0}) = \left( \frac{\partial d}{\partial x}, \frac{\partial d}{\partial y} \right)_{\mathbf{r} = \boldsymbol{0}}$, and the Hessian matrix of $d$ at the origin,
+\begin{equation}
+    \mathbf{H}_d(\boldsymbol{0}) = \begin{pmatrix}
+    \left( \frac{\partial^2 d}{\partial x^2} \right)_{\mathbf{r} = \boldsymbol{0}} & \left( \frac{\partial^2 d}{\partial x \partial y} \right)_{\mathbf{r} = \boldsymbol{0}} \\
+    \left( \frac{\partial^2 d}{\partial y \partial x} \right)_{\mathbf{r} = \boldsymbol{0}} & \left( \frac{\partial^2 d}{\partial y^2} \right)_{\mathbf{r} = \boldsymbol{0}}
+    \end{pmatrix}.
+\end{equation}
+
+We will now perform some simplifications to this expression. First, we ignore the constant term $d(\boldsymbol{0})$, as it only introduces a constant phase factor. Second, we assume that the thickness is stationary on the optical axis, which implies that the first derivative at the origin is zero, i.e., $\nabla d(\boldsymbol{0}) = \boldsymbol{0}$. The effect of this term would be to introduce a tilt to the wavefront, which is not a desired property of a lens, but can show up in misaligned systems or in prisms. Finally, as the Hessian is a symmetric matrix, we can always find a coordinate system where it is diagonal. By choosing such a coordinate system, we can express the effect of a lens on an incident wave as
+\begin{equation}
+    u(\mathbf{r}, d_0) = u(\mathbf{r}, 0) \exp \left[ -i k_0 \left( \frac{x^2}{2 f_x} + \frac{y^2}{2 f_y} \right) \right].
+\end{equation}
+
+Here, we have defined $f_x = -\left[\Delta n\left(\frac{\partial^2 d}{\partial x^2} \right)_{\mathbf{r} = \boldsymbol{0}}\right]^{-1}$ and $f_y = -\left[\Delta n\left(\frac{\partial^2 d}{\partial y^2} \right)_{\mathbf{r} = \boldsymbol{0}}\right]^{-1}$ as the focal lengths of the lens in the $x$ and $y$ directions, respectively.
+
+Consider, for example, a plano-convex lens, where one surface is flat and the other surface is part of a sphere of radius $R$. Writing $d(0,0)=d_0$ for the on-axis thickness, we have
+\begin{equation}
+    d(x,y) = d_0 - R + \sqrt{R^2 - x^2 - y^2}.
+\end{equation}
+In this case, we can calculate the second derivatives at the origin as
+\begin{equation}
+    \left( \frac{\partial^2 d}{\partial x^2} \right)_{\mathbf{r} = \boldsymbol{0}} = \left( \frac{\partial^2 d}{\partial y^2} \right)_{\mathbf{r} = \boldsymbol{0}} = -\frac{1}{R}.
+\end{equation}
+By substituting these results into the expressions for the focal lengths, we find that
+\begin{equation}
+    f_x = f_y = f = \frac{R}{\Delta n}.
+\end{equation}
+This result is known as the lensmaker's formula for a plano-convex lens. It shows that the focal length of the lens depends on the radius of curvature of the curved surface and the refractive index difference between the lens material and the surrounding medium.
+
+For a biconvex lens, where both surfaces are part of spheres of signed radii $R_1$ and $R_2$, we can follow a similar procedure to find that the focal length is given by
+\begin{equation}
+    \frac{1}{f} = \Delta n \left( \frac{1}{R_1} - \frac{1}{R_2} \right).
+\end{equation}
+This is the general lensmaker's formula for a thin lens in air.
+
+On the other hand, for a cylindrical lens, where the curvature is only in one direction, we have that one of the focal lengths is infinite. For example, if the curvature is only in the $x$ direction, we have that $f_x = f$ and $f_y = \infty$. This means that the lens focuses light in the $x$ direction while leaving it unchanged in the $y$ direction.
+
+\subsection{The lens operator and the Gaussian beam parameter}
+
+In one transverse direction, a thin lens of focal length $f$ acts on the field through $\hat{V}_f=\exp[-i\hat{x}^2/(2\lambdabar f)]$. Using the Heisenberg picture introduced above, we find
+\begin{equation}
+    \hat{V}_f^\dagger\hat{x}\hat{V}_f=\hat{x},
+    \qquad
+    \hat{V}_f^\dagger\hat{p}\hat{V}_f=\hat{p}-\frac{\hat{x}}{f}.
+\end{equation}
+The second identity follows by applying $\hat{p}=-i\lambdabar\partial_x$ to the field multiplied by the lens phase. The corresponding ray matrix is
+\begin{equation}
+    \mathbf{L}_f=\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}.
+\end{equation}
+
+For a Gaussian, multiplication by the lens phase leaves $w$ unchanged and changes $1/R$ by $-1/f$. In terms of the complex beam parameter,
+\begin{equation}
+    \frac{1}{q_{\mathrm{out}}}=\frac{1}{q_{\mathrm{in}}}-\frac{1}{f}.
+\end{equation}
+By \eqref{eq:q_free_propagation}, the new waist is at $z=-\operatorname{Re}q_{\mathrm{out}}$, measured along the continuation of the outgoing beam.
 
 \section{Composition of paraxial systems}
 
@@ -628,9 +1209,9 @@ Unitary conjugation preserves $[\hat{x},\hat{p}]=i\lambdabar I$. The commutator 
 \end{equation}
 This is the symplectic condition. It is preserved under composition.
 
-For a centered Gaussian, the same four entries determine the outgoing beam parameter. Acting on the input state, we have $\hat{x}\ket{\psi}=q_{\rm in}^*\hat{p}\ket{\psi}$. Pulling the corresponding output condition back to the input plane therefore gives $Aq_{\rm in}^*+B=q_{\rm out}^*(Cq_{\rm in}^*+D)$. Since the matrix is real,
+For a centered Gaussian, the same four entries determine the outgoing beam parameter. Acting on the input state, we have $\hat{x}\ket{\psi}=q_{\mathrm{in}}^*\hat{p}\ket{\psi}$. Pulling the corresponding output condition back to the input plane therefore gives $Aq_{\mathrm{in}}^*+B=q_{\mathrm{out}}^*(Cq_{\mathrm{in}}^*+D)$. Since the matrix is real,
 \begin{equation}
- q_{\rm out}=\frac{Aq_{\rm in}+B}{Cq_{\rm in}+D}.
+ q_{\mathrm{out}}=\frac{Aq_{\mathrm{in}}+B}{Cq_{\mathrm{in}}+D}.
 \end{equation}
 This expression recovers the free-space and thin-lens laws derived above.
 
@@ -687,8 +1268,8 @@ The lower left entry of the product is $(AD-1)/B=C$ by the symplectic condition.
 When $B=0$, the output position is $Ax$ for every input slope. Since $AD=1$, the decomposition and its action on the field are
 \begin{equation}
  S=Q_{C/A}D_A,\qquad
- u_{\rm out}(x)=\frac{e^{i\phi_{\rm path}}}{\sqrt{|A|}}
- \exp\!\left(\frac{iCx^2}{2\lambdabar A}\right)u_{\rm in}(x/A).
+ u_{\mathrm{out}}(x)=\frac{e^{i\phi_{\mathrm{path}}}}{\sqrt{|A|}}
+ \exp\!\left(\frac{iCx^2}{2\lambdabar A}\right)u_{\mathrm{in}}(x/A).
 \end{equation}
 This is the imaging condition. The magnification $A$ determines the output intensity profile, while $C/A$ determines the added wavefront curvature.
 
@@ -697,12 +1278,12 @@ This is the imaging condition. The magnification $A$ determines the output inten
 Applying the three factors for $B\ne0$ in sequence gives the generalized Fresnel diffraction integral, also called the Collins integral \cite{Collins:70},
 \begin{equation}
  \label{eq:abcd_fresnel}
- u_{\rm out}(x)=\frac{e^{i\phi_{\rm path}}}{\sqrt{2\pi\lambdabar|B|}}
+ u_{\mathrm{out}}(x)=\frac{e^{i\phi_{\mathrm{path}}}}{\sqrt{2\pi\lambdabar|B|}}
  \int_{\mathbb R}
  \exp\!\left[\frac{i}{2\lambdabar B}
- \left(Ax'^2-2xx'+Dx^2\right)\right]u_{\rm in}(x')\,dx'.
+ \left(Ax'^2-2xx'+Dx^2\right)\right]u_{\mathrm{in}}(x')\,dx'.
 \end{equation}
-Here $Ax'^2$ comes from the input phase, $-2xx'$ from the Fourier kernel, and $Dx^2$ from the output phase. The symbol $\phi_{\rm path}$ denotes the phase for the particular optical path that realizes $S$. Multiplying ray matrices loses this information because $U$ and $e^{i\phi}U$ give the same transformation of $\hat{x}$ and $\hat{p}$. To fix the phase of the envelope, we start with $U(0)=I$ and follow the field propagator through the sequence of free intervals and lens phases. For the purely quadratic generators used here, two optical paths with the same final ray matrix can give field propagators that differ by a sign. We will see this explicitly when we compose two imaging relays below. Any spatially uniform optical phase discarded when defining the envelope must be tracked separately if it is needed for interference.
+Here $Ax'^2$ comes from the input phase, $-2xx'$ from the Fourier kernel, and $Dx^2$ from the output phase. The symbol $\phi_{\mathrm{path}}$ denotes the phase for the particular optical path that realizes $S$. Multiplying ray matrices loses this information because $U$ and $e^{i\phi}U$ give the same transformation of $\hat{x}$ and $\hat{p}$. To fix the phase of the envelope, we start with $U(0)=I$ and follow the field propagator through the sequence of free intervals and lens phases. For the purely quadratic generators used here, two optical paths with the same final ray matrix can give field propagators that differ by a sign. We will see this explicitly when we compose two imaging relays below. Any spatially uniform optical phase discarded when defining the envelope must be tracked separately if it is needed for interference.
 
 For free propagation, $A=D=1$ and $B=z$, so the three terms combine into $(x-x')^2$. We will recover the phase of this kernel from the angular spectrum in the next section.
 
@@ -805,25 +1386,25 @@ A single converging lens can form an image of an input field or bring its angula
 
 \subsection{Single-lens imaging}
 
-For a point $x'$ in the input plane to have a unique image, every ray leaving it must arrive at the same output position, whatever its initial slope. Since $x_{\rm out}=Ax'+Bp_{\rm in}$, this requires $B=0$. For positive $d_1$ and $d_2$, the condition gives the thin-lens equation and the transverse magnification $m$,
+For a point $x'$ in the input plane to have a unique image, every ray leaving it must arrive at the same output position, whatever its initial slope. Since $x_{\mathrm{out}}=Ax'+Bp_{\mathrm{in}}$, this requires $B=0$. For positive $d_1$ and $d_2$, the condition gives the thin-lens equation and the transverse magnification $m$,
 \begin{equation}
     \frac{1}{d_1}+\frac{1}{d_2}=\frac{1}{f},
     \qquad m=A=1-\frac{d_2}{f}=-\frac{d_2}{d_1}.
 \end{equation}
 The decomposition for $B=0$ gives $S=Q_{-1/(fm)}D_m$. For the envelope convention of this chapter, the overall phase follows by composing the two positive-distance Fresnel kernels with the lens. The coefficient of the squared lens-plane coordinate vanishes by the imaging condition. The remaining integral is a Fourier representation of a delta function, which selects the input point $x/m$ and contributes a real positive normalization. The two Fresnel prefactors each contribute $e^{-i\pi/4}$, giving
 \begin{equation}
-    u_{\rm out}(x)=\frac{-i}{\sqrt{|m|}}
-    \exp\!\left[-\frac{ikx^2}{2fm}\right]u_{\rm in}(x/m).
+    u_{\mathrm{out}}(x)=\frac{-i}{\sqrt{|m|}}
+    \exp\!\left[-\frac{ikx^2}{2fm}\right]u_{\mathrm{in}}(x/m).
 \end{equation}
-The negative magnification gives an inverted image. Its intensity is $|u_{\rm in}(x/m)|^2/|m|$, so a camera in the image plane records the scaled input intensity. The quadratic phase changes the wavefront curvature and must be retained if the image field propagates through another optical element.
+The negative magnification gives an inverted image. Its intensity is $|u_{\mathrm{in}}(x/m)|^2/|m|$, so a camera in the image plane records the scaled input intensity. The quadratic phase changes the wavefront curvature and must be retained if the image field propagates through another optical element.
 
 \subsection{Fourier transforms with a thin lens}
 
-Placing the observation plane one focal length behind the lens gives $A=0$ and $B=f$ for any $d_1$. In this plane $x_{\rm out}=fp_{\rm in}$, so each input transverse wave number $\kappa=kp_{\rm in}$ is mapped to the position $x=f\kappa/k$. The remaining entry $D=1-d_1/f$ determines the output quadratic phase. To fix the constant phase, first apply the lens and then the free-space kernel for distance $f$. The lens phase cancels the input quadratic phase in that kernel, leaving $e^{-i\pi/4}$ times a scaled Fourier transform and an output quadratic phase. Propagation over $d_1$ before the lens multiplies the input spectrum by $e^{-id_1\kappa^2/(2k)}$ at $\kappa=kx/f$. Combining the phases gives
+Placing the observation plane one focal length behind the lens gives $A=0$ and $B=f$ for any $d_1$. In this plane $x_{\mathrm{out}}=fp_{\mathrm{in}}$, so each input transverse wave number $\kappa=kp_{\mathrm{in}}$ is mapped to the position $x=f\kappa/k$. The remaining entry $D=1-d_1/f$ determines the output quadratic phase. To fix the constant phase, first apply the lens and then the free-space kernel for distance $f$. The lens phase cancels the input quadratic phase in that kernel, leaving $e^{-i\pi/4}$ times a scaled Fourier transform and an output quadratic phase. Propagation over $d_1$ before the lens multiplies the input spectrum by $e^{-id_1\kappa^2/(2k)}$ at $\kappa=kx/f$. Combining the phases gives
 \begin{equation}
-    u_{\rm out}(x)=e^{-i\pi/4}\sqrt{\frac{k}{f}}\,
+    u_{\mathrm{out}}(x)=e^{-i\pi/4}\sqrt{\frac{k}{f}}\,
     \exp\!\left[\frac{ikx^2}{2f}\left(1-\frac{d_1}{f}\right)\right]
-    \widetilde u_{\rm in}\!\left(\frac{kx}{f}\right).
+    \widetilde u_{\mathrm{in}}\!\left(\frac{kx}{f}\right).
 \end{equation}
 If the input field is specified immediately before the lens ($d_1=0$), the back focal plane carries the spectral intensity together with a quadratic phase in the field. If the input field is specified in the front focal plane ($d_1=f$), the output quadratic phase vanishes. The matrix between the two focal planes is then
 \begin{equation}
@@ -842,15 +1423,16 @@ Place a second converging lens so that its front focal plane coincides with the 
 \end{equation}
 Both $B$ and $C$ vanish. The two reference Fourier transforms compose to the scaled inversion $U_{D_m}$, and the two focal-plane stages each contribute $e^{-i\pi/4}$. The relay field is therefore
 \begin{equation}
-    u_{\rm out}(x)=-i\,|m|^{-1/2}u_{\rm in}(x/m).
+    u_{\mathrm{out}}(x)=-i\,|m|^{-1/2}u_{\mathrm{in}}(x/m).
 \end{equation}
-For equal focal lengths the input and output planes are separated by $4f$, and the field is $-i\,u_{\rm in}(-x)$. Passing through a second identical relay gives $-u_{\rm in}(x)$, although the complete ray matrix is $J_f^4=I$. A reference field that undergoes identity evolution has the same ray matrix and retains its original phase.
+For equal focal lengths the input and output planes are separated by $4f$, and the field is $-i\,u_{\mathrm{in}}(-x)$. Passing through a second identical relay gives $-u_{\mathrm{in}}(x)$, although the complete ray matrix is $J_f^4=I$. A reference field that undergoes identity evolution has the same ray matrix and retains its original phase.
 
 The common focal plane gives access to the spectrum of the input while the final plane contains its image. In particular, a mask of amplitude transmittance $t(X)$ at coordinate $X$ in the common plane weights each input spectral component by $t(f_1\kappa/k)$. The second lens then forms the image of the filtered field.
 
-\section{Numerical solution}
 
-From the analytical point of view, the Fresnel diffraction integral \eqref{eq:fresnel_envelope_1d} would be the most straightforward way to compute the solution of the paraxial wave equation. More generally, for a general ABCD system, one would employ the Collins' integral \eqref{eq:abcd_fresnel}. If one only deals with fields for which a simple solution exists, this analytical expression is already enough. Nonetheless, there are cases in which no analytical solution exists, it may be useful to try to obtain solutions numerically.
+\chapter{Numerical Propagation}
+
+From the analytical point of view, the Fresnel diffraction integral \eqref{eq:fresnel_envelope_1d} would be the most straightforward way to compute the solution of the paraxial wave equation. More generally, for a general ABCD system, one would employ the Collins' integral \eqref{eq:abcd_fresnel}. If one only deals with fields for which a simple solution exists, this analytical expression is already enough. Nonetheless, there are cases in which no analytical solution exists, so it may be useful to try to obtain solutions numerically.
 
 Although one is used to thinking of the solution $u(x,z)$ as a continuous function defined everywhere in $\mathbb{R}$, in a computer we will have to represent it as a \textit{discrete} and \textit{finite} set of values. Usually, one will define a set of equally spaced sampling input points $x^{\mathrm{in}}_n = x^{\mathrm{in}}_0+ n\Delta x^{\mathrm{in}}, \ n = 0, \ldots, N-1$, where $\Delta x^{\mathrm{in}}$ is the input sampling interval, and then evaluate the field at those points: $u_0[n] = u(x^{\mathrm{in}}_n, 0)$. In order words, we represent the initial state as an element of $\mathbb{C}^N$. In an analogous manner, we seek to calculate (an approximation of) the propagated field $u_z[m] = u(x^{\mathrm{out}}_m, z)$ in a possibly different set of output points $x^{\mathrm{out}}_m = x^{\mathrm{out}}_0+ m\Delta x^{\mathrm{out}}, \ m = 0, \ldots, M-1$.
 
@@ -981,123 +1563,11 @@ With this discussion in mind, we can finally write our numerical approximation t
 \end{enumerate}
 \end{alg}
 
-\chapter{Two transverse dimensions and astigmatic mode conversion}
+\chapter{Applications}
 
-\section{Cartesian and circular ladder operators}
+\section{Design of a free space channel}
 
-In two transverse dimensions, $\hat{p}_x=-i\lambdabar\partial_x$ and $\hat{p}_y=-i\lambdabar\partial_y$, with $\comm{\hat{x}}{\hat{p}_x}=\comm{\hat{y}}{\hat{p}_y}=i\lambdabar I$ and all cross commutators zero. Define
-\begin{equation}
- a_x(q_x)=\frac{\hat{x}-q_x^*\hat{p}_x}{\sqrt{2\lambdabar\operatorname{Im}q_x}},\qquad
- a_y(q_y)=\frac{\hat{y}-q_y^*\hat{p}_y}{\sqrt{2\lambdabar\operatorname{Im}q_y}}.
-\end{equation}
-These satisfy $\comm{a_j}{a_k^\dagger}=\delta_{jk}I$ and $\comm{a_j}{a_k}=0$. Their common normalized vacuum is the product of the two one-dimensional Gaussian vacua. The states
-\begin{equation}
- |n,m;q_x,q_y\rangle_{\mathrm{HG}}
- =\frac{(a_x^\dagger)^n(a_y^\dagger)^m}{\sqrt{n!m!}}|0,0;q_x,q_y\rangle
-\end{equation}
-are Hermite--Gaussian modes aligned with the transverse axes. Their total order is $M=n+m$, the eigenvalue of $N_x+N_y$. Free propagation preserves $n,m$. If $q_x\ne q_y$, the beam is astigmatic; if $q_x=q_y=q$, the vacuum is circularly symmetric.
-
-For the circular case, define
-\begin{equation}
- a_+^\dagger=\frac{a_x^\dagger+i a_y^\dagger}{\sqrt{2}},\qquad
- a_-^\dagger=\frac{a_x^\dagger-i a_y^\dagger}{\sqrt{2}},
-\end{equation}
-with annihilation operators given by their adjoints. This unitary change of basis preserves the canonical ladder algebra and the vacuum. We define the dimensionless orbital angular momentum operator by
-\begin{equation}
- \hat{L}_z=\frac{\hat{x}\hat{p}_y-\hat{y}\hat{p}_x}{\lambdabar}
- =-i(a_x^\dagger a_y-a_y^\dagger a_x)
- =N_+-N_-.
-\end{equation}
-In particular, $\comm{\hat{L}_z}{a_\pm^\dagger}=\pm a_\pm^\dagger$. The circular number states
-\begin{equation}
- |n_+,n_-;q\rangle_{\mathrm{LG}}
- =\frac{(a_+^\dagger)^{n_+}(a_-^\dagger)^{n_-}}{\sqrt{n_+!n_-!}}|0,0;q\rangle
-\end{equation}
-are simultaneous eigenstates of total order and angular momentum, with eigenvalues $n_++n_-$ and $n_+-n_-$. We now derive their position wavefunctions using these two occupation numbers.
-
-For the wavefunction, use the conventional indices
-\begin{equation}
- \ell=n_+-n_-,\qquad p=\min(n_+,n_-),\qquad
- n_++n_-=2p+|\ell|.
-\end{equation}
-The induction below remains indexed by the occupations $n_+,n_-$.
-
-\begin{prop}[Laguerre--Gaussian modes]
-Let $q(z)=z+iz_R$, with $z_R>0$, and choose the fundamental waist mode to be real and positive. Write $\rho=\sqrt{2}r/w(z)$ and denote the propagated two-dimensional fundamental Gaussian by
-\begin{equation}
- G(r,z)=\sqrt{\frac{2}{\pi w^2(z)}}
- \exp\left[-\frac{r^2}{w^2(z)}+\frac{ikr^2}{2R(z)}\right]e^{-i\zeta(z)}.
-\end{equation}
-The propagated circular ladder state has wavefunction
-\begin{equation}
- \label{eq:circular_mode_laguerre}
- u_{n_+,n_-}(r,\phi,z)
- =(-1)^p\sqrt{\frac{p!}{(p+|\ell|)!}}\,
- \rho^{|\ell|} L_p^{|\ell|}(\rho^2)e^{i\ell\phi}
- e^{-i(n_++n_-)\zeta(z)}G(r,z),
-\end{equation}
-where $L_p^{|\ell|}$ is an associated Laguerre polynomial. Propagation is generated by $U_2(z)=\exp[-iz(\hat{p}_x^2+\hat{p}_y^2)/(2\lambdabar)]$.
-\end{prop}
-
-\begin{proof}
-The base case is $u_{0,0}=G$. By symmetry between the two circular operators, it suffices first to prove the expression for $n_+=j\ge k=n_-$. Put $\ell=j-k$, $\eta=\rho e^{i\phi}$, and $s=\eta\eta^*$. In this region the claimed expression is simply
-\begin{equation}
- u_{jk}=(-1)^k\sqrt{\frac{k!}{j!}}\,
- e^{-i(j+k)\zeta}\eta^\ell L_k^\ell(s)G.
-\end{equation}
-At a fixed plane, the product rule used in the HG proof gives
-\begin{equation}
- a_+^\dagger[FG]=e^{-i\zeta}(\eta-\partial_{\eta^*})F\,G,
- \qquad
- a_-^\dagger[FG]=e^{-i\zeta}(\eta^*-\partial_\eta)F\,G.
-\end{equation}
-Here $\eta$ and $\eta^*$ are treated as independent variables in polynomial derivatives. Apply these operators to $F=\eta^\ell L_k^\ell(s)$ and use the two Laguerre recurrences
-\begin{equation}
- \begin{aligned}
- L_k^\ell-(L_k^\ell)'&=L_k^{\ell+1},\\
- (s-\ell)L_k^\ell-s(L_k^\ell)'&=-(k+1)L_{k+1}^{\ell-1},\qquad \ell\ge1,
- \end{aligned}
-\end{equation}
-where the prime denotes differentiation with respect to $s$. The first raises the power of $\eta$ by one; the second lowers it by one and raises the Laguerre degree. Including the normalization and phase factors, this gives
-\begin{equation}
- \begin{aligned}
- \frac{a_+^\dagger u_{jk}}{\sqrt{j+1}}
- &=(-1)^k\sqrt{\frac{k!}{(j+1)!}}\,
- e^{-i(j+k+1)\zeta}\eta^{\ell+1}L_k^{\ell+1}(s)G,\\
- \frac{a_-^\dagger u_{jk}}{\sqrt{k+1}}
- &=(-1)^{k+1}\sqrt{\frac{(k+1)!}{j!}}\,
- e^{-i(j+k+1)\zeta}\eta^{\ell-1}L_{k+1}^{\ell-1}(s)G,
- \qquad j>k.
- \end{aligned}
-\end{equation}
-These are exactly the claimed expressions at $(j+1,k)$ and $(j,k+1)$. By the intertwining identities, they are also the actual propagated ladder states. Starting from $(0,0)$, these steps reach every pair with $j\ge k$: first raise the positive occupation to $j$, then the negative occupation to $k\le j$. This proves that half of the occupation lattice by induction.
-
-Exchanging the two circular operators replaces $\eta$ by $\eta^*$ in the spatial polynomial and exchanges $j,k$, while leaving $G$ and the total Gouy phase unchanged. The same proof therefore establishes $j<k$, completing the result.
-\end{proof}
-
-The phase has two sources: $G$ contributes $e^{-i\zeta}$, and the $n_++n_-$ creation operators contribute $e^{-i(n_++n_-)\zeta}$. Thus the total Gouy factor is $e^{-i(n_++n_-+1)\zeta}$, already fixed by the ladder construction.
-
-\section{Radial and azimuthal indices}
-
-In this notation, the proposition reads
-\begin{equation}
- \begin{aligned}
- u_{p\ell}(r,\phi,z)
- &=\frac{(-1)^p}{w(z)}\sqrt{\frac{2p!}{\pi(p+|\ell|)!}}
- \left(\frac{\sqrt{2}r}{w(z)}\right)^{|\ell|}
- L_p^{|\ell|}\left(\frac{2r^2}{w^2(z)}\right)\\
- &\quad\times\exp\left[-\frac{r^2}{w^2(z)}+\frac{ikr^2}{2R(z)}+i\ell\phi\right]
- e^{-i(2p+|\ell|+1)\zeta(z)}.
- \end{aligned}
-\end{equation}
-The constant factor $(-1)^p$ follows from our ladder definitions and the positive real fundamental waist mode. It can be absorbed into a different phase convention for individual modes, but is required for equality with the kets defined above. The index $p$ counts radial nodes away from the origin, and $\ell$ fixes the azimuthal phase and angular momentum:
-\begin{equation}
- \hat{L}_z u_{p\ell}=-i\partial_\phi u_{p\ell}
- =\ell u_{p\ell}.
-\end{equation}
-The eigenvalue $\ell$ is dimensionless; the corresponding orbital angular momentum per photon is $\hbar\ell$. Isotropic free propagation preserves both indices. The order $2p+|\ell|$ in the Gouy phase is simply the total circular occupation $n_++n_-$.
-
-\section{An arbitrary-angle astigmatic converter}
+\section{Astigmatic mode converters}
 
 Consider a mode built on a circular Gaussian incident on the first of two astigmatic lenses. The first lens, at $z=0$, introduces unequal wavefront curvatures along its principal axes. The beam then propagates freely to the second lens, placed where the transverse widths agree again. This lens restores equal curvatures, producing a circular output Gaussian. We calculate the relative phase of the two ladder operators through this complete system; HG-to-LG conversion is the quarter-wave case.
 
@@ -1337,11 +1807,11 @@ Thus $p=\min(n,m)$ and $\ell=n-m$. For $\theta=-\pi/2$, the circular operators a
 
 The second lens restores a common wavefront curvature, so the quarter-wave output is a full LG mode. The following examples determine its focal length together with the incident beam and lens separation.
 
-\section{Examples of astigmatic converters}
+\subsection{Examples of astigmatic converters}
 
 We now design quarter-wave converters with two cylindrical lenses focusing along the same axis, requiring circular input and output Gaussians. There are two natural choices: prescribe a flat incident wavefront and determine the two focal lengths, or prescribe identical lenses and determine the incident curvature.
 
-\subsection{Prescribing a flat incident wavefront}
+\subsubsection{Prescribing a flat incident wavefront}
 
 First require $1/R_{\mathrm{in}}=0$, placing the incident waist at the first lens. Let this lens have $f_y=f>0$ and $1/f_x=0$, and leave the focal length of the second lens to be determined. Equations \eqref{eq:converter_equal_width_plane} and \eqref{eq:converter_angle} give
 \begin{equation}
@@ -1365,7 +1835,7 @@ Their difference is $1/(2f)$. Denoting the second lens's focal length by $f_2$, 
 \end{equation}
 Thus a flat incident wavefront requires unequal focal lengths in this arrangement: the second lens has twice the focal length of the first.
 
-\subsection{Prescribing identical lenses}
+\subsubsection{Prescribing identical lenses}
 
 This choice gives the $\pi/2$ converter of Beijersbergen et al.\ \cite[Fig.~3(a)]{beijersbergen_astigmatic_1993}.
 
@@ -1421,87 +1891,106 @@ Since neither lens focuses in $x$, the common parameter immediately after the se
 \end{equation}
 The first lens and propagation provide the quarter-wave intensity conversion; the second lens preserves that intensity while restoring equal curvatures. Consequently, the diagonal HG input $(d_1^\dagger)^n(d_2^\dagger)^m|0,0\rangle_{\mathrm{in}}/\sqrt{n!m!}$ becomes a full LG field with $p=\min(n,m)$ and $\ell=n-m$, up to a common phase. Interchanging the focusing axes reverses the handedness.
 
-\chapter{Tomography}
+\subsubsection{The tilted lens}
 
-\section{Wave Plates}
+\part{Nonlinear paraxial systems}
 
-In a birefringent material, different polarizations gain different phases upon propagation. In particular, there is an orthogonal set of polarization vectors, which we denote as $\ket{0}$ and $\ket{1}$, such that diagonalize the transformation $U_{\phi_0,\phi_1}$ generated by the wave plate, in such a way that $U_{\phi_0,\phi_1}\ket{j} = e^{i\phi_j}\ket{j}$. That is to say that, in the $\{\ket{0}, \ket{1}\}$ basis,
-$U_{\phi_0,\phi_1}$ has a matrix representation
-\begin{equation}
-    \overline{\mathbf{U}}_{\phi_0,\phi_1} = \begin{pmatrix}
-    e^{i\phi_0} & 0 \\
-    0 & e^{i\phi_1}
-    \end{pmatrix}.
-\end{equation}
+\chapter{Classical propagation in Kerr media}
 
-In general, these axis are rotated with respect to the horizontal and vertical directions, that is, we have $\ket{0} = R_{\theta}\ket{h}$ and $\ket{1} = R_{\theta}\ket{v}$ where $R_\theta$ is the rotation operator, which, in the $\{\ket{h}, \ket{v}\}$ basis, is represented by a matrix
-\begin{equation}
-    \mathbf{R}_{\theta} = \begin{pmatrix}
-        \cos \theta & -\sin \theta \\
-        \sin \theta & \cos \theta
-    \end{pmatrix}.
-\end{equation}
-One checks that $R_\theta^{-1} = R_\theta^\dagger = R_{-\theta}$.
+Where I talk about \cite{PhysRevA.108.013503}.
 
-Then, in the $\{\ket{h}, \ket{v}\}$ basis, $U_{\phi_0,\phi_1}$ has a matrix
-\begin{equation}
-    \mathbf{U}_{\phi_0,\phi_1} = \mathbf{R}_{\theta} \overline{\mathbf{U}}_{\phi_0,\phi_1} \mathbf{R}_{-\theta} = \frac{e^{i\phi_0}+e^{i\phi_1}}{2}\mathbf{1} + \frac{e^{i\phi_0}-e^{i\phi_1}}{2}\mathbf{S}_{2\theta}
-\end{equation}
-where $\mathbf{1}$ is the identity matrix and we have introduced
-\begin{equation}
-    \mathbf{S}_{\theta} = \begin{pmatrix}
-        \cos \theta & \sin \theta \\
-        \sin \theta & -\cos \theta
-    \end{pmatrix}
-\end{equation}
+\chapter{Quantum correlations in Kerr media}
 
-A useful decomposition of $\mathbf{S}_{\theta}$ is given by
-\begin{equation}
-    \mathbf{S}_{\theta} = \mathbf{R}_{\theta}\mathbf{Z} =\mathbf{Z}\mathbf{R}_{-\theta}
-\end{equation}
-where
-\begin{equation}
-    \mathbf{Z} = \begin{pmatrix}
-        1 & 0 \\ 0 & -1
-    \end{pmatrix}
-\end{equation}
-is a Pauli matrix. This allows us to easily calculate the composition
-\begin{equation}
-    \mathbf{S}_{\theta_2}\mathbf{S}_{\theta_1} = \mathbf{R}_{\theta_2}\mathbf{Z}^2\mathbf{R}_{-\theta_1} = \mathbf{R}_{\theta_2-\theta_1}
-\end{equation}
+Where I talk about \cite{deoliveira2026chiralrelationsentanglementquantum}
 
-\subsection{Half-wave plate}
-A half-wave plate is characterized by phases $\phi_0 = 0$ and $\phi_1 = \pi$. Therefore, its matrix in the $\{\ket{h}, \ket{v}\}$ basis is $\mathbf{U}_{\theta}^{\lambda/2} = \mathbf{S}_{2\theta}$.
+\chapter{Kerr media as a simulation plataform for the Hawking effect}
 
-\subsection{Quarter-wave plate}
-A half-wave plate is characterized by phases $\phi_0 = -\pi/4$ and $\phi_1 = \pi/4$. Therefore, its matrix in the $\{\ket{h}, \ket{v}\}$ basis is $\mathbf{U}_{\theta}^{\lambda/4} = (\mathbf{1} -i \mathbf{S}_{2\theta})/\sqrt{2}$.
+Where I talk about \cite{xsxb-f1rh}
 
-\section{Polaritmetry}
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\postextual
+% ----------------------------------------------------------
 
-A typical polarimetry experiment is performed by measuring the power of a unknown state of light $\rho$ after it passing through a quarter wave plate with angle $\theta_1$, a half-wave plate with angle $\theta_2$, and a linear polarizer, which allows only horizontal light to pass. This gives us access to a measurement of the projector onto the state
-\begin{equation}
-    \begin{aligned}
-        \ket{\psi_{\theta_1, \theta_2}} &= (U^{\lambda/4}_{\theta_1})^\dagger (U^{\lambda/2}_{\theta_2})^\dagger \ket{h} \\ &= \frac{1}{\sqrt{2}}\left[ S_{2{\theta_2}} + i R_{2(\theta_1-\theta_2)} \right] \ket{h} \\ &= \frac{1}{\sqrt{2}}\left[ \left( \cos 2\theta_2 + i \cos 2\Delta \theta \right) \ket{h} + \left( \sin 2\theta_2 + i \sin 2\Delta \theta \right) \ket{v} \right].
-    \end{aligned}
-\end{equation}
-
-By changing $\theta_1$ and $\theta_2$, we may get all of the polarization states required for polarimetry:
-\begin{equation}
-    \begin{aligned}
-        \ket{\psi_{0,0}} = e^{i\pi/4}\ket{h} \\
-        \ket{\psi_{0,\pi/8}} = e^{i\pi/4}\ket{r} \\
-        \ket{\psi_{0,\pi/4}} = e^{-i\pi/4}\ket{v} \\
-        \ket{\psi_{0,3\pi/8}} = e^{i\pi/4}\ket{l} \\
-        \ket{\psi_{\pi/4,3\pi/8}} = -e^{-i\pi/4}\ket{a} \\
-        \ket{\psi_{\pi/4,\pi/8}} = e^{i\pi/4}\ket{d}
-    \end{aligned}
-\end{equation}
-
-\chapter{My Publications}
-
-I have published the following papers: \cite{PhysRevA.108.013503, DEOLIVEIRA2024110983, 48bj-bm8b}
-
-\bibliographystyle{unsrt}
+% ----------------------------------------------------------
+% Referências bibliográficas
+% ----------------------------------------------------------
 \bibliography{refs}
+
+% ----------------------------------------------------------
+% Glossário
+% ----------------------------------------------------------
+%
+% Consulte o manual da classe abntex2 para orientações sobre o glossário.
+%
+%\glossary
+
+% ----------------------------------------------------------
+% Apêndices
+% ----------------------------------------------------------
+
+% ---
+% Inicia os apêndices
+% ---
+\begin{apendicesenv}
+
+% Imprime uma página indicando o início dos apêndices
+\partapendices
+
+% ----------------------------------------------------------
+\chapter{Quisque libero justo}
+% ----------------------------------------------------------
+
+\lipsum[50]
+
+% ----------------------------------------------------------
+\chapter{Nullam elementum urna vel imperdiet sodales elit ipsum pharetra ligula
+ac pretium ante justo a nulla curabitur tristique arcu eu metus}
+% ----------------------------------------------------------
+\lipsum[55-57]
+
+\end{apendicesenv}
+% ---
+
+
+% ----------------------------------------------------------
+% Anexos
+% ----------------------------------------------------------
+
+% ---
+% Inicia os anexos
+% ---
+% \begin{anexosenv}
+
+% % Imprime uma página indicando o início dos anexos
+% \partanexos
+
+% % ---
+% \chapter{Morbi ultrices rutrum lorem.}
+% % ---
+% \lipsum[30]
+
+% % ---
+% \chapter{Cras non urna sed feugiat cum sociis natoque penatibus et magnis dis
+% parturient montes nascetur ridiculus mus}
+% % ---
+
+% \lipsum[31]
+
+% % ---
+% \chapter{Fusce facilisis lacinia dui}
+% % ---
+
+% \lipsum[32]
+
+% \end{anexosenv}
+
+%---------------------------------------------------------------------
+% INDICE REMISSIVO
+%---------------------------------------------------------------------
+%\phantompart
+\printindex
+%---------------------------------------------------------------------
 
 \end{document}
