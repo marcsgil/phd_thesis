@@ -1103,6 +1103,83 @@ The eigenvalue $\ell$ is dimensionless; the corresponding orbital angular moment
 
 \chapter{ABCD Paraxial Systems}
 
+In the previous chapter, we have studied structural properties of the paraxial wave equation and wrote explicit analytical solutions for two important family of modes, the Hermite-Gaussian and Laguerre-Gaussian. The question remains on how to propagate an arbitrary transverse profile $u(x)$. The matter is examined in this chapter. We will identify the propagation formulas as particular decompositions of the free-space propagation operator, which, in turn, is just a subset of a larger set of transformations, called first order or ABCD optical systems.
+
+\section{Angular spectrum propagation and the Fresnel diffraction formula}
+
+Let us go back to the paraxial wave equation in one transverse dimension \eqref{eq:paraxial_1d}. We see that, although this is a partial differential equation, it is still linear. We can therefore always solve it in terms of Fourier transforms. Let us define it through the formula
+\begin{equation}
+    \label{eq:fourier_transform}
+    \tilde{u}(\kappa) = \int_{-\infty}^{\infty} u(x) e^{-i\kappa x} dx,
+\end{equation}
+with an inverse
+\begin{equation}
+    \label{eq:inverse_fourier_transform}
+    u(x) = \frac{1}{2\pi}\int_{-\infty}^{\infty} \tilde{u}(\kappa) e^{i\kappa x} dx.
+\end{equation}
+Here, we adhere to the following interpretation: the inversion formula \eqref{eq:inverse_fourier_transform} expresses the function $u(x)$ as a superposition of plane waves $e^{i\kappa x}$. The coefficients are given by the Fourier transform $\tilde{u}(\kappa) / 2\pi$.
+
+Now, by substituting \eqref{eq:inverse_fourier_transform} into the paraxial wave equation \eqref{eq:paraxial_1d}, we arrive at an \textit{ordinary differential equation} for $\tilde{u}(\kappa, z)$:
+\begin{equation}
+    2ik\partial_z\tilde{u}(\kappa,z) - \kappa^2 \tilde{u}(\kappa,z) = 0.
+\end{equation}
+This has the straightforward solution
+\begin{equation}
+    \label{eq:angular_spectrum_propagation}
+    \tilde{u}(\kappa,z) = \exp(-i\frac{\kappa^2 z}{2k}) \tilde{u}(\kappa,0).
+\end{equation}
+
+We therefore have found an explicit way to propagate an arbitrary spatial profile $u(x,0)$:
+
+\begin{alg}[Angular spectrum method]
+    \leavevmode
+    \begin{itemize}
+        \item Calculate the Fourier transform $\tilde{u}(\kappa, 0)$, given by Eq.~\eqref{eq:fourier_transform}, of the initial profile $u(x,0)$.
+        \item Find $\tilde{u}(\kappa, z)$ from $\tilde{u}(\kappa, 0)$ using Eq.~\eqref{eq:angular_spectrum_propagation}.
+        \item Apply the inverse Fourier transform Eq.~\eqref{eq:inverse_fourier_transform} to obtain $u(x,z)$ from $\tilde{u}(\kappa,z)$.
+    \end{itemize}
+\end{alg}
+
+An alternative formulation of the solution attempts to apply this algorithm in fewer steps. To that aim, let us explicitly write all the nested integrals:
+\begin{equation}
+    u(x,z) = \int_{-\infty}^{\infty} dx'\, u(x',0)
+    \left( \frac{1}{2\pi}\int_{-\infty}^{\infty} d\kappa\,
+    \exp\left[i\kappa(x-x') - i\frac{\kappa^2 z}{2k}\right] \right).
+\end{equation}
+The integral in parentheses does not converge in the usual sense: its integrand has unit modulus and only oscillates faster and faster as $|\kappa|\to\infty$. To give it a meaning, we introduce a small damping term $-\epsilon\kappa^2$, with $\epsilon>0$, in the exponent, and take the limit $\epsilon\to0^+$ only at the end of the calculation. Defining
+\begin{equation}
+    a = \epsilon + \frac{iz}{2k},
+\end{equation}
+which has $\Re a = \epsilon > 0$, the $\kappa$ integral becomes a Gaussian integral:
+\begin{equation}
+    \frac{1}{2\pi}\int_{-\infty}^{\infty} d\kappa\,
+    \exp\left[-a\kappa^2 + i\kappa(x-x')\right].
+\end{equation}
+We evaluate it by completing the square in the exponent,
+\begin{equation}
+    -a\kappa^2 + i\kappa(x-x') = -a\left[\kappa - \frac{i(x-x')}{2a}\right]^2 - \frac{(x-x')^2}{4a}.
+\end{equation}
+The shift of the integration variable by the complex constant $i(x-x')/2a$ does not change the value of the integral, since the integrand is entire and decays as $|\kappa|\to\infty$ in the strip between the original and the shifted contours. Using $\int_{-\infty}^{\infty} e^{-a\kappa^2}d\kappa = \sqrt{\pi/a}$, valid for $\Re a>0$ with the principal branch of the square root, we find
+\begin{equation}
+    \frac{1}{2\pi}\int_{-\infty}^{\infty} d\kappa\,
+    \exp\left[-a\kappa^2 + i\kappa(x-x')\right]
+    = \frac{1}{\sqrt{4\pi a}} \exp\left[-\frac{(x-x')^2}{4a}\right].
+\end{equation}
+The right-hand side has a well-defined limit as $\epsilon\to0^+$, in which $a\to iz/2k$. This gives
+\begin{equation}
+    \label{eq:fresnel_kernel}
+    \frac{1}{2\pi}\int_{-\infty}^{\infty} d\kappa\,
+    \exp\left[i\kappa(x-x') - i\frac{\kappa^2 z}{2k}\right]
+    = \sqrt{\frac{k}{2\pi i z}} \exp\left[\frac{ik(x-x')^2}{2z}\right],
+\end{equation}
+where, for $z>0$, $\sqrt{1/i} = e^{-i\pi/4}$. Substituting this back, we arrive at the Fresnel diffraction formula
+\begin{equation}
+    \label{eq:fresnel_diffraction}
+    u(x,z) = \sqrt{\frac{k}{2\pi i z}} \int_{-\infty}^{\infty} dx'\, u(x',0) \exp\left[\frac{ik(x-x')^2}{2z}\right].
+\end{equation}
+In contrast to the angular spectrum method, the propagation is now carried out in a single step: the field at $z$ is the convolution of the initial profile with the kernel \eqref{eq:fresnel_kernel}.
+
+
 \section{Thin lenses}
 \label{sec:thin_lenses}
 
@@ -1310,7 +1387,6 @@ The first factor encountered, $J_b$, maps the input momentum $p$ to a position $
 
 Let $\kappa$ denote transverse wave number and choose the Fourier convention
 \begin{equation}
-    \label{eq:fourier_transform}
     \widetilde u(\kappa,z)=\frac{1}{\sqrt{2\pi}}
     \int_{\mathbb R}e^{-i\kappa x}u(x,z)\,dx,\qquad
     u(x,z)=\frac{1}{\sqrt{2\pi}}
@@ -1432,9 +1508,9 @@ The common focal plane gives access to the spectrum of the input while the final
 
 \chapter{Numerical Propagation}
 
-From the analytical point of view, the Fresnel diffraction integral \eqref{eq:fresnel_envelope_1d} would be the most straightforward way to compute the solution of the paraxial wave equation. More generally, for a general ABCD system, one would employ the Collins' integral \eqref{eq:abcd_fresnel}. If one only deals with fields for which a simple solution exists, this analytical expression is already enough. Nonetheless, there are cases in which no analytical solution exists, so it may be useful to try to obtain solutions numerically.
+From the analytical point of view, the Fresnel diffraction integral \eqref{eq:fresnel_envelope_1d} would be the most straightforward way to compute the solution of the paraxial wave equation. More generally, one would employ the Collins' integral \eqref{eq:abcd_fresnel} for an ABCD system. If one only deals with fields for which the integral can be explicitly evaluated, these expressions are already enough. Nonetheless, there are cases in which no analytical solution exists, so it may be useful to obtain solutions numerically.
 
-Although one is used to thinking of the solution $u(x,z)$ as a continuous function defined everywhere in $\mathbb{R}$, in a computer we will have to represent it as a \textit{discrete} and \textit{finite} set of values. Usually, one will define a set of equally spaced sampling input points $x^{\mathrm{in}}_n = x^{\mathrm{in}}_0+ n\Delta x^{\mathrm{in}}, \ n = 0, \ldots, N-1$, where $\Delta x^{\mathrm{in}}$ is the input sampling interval, and then evaluate the field at those points: $u_0[n] = u(x^{\mathrm{in}}_n, 0)$. In order words, we represent the initial state as an element of $\mathbb{C}^N$. In an analogous manner, we seek to calculate (an approximation of) the propagated field $u_z[m] = u(x^{\mathrm{out}}_m, z)$ in a possibly different set of output points $x^{\mathrm{out}}_m = x^{\mathrm{out}}_0+ m\Delta x^{\mathrm{out}}, \ m = 0, \ldots, M-1$.
+A continuous function $u(x,z)$ will be represented on a computer as a \textit{discrete} and \textit{finite} set of values. Usually, one will define a set of equally spaced sampling input points $x^{\mathrm{in}}_n = x^{\mathrm{in}}_0+ n\Delta x^{\mathrm{in}}, \ n = 0, \ldots, N-1$, where $\Delta x^{\mathrm{in}}$ is the input sampling interval, and then evaluate the field at those points: $u_0[n] = u(x^{\mathrm{in}}_n, 0)$. In order words, we represent the initial state as an element of $\mathbb{C}^N$. In an analogous manner, we seek to calculate (an approximation of) the propagated field $u_z[m] = u(x^{\mathrm{out}}_m, z)$ in a possibly different set of output points $x^{\mathrm{out}}_m = x^{\mathrm{out}}_0+ m\Delta x^{\mathrm{out}}, \ m = 0, \ldots, M-1$.
 
 The most straightforward way to accomplish this is to simply approximate the Fresnel diffraction integral \eqref{eq:fresnel_envelope_1d} by a Riemann sum:
 \begin{equation}
@@ -1442,7 +1518,7 @@ The most straightforward way to accomplish this is to simply approximate the Fre
     \exp\!\left[\frac{ik(x^{\mathrm{in}}_n- x^{\mathrm{out}}_m)^2}{2z}\right] \Delta x^{\mathrm{in}}
 \end{equation}
 
-This expression already reveals some interesting results: the transformation that maps $u(x, 0)$ to $u(x, z)$ is linear. This still holds in the sampled case, where the linear transformation is represented by the matrix with entries $D[m,n]$. In turn, we are then able to conclude that the cost of this operation is, as the way it is written, as $\mathcal{O}(MN)$. In what follows, we will see that it is possible to exploit the structure of the problem to make this cost lower.
+This expression already reveals some interesting results: the transformation that maps $u(x, 0)$ to $u(x, z)$ is linear. This still holds in the sampled case, where the linear transformation is represented by the matrix with entries $D[m,n]$. In turn, we are then able to conclude that the cost of this operation is, as the way it is written, as $\mathcal{O}(MN)$. In what follows, we will see that it is possible to exploit the structure of the problem to make this cost substantially lower.
 
 \subsection{Discrete plane waves and the Discrete Fourier Transform}
 
