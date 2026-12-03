@@ -47,6 +47,17 @@ class Grid:
         return np.sqrt(4 * (I * self.X**2).sum()), np.sqrt(4 * (I * self.Y**2).sum())
 
 
+def propagate_1d(x, u, z, lambdabar):
+    """Free paraxial propagation of a 1D envelope u(x) by z (scalar or 1D array).
+
+    Returns an array of shape (len(z), len(x)) for array z, or (len(x),) for scalar z.
+    """
+    p = lambdabar * 2 * np.pi * np.fft.fftfreq(len(x), d=x[1] - x[0])
+    phase = np.exp(-1j * np.multiply.outer(np.atleast_1d(z), p**2) / (2 * lambdabar))
+    U = np.fft.ifft(np.fft.fft(u) * phase, axis=-1)
+    return U if np.ndim(z) else U[0]
+
+
 # ----------------------------------------------------------------------------
 # Beijersbergen pi/2 converter: identical cylindrical lenses focusing in y
 # ----------------------------------------------------------------------------

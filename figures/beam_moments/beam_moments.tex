@@ -1,0 +1,67 @@
+% Beam moments in free space: |u(x,z)|^2 heatmap (make_heatmap.py) + pgfplots overlay.
+% Requires tikz (angles), pgfplots and figures/common/style.tex.
+% All parameters come from params.tex, written by make_heatmap.py, so curves and field agree.
+\input{figures/beam_moments/params.tex}
+\begin{tikzpicture}[figure overlay]
+  \pgfmathsetmacro{\zw}{\bmZwaist}
+  \pgfmathsetmacro{\xw}{\bmXin + \bmTheta*\bmZwaist}               % centroid at the waist
+  \pgfmathsetmacro{\zr}{9}                                         % plane where Delta x_z is shown
+  \pgfmathsetmacro{\zc}{11}                                        % plane where <x_z> is shown
+  \pgfmathsetmacro{\xc}{\bmXin + \bmTheta*\zc}
+  \pgfmathsetmacro{\za}{4.5}                                       % vertex of the <p_0> angle
+  \pgfmathsetmacro{\xa}{\bmXin + \bmTheta*\za}
+  \pgfmathsetmacro{\xr}{\bmXin + \bmTheta*\zr}
+  \pgfmathsetmacro{\dxr}{sqrt(\bmDxWaist^2 + \bmDp^2*(\zr-\zw)^2)}
+  \pgfmathsetmacro{\xend}{\bmXin + \bmTheta*\bmZmax}
+  \pgfmathsetmacro{\ybot}{\bmXmin + 0.6}                         % height of the z_0 dimension
+  \begin{axis}[
+      scale only axis, width=0.84\linewidth, height=0.62\linewidth,
+      xmin=\bmZmin, xmax=\bmZmax, ymin=\bmXmin, ymax=\bmXmax,
+      axis lines=none, clip=false, samples=120, domain=\bmZmin:\bmZmax,
+    ]
+    \addplot graphics[xmin=\bmZmin, xmax=\bmZmax, ymin=\bmXmin, ymax=\bmXmax]
+      {figures/beam_moments/beam_moments.png};
+
+    % optical axis
+    \draw[axis arrow] (axis cs:\bmZmin,0) -- (axis cs:\bmZmax+0.5,0) node[right] {$z$};
+    \draw[axis arrow] (axis cs:\bmZmin,\bmXmin+0.6) -- (axis cs:\bmZmin,\bmXmax) node[above] {$x$};
+
+    % asymptotes, rms envelope and centroid
+    \addplot[asymptote, domain=\zw:\bmZmax] {\bmXin + \bmTheta*x + \bmDp*(x-\zw)};
+    \addplot[asymptote, domain=\zw:\bmZmax] {\bmXin + \bmTheta*x - \bmDp*(x-\zw)};
+    \addplot[rms envelope] {\bmXin + \bmTheta*x + sqrt(\bmDxWaist^2 + \bmDp^2*(x-\zw)^2)};
+    \addplot[rms envelope] {\bmXin + \bmTheta*x - sqrt(\bmDxWaist^2 + \bmDp^2*(x-\zw)^2)};
+    \addplot[centroid] {\bmXin + \bmTheta*x};
+
+    % points for the angle markers
+    \coordinate (O) at (axis cs:\za,\xa);
+    \coordinate (Oz) at (axis cs:\za+4,\xa);
+    \coordinate (Oc) at (axis cs:\za+4,{\xa+4*\bmTheta});
+    \coordinate (W) at (axis cs:\zw,\xw);
+    \coordinate (E) at (axis cs:\bmZmax,\xend);
+    \coordinate (Ea) at (axis cs:\bmZmax,{\xend + \bmDp*(\bmZmax-\zw)});
+
+    % waist width and width at a generic plane
+    \draw[dimension] (axis cs:\zw,\xw) -- (axis cs:\zw,\xw+\bmDxWaist);
+    \draw[guide] (axis cs:\zw,\xw+0.5*\bmDxWaist) -- (axis cs:\zw-1.0,\xw+3.2)
+      node[anchor=south, text=black] {$\Delta x_{z_0}$};
+    \draw[dimension] (axis cs:\zr,\xr) -- (axis cs:\zr,\xr+\dxr)
+      node[midway, right] {$\Delta x_{z}$};
+
+    % centroid at the input plane and at a generic plane
+    \draw[thin] (axis cs:\bmZmin,\bmXin) -- ([xshift=-3pt]axis cs:\bmZmin,\bmXin) node[left] {$\expval{\hat{x}_0}$};
+    \draw[dimension] (axis cs:\zc,0) -- (axis cs:\zc,\xc)
+      node[midway, right] {$\expval{\hat{x}_z}$};
+
+    % reference direction for the propagation angle
+    \draw[guide] (axis cs:\za,\xa) -- (axis cs:\za+3.6,\xa);
+
+    % waist position
+    \draw[guide] (axis cs:\zw,\xw-\bmDxWaist) -- (axis cs:\zw,\ybot-0.4);
+    \draw[dimension] (axis cs:\bmZmin,\ybot) -- (axis cs:\zw,\ybot) node[midway, below] {$z_0$};
+  \end{axis}
+
+  % propagation angle and divergence
+  \pic[draw, angle arc, angle radius=3cm, pic text={$\expval{\hat{p}_0}$}, angle eccentricity=1.25] {angle = Oz--O--Oc};
+  \pic[draw, angle arc, angle radius=3.5cm, pic text={$\Delta p_0$}, angle eccentricity=1.15] {angle = E--W--Ea};
+\end{tikzpicture}

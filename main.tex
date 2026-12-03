@@ -71,6 +71,7 @@
 % ---
 \usepackage[brazilian,hyperpageref]{backref}	 % Paginas com as citações na bibl
 \usepackage[num]{abntex2cite}	% Citações padrão ABNT
+\citebrackets[]	% Citações numéricas entre colchetes: [1]
 
 \usepackage{amsmath, amsfonts, amssymb, physics}
 \usepackage{revsymb}
@@ -86,6 +87,9 @@
 
 \usepackage{graphicx}
 \usepackage{tikz}
+\usetikzlibrary{angles}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \input{figures/common/style.tex}
 
 \usepackage{hyperref}
@@ -508,142 +512,122 @@ Introducing.
 Our starting point will be the wave equation for the electric field, which is derived from Maxwell's equations. In free space, the wave equation can be expressed as
 \begin{equation}
     \label{eq:wave equation}
-    \nabla^2 E - \frac{1}{c^2} \partial_t^2 E = 0,
+    (\nabla^2 + \partial_z^2) E - \frac{1}{c^2} \partial_t^2 E = 0,
 \end{equation}
-where $E$ is the electric field, which we assumed to have a fixed polarization, $c$ is the speed of light in vacuum, and $\nabla^2$ is the Laplacian operator in three-dimensional space. 
+where $E$ is the electric field, which we assumed to have a fixed polarization, $c$ is the speed of light in vacuum, and $\nabla^2 = \partial_x^2 + \partial_y^2$ is the Laplacian operator in the $xy$ plane. 
 
-A well known class of solutions are the plane waves $E(\mathbf{r}, t) = E_0 e^{i(\mathbf{k} \cdot \mathbf{r} - \omega t)}$ satisfies this equation, where $\mathbf{k}$ is the wave vector, $\omega$ is the frequency, and $E_0$ is a constant amplitude. The norm of the wave vector is related to the frequency $\omega$ by $ck = \omega$. These solutions have a well-defined direction of propagation defined by the wave vector $\mathbf{k}$, which we assume to be the $z$ direction, i.e., $\mathbf{k} = k \hat{\mathbf{z}}$.
+A well known class of solution for this equation are the plane waves $E(\mathbf{r}, t) = E_0 e^{i(\mathbf{k} \cdot \mathbf{r} - \omega t)}$, where $\mathbf{k}$ is the wave vector, $\omega$ is the frequency, and $E_0$ is a constant amplitude. The norm of the wave vector is related to the frequency $\omega$ by $ck = \omega$. These solutions have a well-defined direction of propagation defined by the wave vector $\mathbf{k}$, which we assume to be the $z$ direction, i.e., $\mathbf{k} = k \hat{\mathbf{z}}$.
 
 Nonetheless, this class of solutions is nonphysical, as the electric field is not localized in space and contains an infinite amount of energy. A more physically relevant solution can be obtained by considering a field of the form
 \begin{equation}
-    E(\mathbf{r}, t) = \psi(\mathbf{r}) e^{i(kz - \omega t)},
+    E(\mathbf{r}, t) = E_0 u(\mathbf{r}) e^{i(kz - \omega t)},
 \end{equation}
-where $\psi(\mathbf{r})$ is a complex function describing an envelope that modulates the plane wave. By substituting this expression into the wave equation \eqref{eq:wave equation}, we obtain
+where $u(\mathbf{r})$ is a complex function describing an envelope that modulates the plane wave. By substituting this expression into the wave equation \eqref{eq:wave equation}, we obtain
 \begin{equation}
-    \nabla^2 \psi + 2ik \partial_z \psi= 0.
+    (\nabla^2 + \partial_z^2) u + 2ik \partial_z u= 0.
 \end{equation}
 
-\begin{figure}[h]
-    \includegraphics[scale=0.7]{figures/paraxial_beam/paraxial_beam.png}
-    \centering
-    \caption{Envelope of a paraxial beam.}
-    \label{fig: paraxial beam}
-\end{figure}
-
-The typical envelope of a laser beam is shown in Fig. \ref{fig: paraxial beam}. The envelope $\psi(\mathbf{r})$ varies slowly along the $z$ direction. More precisely, the variation of $\psi$ along $z$ is much smaller than the scale of variation defined by the wave number $k$. Therefore, we will assume that $\partial_z^2 \psi \ll k \partial_z \psi$, which allows us to neglect the second derivative with respect to $z$ in the wave equation. This leads us to the paraxial wave equation
+The envelope $u(\mathbf{r})$ varies slowly along the $z$ direction. More precisely, the variation of $u$ along $z$ is much smaller than the scale of variation defined by the wave number $k$. Therefore, we will assume that $\partial_z^2 u \ll k \partial_z u$, which allows us to neglect the second derivative with respect to $z$ in the wave equation. This leads us to the paraxial wave equation
 \begin{equation}
 \label{eq:paraxial}
-    \nabla^2 \psi + 2ik \partial_z \psi = 0,
+    \nabla^2 u + 2ik \partial_z u = 0.
 \end{equation}
-where $\nabla^2$ now acts only on the transverse coordinates, i.e., $\nabla^2 = \partial_x^2 + \partial_y^2$.
 
 \section{Operator representation}
 
-There are many possible methods to solve \eqref{eq:paraxial}, each one suited for a particular application. Our first approach will borrow the operator method applied in quantum mechanics. As the equation is symmetric with respect to $x$ and $y$, we may search solutions in terms of separation of variables $\psi(x, y, z) = \psi_x(x, z) \psi_y(y, z)$. This yields an equation
+There are many possible methods to study \eqref{eq:paraxial}, each one suited for a particular application. Our first approach will borrow the operator methods usually taught in the context of quantum mechanics. We emphasize that this method itself has nothing inherently quantum in it, and neither are we quantizing the electromagnetic field, for now. It consists only of linear algebra applied to a vector space formed by functions. As we will see, the method is a very useful way to deal with waves in general, which, together with the wave-particle duality, also explain its usefulness in quantum mechanics.
+
+This first approach will allow us to understand some general structural aspects of \eqref{eq:paraxial} before even finding a specific solution. This will allow us to grasp the physics described by the paraxial equation and serve as a motivation for introducing a particular class of solutions.
+
+We first observe that Eq.~\eqref{eq:paraxial} is symmetric with respect to $x$ and $y$, we may search solutions in terms of separation of variables $u(x, y, z) = u_x(x, z) u_y(y, z)$. This yields an equation
 \begin{equation}
 \label{eq:paraxial_1d}
-    \partial_x^2 \psi_x + 2ik \partial_z \psi_x = 0,
+    \partial_x^2 u_x + 2ik \partial_z u_x = 0,
 \end{equation}
 with an equivalent one for $y$. We will therefore start working with this simpler version. Once we are ready to study 2D effects, like angular momentum, we will turn back to the full equation. In what follows, we will drop the $x$ subscript from \eqref{eq:paraxial_1d}.
 
-At each plane, we regard the transverse envelope $\psi_z=\psi(\cdot,z)$ as a vector in $L^2(\mathbb{R})$, the space of square-integrable functions. Its inner product is
+At each plane, we regard the transverse envelope $u_z=u(\cdot,z)$ as a vector in $L^2(\mathbb{R})$, the space of square-integrable functions. Its inner product is
 \begin{equation}
-    \langle \phi,\psi\rangle
-    =\int_{\mathbb{R}}\phi(x)^*\psi(x)\,dx.
+    \langle v,u\rangle
+    =\int_{\mathbb{R}}v(x)^*u(x)\,dx.
 \end{equation}
-We normalize the input envelope so that $\langle\psi_0,\psi_0\rangle=1$, where $\psi_0=\psi(\cdot,0)$. For a normalized state $\psi$, the expectation of an operator $\hat{O}$ is $\langle\psi,\hat{O}\psi\rangle$, whenever it is defined.
+We normalize the input envelope so that $\langle u_0,u_0\rangle=1$, where $u_0=u(\cdot,0)$.
 
-We then define the linear operators $\hat{x}$ and $\hat{p}$ that act on these vectors as $\hat{x} \psi(x) = x \psi(x)$ and $\hat{p}\psi(x) = -i \lambdabar \partial_x \psi(x)$, where $\lambdabar = k^{-1}$ is the inverse wavenumber. These operators satisfy the standard commutation relation $\comm{\hat{x}}{\hat{p}} = i \lambdabar \hat{I}$, where $\hat{I}$ is the identity operator.
+We then define the linear operators $\hat{x}$ and $\hat{p}$ that act on these vectors as $\hat{x} u(x) = x u(x)$ and $\hat{p}u(x) = -i \lambdabar \partial_x u(x)$, where $\lambdabar = k^{-1}$ is the inverse wavenumber. These operators satisfy the standard commutation relation $\comm{\hat{x}}{\hat{p}} = i \lambdabar \hat{I}$, where $\hat{I}$ is the identity operator.
 
 We can then write
 \begin{equation}
-    i \lambdabar \partial_z \psi = \hat{H} \psi, \ \ \ \hat{H} = \frac{\hat{p}^2}{2}
+    i \lambdabar \partial_z u = \hat{H} u, \ \ \ \hat{H} = \frac{\hat{p}^2}{2}
 \end{equation}
 which has a solution
 \begin{equation}
-    \psi_z=\hat{U}_z\psi_0,
-    \qquad \hat{U}_z=\exp\left(-\frac{iz\hat{H}}{\lambdabar}\right).
+    u_z=\hat{\mathcal{T}}_zu_0,
+    \qquad \hat{\mathcal{T}}_z=\exp\left(-ikz\hat{H}\right).
 \end{equation}
-The propagator is unitary, so $\psi_z$ remains normalized. In the Schrödinger picture, the expectation of a fixed operator $\hat{O}$ at plane $z$ is computed using the propagated state. By the definition of the adjoint,
-\begin{equation}
-    \langle\psi_z,\hat{O}\psi_z\rangle
-    =\langle\hat{U}_z\psi_0,\hat{O}\hat{U}_z\psi_0\rangle
-    =\langle\psi_0,\hat{U}_z^\dagger\hat{O}\hat{U}_z\psi_0\rangle.
-\end{equation}
-The last expression gives the Heisenberg picture. We keep the state at the input plane and assign the propagation dependence to the operator
-\begin{equation}
-    \hat{O}(z)=\hat{U}_z^\dagger\hat{O}\hat{U}_z.
-\end{equation}
-In the following, $\expval{\hat{O}(z)}$ denotes $\langle\psi_0,\hat{O}(z)\psi_0\rangle$.
-Differentiating with respect to $z$ gives the Heisenberg equation
-\begin{equation}
-    \frac{d\hat{O}(z)}{dz}
-    =\frac{i}{\lambdabar}\comm{\hat{H}}{\hat{O}(z)},
-\end{equation}
-where $\hat{H}$ is independent of $z$ and commutes with $\hat{U}_z$.
 
-For free propagation, $\hat{H}=\hat{p}^2/2$. The canonical commutation relation gives $\comm{\hat{H}}{\hat{x}}=-i\lambdabar\hat{p}$ and $\comm{\hat{H}}{\hat{p}}=0$. Conjugating these commutators by $\hat{U}_z$ gives
+In some sense, we have solved the paraxial wave equation. Of course, this way of expressing the solution seems not to give us a lot of information: what does $\hat{\mathcal{T}}_zu_0$ represent physically? On the other hand, we are also not posing a well-defined question, and, therefore, we get a somewhat vague answer.
+
+To better understand what this solution is telling us, let us try a better question: what does the beam trajectory looks like? We could quantify this by the beam centroid
 \begin{equation}
-    \frac{d\hat{x}(z)}{dz}=\hat{p}(z),
+    \label{eq:centroid}
+    \expval{\hat{x}_z} \equiv \langle u_z,  \hat{x} u_z \rangle = \int_{-\infty}^{\infty} x \abs{u_z(x)}^2 dx.
+\end{equation}
+
+The notation here is once again borrowed from quantum mechanics, where $\expval{\bullet}$ denotes the expectation value of an observable. We use it here as a mere consequence of the fact that the centroid is, by definition, an average weighted by the field profile $\abs{u_z(x)}^2$. This is the so-called Schrödinger picture, where the operator $\hat{x}$ is fixed and the state is evolved from $u_0$ to $u_z$.
+
+An analogous view is the Heisenberg picture, which is based on the fact that
+\begin{equation}
+    \langle u_z,  \hat{x} u_z \rangle = \langle u_0,  \hat{x}_z u_0 \rangle,
+\end{equation}
+where we have used the evolved operator
+\begin{equation}
+    \label{eq:evolved_position}
+    \hat{x}_z = \hat{\mathcal{T}}_z^\dagger\hat{x}\hat{\mathcal{T}}_z.
+\end{equation}
+That is to say, in order to calculate quantities like \eqref{eq:centroid}, we may either hold the operator fixed and evolve the state, or evolve the operator and hold the state fixed. In this section, we will explore the latter option, as it will give us a lot of information which is valid for arbitrary states.
+
+In order to express the centroid of Eq.~\eqref{eq:centroid} in a clearer way, let us take the derivative of Eq.~\eqref{eq:evolved_position} with respect to $z$:
+\begin{equation}
+    \label{eq:heisenberg_for_position}
+    \frac{d \hat{x}_z}{dz}
+    =\frac{i}{\lambdabar}\comm{\hat{H}}{\hat{x}_z}.
+\end{equation}
+Here $\comm{\bullet}{\bullet}$ denotes the commutator, and we used that $\hat{\mathcal{T}}_z$ commutes with $\hat{H}$. With $\hat{p}_z = \hat{\mathcal{T}}_z^\dagger\hat{p}\hat{\mathcal{T}}_z$, this also gives $\hat{H} = \hat{\mathcal{T}}_z^\dagger \hat{H} \hat{\mathcal{T}}_z = \hat{p}_z^2/2$, while $\comm{\hat{x}_z}{\hat{p}_z} = \hat{\mathcal{T}}_z^\dagger \comm{\hat{x}}{\hat{p}} \hat{\mathcal{T}}_z = i\lambdabar\hat{I}$. Evaluating the commutators for $\hat{x}_z$ and, analogously, $\hat{p}_z$, we get
+\begin{equation}
+    \frac{d\hat{x}_z}{dz}=\hat{p}_z,
     \qquad
-    \frac{d\hat{p}(z)}{dz}=0.
+    \frac{d\hat{p}_z}{dz}=0.
 \end{equation}
 Integrating from the input plane, we obtain
 \begin{equation}
-    \hat{x}(z)=\hat{x}(0)+z\hat{p}(0),
+    \hat{x}_z=\hat{x}_0+z\hat{p}_0,
     \qquad
-    \hat{p}(z)=\hat{p}(0).
+    \hat{p}_z=\hat{p}_0.
 \end{equation}
 
-We can write the two solutions together as
+Finally, this gives us a simple expression for the centroid:
 \begin{equation}
-    \begin{pmatrix}\hat{x}(z)\\\hat{p}(z)\end{pmatrix}
-    =\mathbf{FP}_z\begin{pmatrix}\hat{x}(0)\\\hat{p}(0)\end{pmatrix},
+    \expval{\hat{x}_z}=\expval{\hat{x}_0}+z\expval{\hat{p}_0}.
+\end{equation}
+We have then derived that, for any possible initial transverse profile, the centroid follows a straight line, which resembles the basic premise of ray optics. Furthermore, this expression also gives an interpretation for the operator $\hat{p}$: the slope of the centroid trajectory is $\expval{\hat{p}_0}$, which, for the small angles of the paraxial regime, is the angle it makes with the $z$ axis.
+
+The centroid, however, says nothing about the size of the beam. The same operator solution also describes how the beam spreads about its centroid. Define the centered operators
+\begin{equation}
+    \Delta\hat{x}_z=\hat{x}_z-\expval{\hat{x}_z}\hat{I},
     \qquad
-    \mathbf{FP}_z=\begin{pmatrix}1&z\\0&1\end{pmatrix}.
+    \Delta\hat{p}_z=\hat{p}_z-\expval{\hat{p}_z}\hat{I},
 \end{equation}
-This is the free-space ray matrix. 
-
-\subsection{First moments: the beam trajectory}
-
-It already determines the trajectory of the beam centroid. The expectation of position can be written in either picture as
-\begin{equation}
-    \expval{\hat{x}(z)}
-    =\int_{\mathbb{R}} x\,|\psi(x,z)|^2\,dx
-    =\expval{\hat{x}(0)}+z\expval{\hat{p}(0)}.
-\end{equation}
-The integral is the centroid of the normalized transverse intensity at plane $z$. On the right, $\expval{\hat{x}(0)}$ is its value at the input plane. We can set it to zero by placing the transverse origin at that centroid. The second term describes the transverse displacement during propagation. Since $\expval{\hat{p}(z)}=\expval{\hat{p}(0)}$, the mean transverse momentum is the constant slope of the centroid trajectory. In the paraxial approximation, we can set this slope to zero by rotating the $z$ axis to follow that trajectory.
-
-In these coordinates, both first moments vanish throughout free propagation. To describe how the beam spreads about its centroid, we turn to the second moments.
-
-\subsection{Second moments: beam spreading}
-
-Define the centered position and momentum operators at plane $z$ by
-\begin{equation}
-    \Delta\hat{x}(z)=\hat{x}(z)-\expval{\hat{x}(z)}\hat{I},
-    \qquad
-    \Delta\hat{p}(z)=\hat{p}(z)-\expval{\hat{p}(z)}\hat{I}.
-\end{equation}
-Their squared expectations give the variances
-$\Delta x_z^2=\expval{(\Delta\hat{x}(z))^2}$ and
-$\Delta p_z^2=\expval{(\Delta\hat{p}(z))^2}$.
-Subtracting the first-moment equations from the operator equations gives
-\begin{equation}
-    \Delta\hat{x}(z)=\Delta\hat{x}(0)+z\Delta\hat{p}(0),
-    \qquad
-    \Delta\hat{p}(z)=\Delta\hat{p}(0).
-\end{equation}
-Squaring the centered position operator and taking the expectation gives
+whose squared expectations give the variances $\Delta x_z^2=\expval{\Delta\hat{x}_z^2}$ and $\Delta p_z^2=\expval{\Delta\hat{p}_z^2}$. Subtracting the centroid equation from the operator solution gives $\Delta\hat{x}_z=\Delta\hat{x}_0+z\Delta\hat{p}_0$ and $\Delta\hat{p}_z=\Delta\hat{p}_0$, so that
 \begin{equation}
     \Delta x_z^2
     =\Delta x_0^2
-    +z\expval{\acomm{\Delta\hat{x}(0)}{\Delta\hat{p}(0)}}
+    +z\expval{\acomm{\Delta\hat{x}_0}{\Delta\hat{p}_0}}
     +z^2\Delta p_0^2.
 \end{equation}
 
 Completing the square gives the waist position $z_0$ and the position variance there:
 \begin{equation}
-    z_0=-\frac{\expval{\acomm{\Delta\hat{x}(0)}{\Delta\hat{p}(0)}}}{2\Delta p_0^2},
+    z_0=-\frac{\expval{\acomm{\Delta\hat{x}_0}{\Delta\hat{p}_0}}}{2\Delta p_0^2},
     \qquad
     \Delta x_{z_0}^2=\Delta x_0^2-z_0^2\Delta p_0^2.
 \end{equation}
@@ -653,9 +637,16 @@ Here the subscript $0$ refers to the input plane and $z_0$ to the waist plane. T
 \end{equation}
 The coefficient of the linear term determines whether the beam is initially spreading or narrowing. A positive coefficient puts the waist upstream of the input plane, and a negative one puts it downstream.
 
-This law explains the shape sketched in Fig.~\ref{fig: paraxial beam}. The root-mean-square width is smallest at the waist and grows approximately linearly with distance from it far away. This illustrates the power of the operator method. The operator evolution is independent of the initial state, so the same width law follows for any normalized input envelope with finite position and momentum variances. The input moments determine the entire width evolution in free space without requiring us to solve for the propagated field. Even if the transverse intensity changes shape, its root-mean-square width follows this law.
+The root-mean-square width is smallest at the waist and grows approximately linearly with distance from it far away. This illustrates the power of the operator method. The operator evolution is independent of the initial state, so the same width law follows for any normalized input envelope with finite position and momentum variances. The input moments determine the entire width evolution in free space without requiring us to solve for the propagated field. Even if the transverse intensity changes shape, its root-mean-square width follows this law.
 
-Far from the waist, $\Delta x_z/|z-z_0|$ approaches $\Delta p_0$, so the momentum variance sets the asymptotic rate of spreading. For a given waist width $\Delta x_{z_0}$, how small can we make this divergence?
+Far from the waist, $\Delta x_z/|z-z_0|$ approaches $\Delta p_0$: the beam spreads about its centroid with half-angle $\Delta p_0$. Figure~\ref{fig:beam_moments} summarizes how the first and second moments evolve. For a given waist width $\Delta x_{z_0}$, how small can we make this divergence?
+
+\begin{figure}[htb]
+    \centering
+    \input{figures/beam_moments/beam_moments.tex}
+    \caption{Free propagation of the first and second moments of a paraxial beam. The color map is the intensity $\abs{u(x,z)}^2$ of a tilted Gaussian beam, computed numerically. The dashed line is the centroid $\expval{\hat{x}_z}$, which starts at $\expval{\hat{x}_0}$ and has slope $\expval{\hat{p}_0}$. The solid lines are $\expval{\hat{x}_z}\pm\Delta x_z$: the width reaches its minimum $\Delta x_{z_0}$ at the waist $z_0$ and, far from it, approaches the dotted asymptotes, which open with half-angle $\Delta p_0$ about the centroid. The quantities labeled with $z$ are shown at two arbitrary planes. The transverse scale is exaggerated.}
+    \label{fig:beam_moments}
+\end{figure}
 
 \section{Minimally diverging beams: the Gaussian profile}
 
@@ -664,27 +655,27 @@ Far from the waist, $\Delta x_z/|z-z_0|$ approaches $\Delta p_0$, so the momentu
 The waist width measures how tightly the field is confined in position, while the divergence measures how narrowly its transverse momentum is distributed. Both are properties of the same field. The position and momentum operators satisfy $\comm{\hat{x}}{\hat{p}}=i\lambdabar\hat{I}$, and this commutator sets a lower bound on how small their spreads can be simultaneously. We can therefore pose the diffraction problem as an uncertainty problem: for a prescribed position variance at the waist, what momentum variance is allowed, and which fields attain the lower bound?
 
 \begin{prop}[Schwarz inequality for operator moments]
-    Let $A$ and $B$ be self-adjoint operators and $\ket{\psi}$ be a normalized state in $D(A^2) \cap D(B^2) \cap D(AB) \cap D(BA)$. Then
+    Let $A$ and $B$ be self-adjoint operators and $\ket{u}$ be a normalized state in $D(A^2) \cap D(B^2) \cap D(AB) \cap D(BA)$. Then
     \begin{equation}
         \expval{A^2} \expval{B^2} \ge \abs{\expval{AB}}^2
         = \frac{1}{4}\left(\abs{\expval{\acomm{A}{B}}}^2 + \abs{\expval{\comm{A}{B}}}^2\right).
     \end{equation}
-    The bound is saturated if and only if $A\ket{\psi}$ and $B\ket{\psi}$ are linearly dependent. If $B\ket{\psi} \ne 0$, this is equivalent to
+    The bound is saturated if and only if $A\ket{u}$ and $B\ket{u}$ are linearly dependent. If $B\ket{u} \ne 0$, this is equivalent to
     \begin{equation}
-        (A - \alpha B)\ket{\psi} = 0
+        (A - \alpha B)\ket{u} = 0
     \end{equation}
-    for some $\alpha \in \mathbb{C}$. If $B\ket{\psi}=0$, the bound is always saturated, regardless of $A\ket{\psi}$.
+    for some $\alpha \in \mathbb{C}$. If $B\ket{u}=0$, the bound is always saturated, regardless of $A\ket{u}$.
 \end{prop}
 
 \begin{proof}
-    Applying the Cauchy--Schwarz inequality to $A\ket{\psi}$ and $B\ket{\psi}$ gives
+    Applying the Cauchy--Schwarz inequality to $A\ket{u}$ and $B\ket{u}$ gives
     \begin{equation}
         \abs{\expval{AB}}^2
-        = \abs{\langle A\psi \mid B\psi\rangle}^2
-        \le \norm{A\ket{\psi}}^2 \norm{B\ket{\psi}}^2
+        = \abs{\langle Au \mid Bu\rangle}^2
+        \le \norm{A\ket{u}}^2 \norm{B\ket{u}}^2
         = \expval{A^2}\expval{B^2},
     \end{equation}
-    with equality precisely when the two vectors are linearly dependent. When $B\ket{\psi}\ne 0$, linear dependence means that $A\ket{\psi}=\alpha B\ket{\psi}$ for some $\alpha\in\mathbb{C}$. When $B\ket{\psi}=0$, both sides of the inequality vanish, so equality holds even if $A\ket{\psi}\ne 0$; in that case, no finite $\alpha$ can satisfy $A\ket{\psi}=\alpha B\ket{\psi}$. Furthermore,
+    with equality precisely when the two vectors are linearly dependent. When $B\ket{u}\ne 0$, linear dependence means that $A\ket{u}=\alpha B\ket{u}$ for some $\alpha\in\mathbb{C}$. When $B\ket{u}=0$, both sides of the inequality vanish, so equality holds even if $A\ket{u}\ne 0$; in that case, no finite $\alpha$ can satisfy $A\ket{u}=\alpha B\ket{u}$. Furthermore,
     \begin{equation}
         \expval{AB} = \frac{1}{2}\expval{\acomm{A}{B}} + \frac{1}{2}\expval{\comm{A}{B}}.
     \end{equation}
@@ -692,7 +683,7 @@ The waist width measures how tightly the field is confined in position, while th
 \end{proof}
 
 \begin{cor}[Schr\"odinger--Robertson uncertainty relation]
-    Let $a$ and $b$ be self-adjoint operators and $\ket{\psi}$ be a normalized state in $D(a^2) \cap D(b^2) \cap D(ab) \cap D(ba)$. Define the centered operators
+    Let $a$ and $b$ be self-adjoint operators and $\ket{u}$ be a normalized state in $D(a^2) \cap D(b^2) \cap D(ab) \cap D(ba)$. Define the centered operators
     \begin{equation}
         A = a - \expval{a}I, \qquad B = b - \expval{b}I,
     \end{equation}
@@ -702,7 +693,7 @@ The waist width measures how tightly the field is confined in position, while th
         \ge \frac{1}{4}\abs{\expval{\comm{a}{b}}}^2
         + \frac{1}{4}\abs{\expval{\acomm{a}{b}} - 2\expval{a}\expval{b}}^2.
     \end{equation}
-    Equality holds if and only if $A\ket{\psi}$ and $B\ket{\psi}$ are linearly dependent. In particular, if $B\ket{\psi}\ne 0$, equality holds precisely when $A\ket{\psi}=\alpha B\ket{\psi}$ for some $\alpha\in\mathbb{C}$; if $B\ket{\psi}=0$, equality holds automatically.
+    Equality holds if and only if $A\ket{u}$ and $B\ket{u}$ are linearly dependent. In particular, if $B\ket{u}\ne 0$, equality holds precisely when $A\ket{u}=\alpha B\ket{u}$ for some $\alpha\in\mathbb{C}$; if $B\ket{u}=0$, equality holds automatically.
 \end{cor}
 
 \begin{proof}
@@ -751,9 +742,9 @@ The Schr\"odinger--Robertson relation becomes
 \end{equation}
 A normalized state saturates this bound precisely when
 \begin{equation}
-    \Delta\hat{x}\ket{\psi}=\alpha\Delta\hat{p}\ket{\psi}.
+    \Delta\hat{x}\ket{u}=\alpha\Delta\hat{p}\ket{u}.
 \end{equation}
-Here $\Delta\hat{p}\ket{\psi}$ cannot vanish: a momentum eigenfunction on the full real line is not square-integrable. Likewise, $\alpha=0$ would require a normalizable position eigenstate and is excluded. In the position representation, $u(x)=\braket{x|\psi}$ therefore satisfies
+Here $\Delta\hat{p}\ket{u}$ cannot vanish: a momentum eigenfunction on the full real line is not square-integrable. Likewise, $\alpha=0$ would require a normalizable position eigenstate and is excluded. In the position representation, $u(x)=\braket{x|u}$ therefore satisfies
 \begin{equation}
     (x-x_0)u(x)=\alpha\left(-i\lambdabar\frac{d}{dx}-p_0\right)u(x),
     \qquad
@@ -1101,11 +1092,9 @@ The constant factor $(-1)^p$ follows from our ladder definitions and the positiv
 \end{equation}
 The eigenvalue $\ell$ is dimensionless; the corresponding orbital angular momentum per photon is $\hbar\ell$. Isotropic free propagation preserves both indices. The order $2p+|\ell|$ in the Gouy phase is simply the total circular occupation $n_++n_-$.
 
-\chapter{ABCD Paraxial Systems}
-
-In the previous chapter, we have studied structural properties of the paraxial wave equation and wrote explicit analytical solutions for two important family of modes, the Hermite-Gaussian and Laguerre-Gaussian. The question remains on how to propagate an arbitrary transverse profile $u(x)$. The matter is examined in this chapter. We will identify the propagation formulas as particular decompositions of the free-space propagation operator, which, in turn, is just a subset of a larger set of transformations, called first order or ABCD optical systems.
-
 \section{Angular spectrum propagation and the Fresnel diffraction formula}
+
+In the previous sections, we have studied structural properties of the paraxial wave equation and wrote explicit analytical solutions for two important family of modes, the Hermite-Gaussian and Laguerre-Gaussian. The question remains on how to propagate an arbitrary transverse profile $u(x)$. The matter is examined in this section.
 
 Let us go back to the paraxial wave equation in one transverse dimension \eqref{eq:paraxial_1d}. We see that, although this is a partial differential equation, it is still linear. We can therefore always solve it in terms of Fourier transforms. Let us define it through the formula
 \begin{equation}
@@ -1146,39 +1135,224 @@ An alternative formulation of the solution attempts to apply this algorithm in f
     \left( \frac{1}{2\pi}\int_{-\infty}^{\infty} d\kappa\,
     \exp\left[i\kappa(x-x') - i\frac{\kappa^2 z}{2k}\right] \right).
 \end{equation}
-The integral in parentheses does not converge in the usual sense: its integrand has unit modulus and only oscillates faster and faster as $|\kappa|\to\infty$. To give it a meaning, we introduce a small damping term $-\epsilon\kappa^2$, with $\epsilon>0$, in the exponent, and take the limit $\epsilon\to0^+$ only at the end of the calculation. Defining
+Completing the square in the exponent,
 \begin{equation}
-    a = \epsilon + \frac{iz}{2k},
+    i\kappa(x-x') - i\frac{z}{2k}\kappa^2 = -i\frac{z}{2k}\left[\kappa - \frac{k(x-x')}{z}\right]^2 + \frac{ik(x-x')^2}{2z},
 \end{equation}
-which has $\Re a = \epsilon > 0$, the $\kappa$ integral becomes a Gaussian integral:
-\begin{equation}
-    \frac{1}{2\pi}\int_{-\infty}^{\infty} d\kappa\,
-    \exp\left[-a\kappa^2 + i\kappa(x-x')\right].
-\end{equation}
-We evaluate it by completing the square in the exponent,
-\begin{equation}
-    -a\kappa^2 + i\kappa(x-x') = -a\left[\kappa - \frac{i(x-x')}{2a}\right]^2 - \frac{(x-x')^2}{4a}.
-\end{equation}
-The shift of the integration variable by the complex constant $i(x-x')/2a$ does not change the value of the integral, since the integrand is entire and decays as $|\kappa|\to\infty$ in the strip between the original and the shifted contours. Using $\int_{-\infty}^{\infty} e^{-a\kappa^2}d\kappa = \sqrt{\pi/a}$, valid for $\Re a>0$ with the principal branch of the square root, we find
-\begin{equation}
-    \frac{1}{2\pi}\int_{-\infty}^{\infty} d\kappa\,
-    \exp\left[-a\kappa^2 + i\kappa(x-x')\right]
-    = \frac{1}{\sqrt{4\pi a}} \exp\left[-\frac{(x-x')^2}{4a}\right].
-\end{equation}
-The right-hand side has a well-defined limit as $\epsilon\to0^+$, in which $a\to iz/2k$. This gives
+and using the Fresnel integral $\int_{-\infty}^{\infty} e^{-i\beta s^2}ds = \sqrt{\pi/i\beta}$ \cite{arfkenMathematicalMethodsPhysicists2013}, we find
 \begin{equation}
     \label{eq:fresnel_kernel}
     \frac{1}{2\pi}\int_{-\infty}^{\infty} d\kappa\,
     \exp\left[i\kappa(x-x') - i\frac{\kappa^2 z}{2k}\right]
-    = \sqrt{\frac{k}{2\pi i z}} \exp\left[\frac{ik(x-x')^2}{2z}\right],
+    = \sqrt{\frac{k}{2\pi i z}} \exp\left[\frac{ik(x-x')^2}{2z}\right].
 \end{equation}
-where, for $z>0$, $\sqrt{1/i} = e^{-i\pi/4}$. Substituting this back, we arrive at the Fresnel diffraction formula
+Substituting this back, we arrive at the Fresnel diffraction formula
 \begin{equation}
     \label{eq:fresnel_diffraction}
     u(x,z) = \sqrt{\frac{k}{2\pi i z}} \int_{-\infty}^{\infty} dx'\, u(x',0) \exp\left[\frac{ik(x-x')^2}{2z}\right].
 \end{equation}
 In contrast to the angular spectrum method, the propagation is now carried out in a single step: the field at $z$ is the convolution of the initial profile with the kernel \eqref{eq:fresnel_kernel}.
 
+
+\chapter{Numerical Propagation}
+
+From the analytical point of view, the Fresnel diffraction integral \eqref{eq:fresnel_envelope_1d} would be the most straightforward way to compute the solution of the paraxial wave equation. More generally, one would employ the Collins' integral \eqref{eq:abcd_fresnel} for an ABCD system. If one only deals with fields for which the integral can be explicitly evaluated, these expressions are already enough. Nonetheless, there are cases in which no analytical solution exists, so it may be useful to obtain solutions numerically.
+
+A continuous function $u(x,z)$ will be represented on a computer as a \textit{discrete} and \textit{finite} set of values. Usually, one will define a set of equally spaced sampling input points $x^{\mathrm{in}}_n = x^{\mathrm{in}}_0+ n\Delta x^{\mathrm{in}}, \ n = 0, \ldots, N-1$, where $\Delta x^{\mathrm{in}}$ is the input sampling interval, and then evaluate the field at those points: $u_0[n] = u(x^{\mathrm{in}}_n, 0)$. In order words, we represent the initial state as an element of $\mathbb{C}^N$. In an analogous manner, we seek to calculate (an approximation of) the propagated field $u_z[m] = u(x^{\mathrm{out}}_m, z)$ in a possibly different set of output points $x^{\mathrm{out}}_m = x^{\mathrm{out}}_0+ m\Delta x^{\mathrm{out}}, \ m = 0, \ldots, M-1$.
+
+The most straightforward way to accomplish this is to simply approximate the Fresnel diffraction integral \eqref{eq:fresnel_envelope_1d} by a Riemann sum:
+\begin{equation}
+    u_z[m] \approx \sum_{n=0}^{N-1} D[m,n] u_0[n], \ \ \ D[m,n] = \frac{e^{-i\operatorname{sgn}(z)\pi/4}}{\sqrt{\lambda |z|}}
+    \exp\!\left[\frac{ik(x^{\mathrm{in}}_n- x^{\mathrm{out}}_m)^2}{2z}\right] \Delta x^{\mathrm{in}}
+\end{equation}
+
+This expression already reveals some interesting results: the transformation that maps $u(x, 0)$ to $u(x, z)$ is linear. This still holds in the sampled case, where the linear transformation is represented by the matrix with entries $D[m,n]$. In turn, we are then able to conclude that the cost of this operation is, as the way it is written, as $\mathcal{O}(MN)$. In what follows, we will see that it is possible to exploit the structure of the problem to make this cost substantially lower.
+
+\subsection{Discrete plane waves and the Discrete Fourier Transform}
+
+In the decomposition \eqref{eq:abcd_decomposition_bneq0}, the Fourier transform takes us from a field described by its values at each position to one described by its plane-wave amplitudes. For a field $u\in L^2(\mathbb R)$ at a fixed plane, this is a change of representation. In the convention of \eqref{eq:fourier_transform}, the forward transform projects onto the waves $e^{i\kappa x}/\sqrt{2\pi}$ and the inverse transform superposes them to recover $u$. These waves form a generalized basis: each extends over the whole line and their orthogonality is expressed by a Dirac delta. Can we obtain a corresponding plane-wave representation of the $N$ samples of the input field?
+
+For this calculation, write $x_n=x_0+n\Delta x$ for the input grid and $u[n]=u_0[n]$. Sampling a plane wave of transverse wave number $\kappa$ gives the vector
+\begin{equation}
+    v_\kappa[n]=\frac{1}{\sqrt N}e^{i\kappa x_n},
+    \qquad n=0,\ldots,N-1.
+\end{equation}
+The factor $1/\sqrt N$ gives this vector unit norm in $\mathbb C^N$. To find which waves are orthogonal, take two wave numbers with difference $\delta=\kappa'-\kappa$. Their inner product is
+\begin{equation}
+    \langle v_\kappa,v_{\kappa'}\rangle
+    =\sum_{n=0}^{N-1}v_\kappa[n]^*v_{\kappa'}[n]
+    =\frac{e^{i\delta x_0}}{N}\sum_{n=0}^{N-1}e^{in\delta\Delta x}.
+\end{equation}
+The grid origin contributes only an overall phase. Writing $r=e^{i\delta\Delta x}$, the sum is $N$ when $r=1$ and $(1-r^N)/(1-r)$ otherwise. It vanishes precisely when the phase step is a nontrivial $N$th root of unity, or equivalently when
+\begin{equation}
+    \kappa'-\kappa=\frac{2\pi j}{N\Delta x},
+    \qquad j\in\mathbb Z,\quad j\notin N\mathbb Z.
+\end{equation}
+Only wave-number differences enter this condition. Choosing the constant wave as our first mode gives $\kappa_m=2\pi m/(N\Delta x)$ for $m=0,\ldots,N-1$. These $N$ mutually orthogonal unit vectors form a basis of $\mathbb C^N$.
+
+To express the projection in terms of sample indices alone, choose the phase of each basis wave to be zero at the first grid point. The resulting vectors are
+\begin{equation}
+    b_m[n]=e^{-i\kappa_m x_0}v_{\kappa_m}[n]
+    =\frac{1}{\sqrt N}e^{2\pi i mn/N}.
+\end{equation}
+Their coefficients are $c_m=\langle b_m,u\rangle$, and the expansion $u[n]=\sum_m c_m b_m[n]$ recovers every sample. With the usual convention of placing the normalization in the inverse transform, we write $\tilde u[m]=\sqrt N\,c_m$. This gives the discrete Fourier transform (DFT) and its inverse,
+\begin{equation}
+    \label{eq:dft}
+    \tilde u[m]=\sum_{n=0}^{N-1}u[n]e^{-2\pi i mn/N},
+    \qquad
+    u[n]=\frac{1}{N}\sum_{m=0}^{N-1}\tilde u[m]e^{2\pi i mn/N}.
+\end{equation}
+These formulas hold for any $x_0$. If we want the coefficients of waves whose phase is referenced to the physical coordinate $x=0$, the corresponding projection is $\langle v_{\kappa_m},u\rangle=e^{-i\kappa_m x_0}\tilde u[m]/\sqrt N$.
+
+The change of basis is exact for the finite array. A fast Fourier transform (FFT) evaluates the same sums in $O(N\log N)$ operations \cite{cooley1965algorithm}. To use these coefficients for propagation, we must also specify how the sampled waves represent the field between grid points.
+
+\subsection{Boundary conditions}
+
+We can interpret the restriction to a finite interval $[0, L]$ in two different ways: we either assume that this is just a finite portion of the solution, which exists in the entire real line, or we assume that we are only seeking to solve the paraxial wave equation in the interval $[0, L]$. The first interpretation makes more physical sense for free space propagation, while the second one is more practical for numerical simulations, as we will see. An important difference is that, that, in the second case, we will have to impose boundary conditions at the edges of the interval, as the paraxial wave equation in itself is no longer sufficient to determine the solution uniquely. This is true for any partial differential equation defined in a finite domain. 
+
+For example, a wave equation with one spatial dimension may model the propagation of a wave in a string. There are many possible behaviors for a wave pulse when it reaches the end of the string, and each of these behaviors corresponds to a different boundary condition. For example, if the string is fixed at the ends, we impose $u(0,t) = u(L,t) = 0$, which are the so-called Dirichlet boundary conditions. If the string is free at the ends, and we still want to have energy conservation, we impose the Neumann boundary conditions $\partial_x u(0,t) = \partial_x u(L,t) = 0$. These boundary conditions produce different solutions for the wave equation, whose differences are clearly seen in the reflection of a pulse on the edges: for Dirichlet boundary conditions, the reflected wave has a phase shift of $\pi$ (it gains a minus sign), while, for Neumann boundary conditions, there is no phase shift.
+
+For propagation in free space, the physical solution exists everywhere, and there is no boundary on which to set conditions. Even so, as already said, it is more efficient to find a solution only on the finite domain $[0,L]$, and to assume \textit{periodic} boundary conditions $u(0,z) = u(L,z)$. For our case, this is indeed nonphysical, but, at is turns out, is a good approximation to the physical situation \textit{as far as all the intensity is concentrated far away from the edges of the interval}. We will then always have to keep an eye to this, and increase $L$ if necessary. This is a fair price to pay in order to be able to find an approximate solution efficiently.
+
+\subsection{First attempt: the Fourier series}
+
+As we are working on finite domain $[0,L]$, the Fourier transform \eqref{eq:fourier_transform} is simply not defined. Instead, as we assumed periodic boundary conditions, there is the close concept of a Fourier series
+\begin{equation}
+    \label{eq:fourier series}
+    u(x,z) = \sum_{m=-\infty}^{\infty} \tilde{u}_m(z) e^{i k_m x}, \ \ \ k_m = \frac{2\pi m}{L},
+\end{equation}
+where the Fourier coefficients $\tilde{u}_m(z)$ are given by
+\begin{equation}
+    \tilde{u}_m(z) = \frac{1}{L} \int_0^L dx \ e^{-i k_m x} u(x,z).
+\end{equation}
+
+This is the equivalent of the Fourier transform for periodic functions, and it is defined in terms of a discrete sum over the wave numbers $k_m$, instead of continuous integral over wave numbers. The Fourier coefficients $\tilde{u}_m(z)$ are complex numbers that encode the amplitude and phase of each harmonic component of the solution $u(x,z)$.
+
+We may then proceed just as the continuous case, and substitute the Fourier series \eqref{eq:fourier series} into the paraxial wave equation \eqref{eq:paraxial}. This leads to a simple ordinary differential equation for each Fourier coefficient $\tilde{u}_n(z)$:
+\begin{equation}
+    \left( -k_m^2 + 2ik \partial_z \right) \tilde{u}_m(z) = 0.
+\end{equation}
+The solution of this equation is given by
+\begin{equation}
+    \label{eq:solution_paraxial_fourier_discrete}
+    \tilde{u}_m(z) = \tilde{u}_m(0) e^{-i k_m^2 z / 2k},
+\end{equation}
+where $\tilde{u}_m(0)$ are the Fourier coefficients of the initial condition $u(x,0)$, which can be computed as
+\begin{equation}
+    \tilde{u}_m(0) = \frac{1}{L} \int_0^L dx \ e^{-i k_m x} u(x,0).
+\end{equation}
+
+All of these expressions actually provide exact solutions of the paraxial wave equation with periodic boundary conditions, and are analogous to the angular spectrum method. 
+
+Nonetheless, there are still problems that do not allow us to use this method numerically. Note that the hypothesis of a finite domain turned the wave numbers from continuous to discrete, which is definitely a gain. Nonetheless, there are still an infinite amount of them, which, of course, cannot be handled by a computer.
+
+Another problem of this approach is the following: as mentioned, we only have access to the initial condition $u(x,0)$ in a finite set of points, which may be arranged in a vector $u_n(0) = u(x_n,0)$. In order to compute the Fourier coefficients $\tilde{u}_m(0)$, we could try to approximate it as a Riemann sum
+\begin{equation}
+    \label{eq:fourier coefficients approximation}
+    \tilde{u}_m(0) \approx \frac{1}{L} \sum_{n=0}^{N-1} e^{-i k_m x_n} u_n(0) \Delta x = \frac{1}{N} \sum_{n=0}^{N-1} e^{-i 2\pi mn/N} u_n(0).
+\end{equation}
+Note that, in this approximation, the Fourier components will form a periodic sequence: $\tilde{u}_n(0) = \tilde{u}_{n+N}(0)$. Then, the series \eqref{eq:fourier series} cannot converge, as the coefficients of the series do not decay to zero. This periodicity makes sense from an "informational point of view", as we give $N$ points of information, and we can only expect to recover $N$ Fourier coefficients.
+
+Although this approach does not work with finite data, it is an important step in the right direction. The approach we present in the next section is motivated by this discussion.
+
+\subsection{Second attempt: the discrete Fourier transform}
+
+The sum in \eqref{eq:fourier coefficients approximation} is the DFT \eqref{eq:dft} divided by $N$. We now use its coefficients to construct a continuous field on the periodic interval. The videos \cite{fft_veritasium, fft_reducible} give an introduction to the FFT algorithm, its history, and its applications.
+
+The discussion that follows will be based on the notes \cite{fftderiv}, which provides a detailed explanation of how to calculate derivatives based on the DFT.
+
+The idea now is to try to write our solution $u(x,z)$ using only a finite number of Fourier coefficients:
+\begin{equation}
+\label{eq:interpolation}
+    u(x,z) = \frac{1}{N}\sum_{m=0}^{N-1} \tilde{u}_m(z) e^{2\pi i m x/L}.
+\end{equation}
+Note that, as we have access to $u_n(0) = u(x_n, 0)$, we can make this function agree with the initial condition at the points $x_n$ by computing the $\tilde{u}_m(0)$ using the DFT \eqref{eq:dft}. This means that we are interpolating the solution $u(x,z)$ at the points $x_n$ using a finite number of Fourier coefficients $\tilde{u}_m(z)$.
+
+Now we make a subtle but extremely important observation: \eqref{eq:dft} is not the only interpolation formula that we can use. In fact, we can write the solution as
+\begin{equation}
+\label{eq:interpolation2}
+    u(x,z) = \frac{1}{N}\sum_{m=0}^{N-1} \tilde{u}_m(z) e^{2\pi i (m + s_m N) x/L},
+\end{equation}
+where $s_m$ is an integer that can be chosen arbitrarily. This will give exactly the same result as \eqref{eq:interpolation} (which corresponds to $s_m = 0$), at the sample points $x_n$, but will change the value of the function in between. This is because the exponential terms are simply completing a different number of oscillations between the sample points. Although the behavior at the sample points is the same, the interpolation between them is different, and this will lead to different results for the solution $u(x,z)$.
+
+The question is then how to choose the integers $s_m$. The idea is, in the absence of any other information, to make the choice that minimizes the oscillations of the solution $u(x,z)$ between the sample points \cite{fftderiv}. As the frequency of the oscillations is given by the term $2\pi (m + s_m N) / L$, we want to minimize $\abs{m + s_m N}$ for each $m$, this is achieved by choosing $s_m = 0$ for $m \le N/2$ and $s_m = -1$ for $m > N/2$. As an example, for $N = 5$, the corresponding wave numbers should be $(0, 1, 2, -2, -1) \times \frac{2\pi}{L}$. Fortunately, most numerical libraries that implement the DFT also implement a function called fftfreq, which computes the frequencies of the Fourier coefficients in this way. This is simply a reordering of part of the sequence $(-2, -1, 0, 1, 2) \times \frac{2\pi}{L}$, which would correspond to defining the DFT \eqref{eq:dft} with a symmetric sum instead. As this is not the convention, one uses the fftfreq instead. 
+
+With this discussion in mind, we can finally write our numerical approximation to the solution of the paraxial wave equation as follows:
+\begin{alg}[Numerical angular spectrum method]
+\leavevmode
+\begin{enumerate}
+    \item Compute the DFT $\tilde{u}_m(0)$ of the initial condition of the initial condition $u_n(0) = u(x_n,0)$ at the sample points $x_n = n \Delta x$, where $n = 0, \ldots, N-1$.
+    \item For each $m$, compute the solution $\tilde{u}_m(z)$ using the formula \eqref{eq:solution_paraxial_fourier_discrete}. Remember to obtain the wave numbers $k_m$ using the fftfreq function, which will automatically take care of the reordering of the frequencies.
+    \item Finally, compute the inverse DFT to obtain the solution $u_n(z) = u(x_n,z)$.
+\end{enumerate}
+\end{alg}
+
+
+\part{Nonlinear paraxial systems}
+
+\chapter{Nonlinear Schrödinger fields: models and methods}
+
+Where I introduce the common equation and the toolkit used in the following chapters.
+
+\section{The generalized nonlinear Schrödinger equation}
+% Kerr term, potential, losses and pump in a single equation.
+
+\section{Two realizations: Kerr propagation and polariton fluids}
+% z <-> t, k <-> m*/hbar; conservative vs driven-dissipative.
+
+\section{Field quantization}
+% Mode operators a(v), coherent states, quadratures.
+
+\section{Mean field and Bogoliubov fluctuations}
+% E = alpha_c + eta, linearization, symplectic (Bogoliubov) transformations, normal and anomalous correlations.
+
+\section{Phase-space methods and the truncated Wigner approximation}
+% Wigner representation, Langevin noise from losses, symmetric ordering corrections.
+
+\section{Numerical integration}
+% Split-step method, building on the Numerical Propagation chapter.
+
+\chapter{Classical propagation in Kerr media}
+
+Where I talk about \cite{PhysRevA.108.013503}.
+
+\chapter{Quantum correlations in Kerr media}
+
+Where I talk about \cite{deoliveira2026chiralrelationsentanglementquantum}
+
+\chapter{Kerr media as a simulation plataform for the Hawking effect}
+
+Where I talk about \cite{xsxb-f1rh}
+
+% ----------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------
+\postextual
+% ----------------------------------------------------------
+
+% ----------------------------------------------------------
+% Referências bibliográficas
+% ----------------------------------------------------------
+\bibliography{refs}
+
+% ----------------------------------------------------------
+% Glossário
+% ----------------------------------------------------------
+%
+% Consulte o manual da classe abntex2 para orientações sobre o glossário.
+%
+%\glossary
+
+% ----------------------------------------------------------
+% Apêndices
+% ----------------------------------------------------------
+
+% ---
+% Inicia os apêndices
+% ---
+\begin{apendicesenv}
+
+\chapter{ABCD Paraxial Systems}
 
 \section{Thin lenses}
 \label{sec:thin_lenses}
@@ -1286,7 +1460,7 @@ Unitary conjugation preserves $[\hat{x},\hat{p}]=i\lambdabar I$. The commutator 
 \end{equation}
 This is the symplectic condition. It is preserved under composition.
 
-For a centered Gaussian, the same four entries determine the outgoing beam parameter. Acting on the input state, we have $\hat{x}\ket{\psi}=q_{\mathrm{in}}^*\hat{p}\ket{\psi}$. Pulling the corresponding output condition back to the input plane therefore gives $Aq_{\mathrm{in}}^*+B=q_{\mathrm{out}}^*(Cq_{\mathrm{in}}^*+D)$. Since the matrix is real,
+For a centered Gaussian, the same four entries determine the outgoing beam parameter. Acting on the input state, we have $\hat{x}\ket{u}=q_{\mathrm{in}}^*\hat{p}\ket{u}$. Pulling the corresponding output condition back to the input plane therefore gives $Aq_{\mathrm{in}}^*+B=q_{\mathrm{out}}^*(Cq_{\mathrm{in}}^*+D)$. Since the matrix is real,
 \begin{equation}
  q_{\mathrm{out}}=\frac{Aq_{\mathrm{in}}+B}{Cq_{\mathrm{in}}+D}.
 \end{equation}
@@ -1505,145 +1679,9 @@ For equal focal lengths the input and output planes are separated by $4f$, and t
 
 The common focal plane gives access to the spectrum of the input while the final plane contains its image. In particular, a mask of amplitude transmittance $t(X)$ at coordinate $X$ in the common plane weights each input spectral component by $t(f_1\kappa/k)$. The second lens then forms the image of the filtered field.
 
+\chapter{Design of a free space channel}
 
-\chapter{Numerical Propagation}
-
-From the analytical point of view, the Fresnel diffraction integral \eqref{eq:fresnel_envelope_1d} would be the most straightforward way to compute the solution of the paraxial wave equation. More generally, one would employ the Collins' integral \eqref{eq:abcd_fresnel} for an ABCD system. If one only deals with fields for which the integral can be explicitly evaluated, these expressions are already enough. Nonetheless, there are cases in which no analytical solution exists, so it may be useful to obtain solutions numerically.
-
-A continuous function $u(x,z)$ will be represented on a computer as a \textit{discrete} and \textit{finite} set of values. Usually, one will define a set of equally spaced sampling input points $x^{\mathrm{in}}_n = x^{\mathrm{in}}_0+ n\Delta x^{\mathrm{in}}, \ n = 0, \ldots, N-1$, where $\Delta x^{\mathrm{in}}$ is the input sampling interval, and then evaluate the field at those points: $u_0[n] = u(x^{\mathrm{in}}_n, 0)$. In order words, we represent the initial state as an element of $\mathbb{C}^N$. In an analogous manner, we seek to calculate (an approximation of) the propagated field $u_z[m] = u(x^{\mathrm{out}}_m, z)$ in a possibly different set of output points $x^{\mathrm{out}}_m = x^{\mathrm{out}}_0+ m\Delta x^{\mathrm{out}}, \ m = 0, \ldots, M-1$.
-
-The most straightforward way to accomplish this is to simply approximate the Fresnel diffraction integral \eqref{eq:fresnel_envelope_1d} by a Riemann sum:
-\begin{equation}
-    u_z[m] \approx \sum_{n=0}^{N-1} D[m,n] u_0[n], \ \ \ D[m,n] = \frac{e^{-i\operatorname{sgn}(z)\pi/4}}{\sqrt{\lambda |z|}}
-    \exp\!\left[\frac{ik(x^{\mathrm{in}}_n- x^{\mathrm{out}}_m)^2}{2z}\right] \Delta x^{\mathrm{in}}
-\end{equation}
-
-This expression already reveals some interesting results: the transformation that maps $u(x, 0)$ to $u(x, z)$ is linear. This still holds in the sampled case, where the linear transformation is represented by the matrix with entries $D[m,n]$. In turn, we are then able to conclude that the cost of this operation is, as the way it is written, as $\mathcal{O}(MN)$. In what follows, we will see that it is possible to exploit the structure of the problem to make this cost substantially lower.
-
-\subsection{Discrete plane waves and the Discrete Fourier Transform}
-
-In the decomposition \eqref{eq:abcd_decomposition_bneq0}, the Fourier transform takes us from a field described by its values at each position to one described by its plane-wave amplitudes. For a field $u\in L^2(\mathbb R)$ at a fixed plane, this is a change of representation. In the convention of \eqref{eq:fourier_transform}, the forward transform projects onto the waves $e^{i\kappa x}/\sqrt{2\pi}$ and the inverse transform superposes them to recover $u$. These waves form a generalized basis: each extends over the whole line and their orthogonality is expressed by a Dirac delta. Can we obtain a corresponding plane-wave representation of the $N$ samples of the input field?
-
-For this calculation, write $x_n=x_0+n\Delta x$ for the input grid and $u[n]=u_0[n]$. Sampling a plane wave of transverse wave number $\kappa$ gives the vector
-\begin{equation}
-    v_\kappa[n]=\frac{1}{\sqrt N}e^{i\kappa x_n},
-    \qquad n=0,\ldots,N-1.
-\end{equation}
-The factor $1/\sqrt N$ gives this vector unit norm in $\mathbb C^N$. To find which waves are orthogonal, take two wave numbers with difference $\delta=\kappa'-\kappa$. Their inner product is
-\begin{equation}
-    \langle v_\kappa,v_{\kappa'}\rangle
-    =\sum_{n=0}^{N-1}v_\kappa[n]^*v_{\kappa'}[n]
-    =\frac{e^{i\delta x_0}}{N}\sum_{n=0}^{N-1}e^{in\delta\Delta x}.
-\end{equation}
-The grid origin contributes only an overall phase. Writing $r=e^{i\delta\Delta x}$, the sum is $N$ when $r=1$ and $(1-r^N)/(1-r)$ otherwise. It vanishes precisely when the phase step is a nontrivial $N$th root of unity, or equivalently when
-\begin{equation}
-    \kappa'-\kappa=\frac{2\pi j}{N\Delta x},
-    \qquad j\in\mathbb Z,\quad j\notin N\mathbb Z.
-\end{equation}
-Only wave-number differences enter this condition. Choosing the constant wave as our first mode gives $\kappa_m=2\pi m/(N\Delta x)$ for $m=0,\ldots,N-1$. These $N$ mutually orthogonal unit vectors form a basis of $\mathbb C^N$.
-
-To express the projection in terms of sample indices alone, choose the phase of each basis wave to be zero at the first grid point. The resulting vectors are
-\begin{equation}
-    b_m[n]=e^{-i\kappa_m x_0}v_{\kappa_m}[n]
-    =\frac{1}{\sqrt N}e^{2\pi i mn/N}.
-\end{equation}
-Their coefficients are $c_m=\langle b_m,u\rangle$, and the expansion $u[n]=\sum_m c_m b_m[n]$ recovers every sample. With the usual convention of placing the normalization in the inverse transform, we write $\tilde u[m]=\sqrt N\,c_m$. This gives the discrete Fourier transform (DFT) and its inverse,
-\begin{equation}
-    \label{eq:dft}
-    \tilde u[m]=\sum_{n=0}^{N-1}u[n]e^{-2\pi i mn/N},
-    \qquad
-    u[n]=\frac{1}{N}\sum_{m=0}^{N-1}\tilde u[m]e^{2\pi i mn/N}.
-\end{equation}
-These formulas hold for any $x_0$. If we want the coefficients of waves whose phase is referenced to the physical coordinate $x=0$, the corresponding projection is $\langle v_{\kappa_m},u\rangle=e^{-i\kappa_m x_0}\tilde u[m]/\sqrt N$.
-
-The change of basis is exact for the finite array. A fast Fourier transform (FFT) evaluates the same sums in $O(N\log N)$ operations \cite{cooley1965algorithm}. To use these coefficients for propagation, we must also specify how the sampled waves represent the field between grid points.
-
-\subsection{Boundary conditions}
-
-We can interpret the restriction to a finite interval $[0, L]$ in two different ways: we either assume that this is just a finite portion of the solution, which exists in the entire real line, or we assume that we are only seeking to solve the paraxial wave equation in the interval $[0, L]$. The first interpretation makes more physical sense for free space propagation, while the second one is more practical for numerical simulations, as we will see. An important difference is that, that, in the second case, we will have to impose boundary conditions at the edges of the interval, as the paraxial wave equation in itself is no longer sufficient to determine the solution uniquely. This is true for any partial differential equation defined in a finite domain. 
-
-For example, a wave equation with one spatial dimension may model the propagation of a wave in a string. There are many possible behaviors for a wave pulse when it reaches the end of the string, and each of these behaviors corresponds to a different boundary condition. For example, if the string is fixed at the ends, we impose $u(0,t) = u(L,t) = 0$, which are the so-called Dirichlet boundary conditions. If the string is free at the ends, and we still want to have energy conservation, we impose the Neumann boundary conditions $\partial_x u(0,t) = \partial_x u(L,t) = 0$. These boundary conditions produce different solutions for the wave equation, whose differences are clearly seen in the reflection of a pulse on the edges: for Dirichlet boundary conditions, the reflected wave has a phase shift of $\pi$ (it gains a minus sign), while, for Neumann boundary conditions, there is no phase shift.
-
-For propagation in free space, the physical solution exists everywhere, and there is no boundary on which to set conditions. Even so, as already said, it is more efficient to find a solution only on the finite domain $[0,L]$, and to assume \textit{periodic} boundary conditions $u(0,z) = u(L,z)$. For our case, this is indeed nonphysical, but, at is turns out, is a good approximation to the physical situation \textit{as far as all the intensity is concentrated far away from the edges of the interval}. We will then always have to keep an eye to this, and increase $L$ if necessary. This is a fair price to pay in order to be able to find an approximate solution efficiently.
-
-\subsection{First attempt: the Fourier series}
-
-As we are working on finite domain $[0,L]$, the Fourier transform \eqref{eq:fourier_transform} is simply not defined. Instead, as we assumed periodic boundary conditions, there is the close concept of a Fourier series
-\begin{equation}
-    \label{eq:fourier series}
-    u(x,z) = \sum_{m=-\infty}^{\infty} \tilde{u}_m(z) e^{i k_m x}, \ \ \ k_m = \frac{2\pi m}{L},
-\end{equation}
-where the Fourier coefficients $\tilde{u}_m(z)$ are given by
-\begin{equation}
-    \tilde{u}_m(z) = \frac{1}{L} \int_0^L dx \ e^{-i k_m x} u(x,z).
-\end{equation}
-
-This is the equivalent of the Fourier transform for periodic functions, and it is defined in terms of a discrete sum over the wave numbers $k_m$, instead of continuous integral over wave numbers. The Fourier coefficients $\tilde{u}_m(z)$ are complex numbers that encode the amplitude and phase of each harmonic component of the solution $u(x,z)$.
-
-We may then proceed just as the continuous case, and substitute the Fourier series \eqref{eq:fourier series} into the paraxial wave equation \eqref{eq:paraxial}. This leads to a simple ordinary differential equation for each Fourier coefficient $\tilde{u}_n(z)$:
-\begin{equation}
-    \left( -k_m^2 + 2ik \partial_z \right) \tilde{u}_m(z) = 0.
-\end{equation}
-The solution of this equation is given by
-\begin{equation}
-    \label{eq:solution_paraxial_fourier_discrete}
-    \tilde{u}_m(z) = \tilde{u}_m(0) e^{-i k_m^2 z / 2k},
-\end{equation}
-where $\tilde{u}_m(0)$ are the Fourier coefficients of the initial condition $u(x,0)$, which can be computed as
-\begin{equation}
-    \tilde{u}_m(0) = \frac{1}{L} \int_0^L dx \ e^{-i k_m x} u(x,0).
-\end{equation}
-
-All of these expressions actually provide exact solutions of the paraxial wave equation with periodic boundary conditions, and are analogous to the angular spectrum method. 
-
-Nonetheless, there are still problems that do not allow us to use this method numerically. Note that the hypothesis of a finite domain turned the wave numbers from continuous to discrete, which is definitely a gain. Nonetheless, there are still an infinite amount of them, which, of course, cannot be handled by a computer.
-
-Another problem of this approach is the following: as mentioned, we only have access to the initial condition $u(x,0)$ in a finite set of points, which may be arranged in a vector $u_n(0) = u(x_n,0)$. In order to compute the Fourier coefficients $\tilde{u}_m(0)$, we could try to approximate it as a Riemann sum
-\begin{equation}
-    \label{eq:fourier coefficients approximation}
-    \tilde{u}_m(0) \approx \frac{1}{L} \sum_{n=0}^{N-1} e^{-i k_m x_n} u_n(0) \Delta x = \frac{1}{N} \sum_{n=0}^{N-1} e^{-i 2\pi mn/N} u_n(0).
-\end{equation}
-Note that, in this approximation, the Fourier components will form a periodic sequence: $\tilde{u}_n(0) = \tilde{u}_{n+N}(0)$. Then, the series \eqref{eq:fourier series} cannot converge, as the coefficients of the series do not decay to zero. This periodicity makes sense from an "informational point of view", as we give $N$ points of information, and we can only expect to recover $N$ Fourier coefficients.
-
-Although this approach does not work with finite data, it is an important step in the right direction. The approach we present in the next section is motivated by this discussion.
-
-\subsection{Second attempt: the discrete Fourier transform}
-
-The sum in \eqref{eq:fourier coefficients approximation} is the DFT \eqref{eq:dft} divided by $N$. We now use its coefficients to construct a continuous field on the periodic interval. The videos \cite{fft_veritasium, fft_reducible} give an introduction to the FFT algorithm, its history, and its applications.
-
-The discussion that follows will be based on the notes \cite{fftderiv}, which provides a detailed explanation of how to calculate derivatives based on the DFT.
-
-The idea now is to try to write our solution $u(x,z)$ using only a finite number of Fourier coefficients:
-\begin{equation}
-\label{eq:interpolation}
-    u(x,z) = \frac{1}{N}\sum_{m=0}^{N-1} \tilde{u}_m(z) e^{2\pi i m x/L}.
-\end{equation}
-Note that, as we have access to $u_n(0) = u(x_n, 0)$, we can make this function agree with the initial condition at the points $x_n$ by computing the $\tilde{u}_m(0)$ using the DFT \eqref{eq:dft}. This means that we are interpolating the solution $u(x,z)$ at the points $x_n$ using a finite number of Fourier coefficients $\tilde{u}_m(z)$.
-
-Now we make a subtle but extremely important observation: \eqref{eq:dft} is not the only interpolation formula that we can use. In fact, we can write the solution as
-\begin{equation}
-\label{eq:interpolation2}
-    u(x,z) = \frac{1}{N}\sum_{m=0}^{N-1} \tilde{u}_m(z) e^{2\pi i (m + s_m N) x/L},
-\end{equation}
-where $s_m$ is an integer that can be chosen arbitrarily. This will give exactly the same result as \eqref{eq:interpolation} (which corresponds to $s_m = 0$), at the sample points $x_n$, but will change the value of the function in between. This is because the exponential terms are simply completing a different number of oscillations between the sample points. Although the behavior at the sample points is the same, the interpolation between them is different, and this will lead to different results for the solution $u(x,z)$.
-
-The question is then how to choose the integers $s_m$. The idea is, in the absence of any other information, to make the choice that minimizes the oscillations of the solution $u(x,z)$ between the sample points \cite{fftderiv}. As the frequency of the oscillations is given by the term $2\pi (m + s_m N) / L$, we want to minimize $\abs{m + s_m N}$ for each $m$, this is achieved by choosing $s_m = 0$ for $m \le N/2$ and $s_m = -1$ for $m > N/2$. As an example, for $N = 5$, the corresponding wave numbers should be $(0, 1, 2, -2, -1) \times \frac{2\pi}{L}$. Fortunately, most numerical libraries that implement the DFT also implement a function called fftfreq, which computes the frequencies of the Fourier coefficients in this way. This is simply a reordering of part of the sequence $(-2, -1, 0, 1, 2) \times \frac{2\pi}{L}$, which would correspond to defining the DFT \eqref{eq:dft} with a symmetric sum instead. As this is not the convention, one uses the fftfreq instead. 
-
-With this discussion in mind, we can finally write our numerical approximation to the solution of the paraxial wave equation as follows:
-\begin{alg}[Numerical angular spectrum method]
-\leavevmode
-\begin{enumerate}
-    \item Compute the DFT $\tilde{u}_m(0)$ of the initial condition of the initial condition $u_n(0) = u(x_n,0)$ at the sample points $x_n = n \Delta x$, where $n = 0, \ldots, N-1$.
-    \item For each $m$, compute the solution $\tilde{u}_m(z)$ using the formula \eqref{eq:solution_paraxial_fourier_discrete}. Remember to obtain the wave numbers $k_m$ using the fftfreq function, which will automatically take care of the reordering of the frequencies.
-    \item Finally, compute the inverse DFT to obtain the solution $u_n(z) = u(x_n,z)$.
-\end{enumerate}
-\end{alg}
-
-\chapter{Applications}
-
-\section{Design of a free space channel}
-
-\section{Astigmatic mode converters}
+\chapter{Astigmatic mode converters}
 
 Consider a mode built on a circular Gaussian incident on the first of two astigmatic lenses. The first lens, at $z=0$, introduces unequal wavefront curvatures along its principal axes. The beam then propagates freely to the second lens, placed where the transverse widths agree again. This lens restores equal curvatures, producing a circular output Gaussian. We calculate the relative phase of the two ladder operators through this complete system; HG-to-LG conversion is the quarter-wave case.
 
@@ -1968,63 +2006,6 @@ Since neither lens focuses in $x$, the common parameter immediately after the se
 The first lens and propagation provide the quarter-wave intensity conversion; the second lens preserves that intensity while restoring equal curvatures. Consequently, the diagonal HG input $(d_1^\dagger)^n(d_2^\dagger)^m|0,0\rangle_{\mathrm{in}}/\sqrt{n!m!}$ becomes a full LG field with $p=\min(n,m)$ and $\ell=n-m$, up to a common phase. Interchanging the focusing axes reverses the handedness.
 
 \subsubsection{The tilted lens}
-
-\part{Nonlinear paraxial systems}
-
-\chapter{Classical propagation in Kerr media}
-
-Where I talk about \cite{PhysRevA.108.013503}.
-
-\chapter{Quantum correlations in Kerr media}
-
-Where I talk about \cite{deoliveira2026chiralrelationsentanglementquantum}
-
-\chapter{Kerr media as a simulation plataform for the Hawking effect}
-
-Where I talk about \cite{xsxb-f1rh}
-
-% ----------------------------------------------------------
-% ELEMENTOS PÓS-TEXTUAIS
-% ----------------------------------------------------------
-\postextual
-% ----------------------------------------------------------
-
-% ----------------------------------------------------------
-% Referências bibliográficas
-% ----------------------------------------------------------
-\bibliography{refs}
-
-% ----------------------------------------------------------
-% Glossário
-% ----------------------------------------------------------
-%
-% Consulte o manual da classe abntex2 para orientações sobre o glossário.
-%
-%\glossary
-
-% ----------------------------------------------------------
-% Apêndices
-% ----------------------------------------------------------
-
-% ---
-% Inicia os apêndices
-% ---
-\begin{apendicesenv}
-
-% Imprime uma página indicando o início dos apêndices
-\partapendices
-
-% ----------------------------------------------------------
-\chapter{Quisque libero justo}
-% ----------------------------------------------------------
-
-\lipsum[50]
-
-% ----------------------------------------------------------
-\chapter{Nullam elementum urna vel imperdiet sodales elit ipsum pharetra ligula
-ac pretium ante justo a nulla curabitur tristique arcu eu metus}
-% ----------------------------------------------------------
-\lipsum[55-57]
 
 \end{apendicesenv}
 % ---
