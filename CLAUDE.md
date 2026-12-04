@@ -66,6 +66,21 @@ transformations are both symplectic, and the LG waist change is the scaling oper
 - Fourier transform: ũ(κ) = ∫ u(x) e^{-iκx} dx, inverse with 1/2π. Free propagation multiplies
   ũ by exp(-iκ²z/2k). Fresnel kernel: √(k/2πiz) exp[ik(x-x')²/2z].
 - ƛ = 1/k is written `\lambdabar`; p̂ = -iƛ ∂ₓ.
+- Moments: subscript z means "at plane z" (x̂_z, Δx_z); subscript 0 is the input plane.
+  The waist position is z_w (not z_0). Never write a bare "waist": say "waist plane" for the
+  location, "waist width" for the rms Δx_{z_w}, and "waist spot size" for the Gaussian w₀.
+- No kets in Part I: envelopes are functions in L²(ℝ). Write operator actions as x̂u, inner
+  products as ⟨v,u⟩ = ∫v*u dx (antilinear in the first slot), and ⟨Â⟩ = ⟨u,Âu⟩. Kets are
+  reserved for quantum states of the field in Part II.
+- Operators always carry hats (x̂, p̂, Â, the identity Î), including generic ones in propositions.
+  Centered operators are ΔÂ = Â − ⟨Â⟩Î, with variance ΔA² = ⟨ΔÂ²⟩ (as Δx̂_z, Δx_z²).
+- A subscript on u means only the plane (u_z, u₀ = input envelope). Modes have their own names,
+  with the beam parameter as an argument: HG_m(x;q), HG_{nm}(x,y;q_x,q_y), LG_{pℓ}(r,φ;q).
+  The fundamental Gaussian is G(x;q), with a(q)G = 0 (HG₀ = G). Its Gouy phase is inside it:
+  G(x;q) = e^{-iζ(q)/2} N(q) exp[ix²/2ƛq*], with ζ(q) = arctan(Re q/Im q) (zero at the waist
+  plane), chosen so that 𝒯̂_z G(x;q) = G(x;q+z) exactly.
+- Part I ladder operators are sans-serif, \hat{\mathsf{a}}(q), to distinguish them from the
+  photon operators â(v) of Part II.
 - Physics sign convention (i, e^{-iωt}). Older optics papers (e.g. Nazarathy & Shamir 1982) use the
   engineering j, with opposite phase signs: convert before quoting.
 - Text is in English (abnTeX2 template, so some template text is in Portuguese).

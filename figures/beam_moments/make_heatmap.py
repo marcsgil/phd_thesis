@@ -22,12 +22,12 @@ lambdabar = 1.0
 dx_waist = 1.0                          # Delta x_{z0}
 dp = lambdabar / (2 * dx_waist)         # Delta p_0
 z0 = 3.0                                # waist position
-theta = 0.40                            # <p_0>, slope of the centroid
+theta = 0.30                            # <p_0>, slope of the centroid
 x_in = 0.8                              # <x_0>, centroid at the input plane
 
 # Plot window and image resolution
 z_min, z_max = 0.0, 12.0
-x_min, x_max = -2.8, 11.5
+x_min, x_max = -2.8, 10.5
 n_z, n_x = 1800, 1000
 
 # Simulation grid, wide enough to avoid wrap-around

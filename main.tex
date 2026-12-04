@@ -535,9 +535,9 @@ The envelope $u(\mathbf{r})$ varies slowly along the $z$ direction. More precise
 
 \section{Operator representation}
 
-There are many possible methods to study \eqref{eq:paraxial}, each one suited for a particular application. Our first approach will borrow the operator methods usually taught in the context of quantum mechanics. We emphasize that this method itself has nothing inherently quantum in it, and neither are we quantizing the electromagnetic field, for now. It consists only of linear algebra applied to a vector space formed by functions. As we will see, the method is a very useful way to deal with waves in general, which, together with the wave-particle duality, also explain its usefulness in quantum mechanics.
+There are many possible methods to study \eqref{eq:paraxial}, each one suited for a particular application. Our first approach will borrow the operator methods \cite{Stoler:81, Nazarathy:82} usually taught in the context of quantum mechanics. We emphasize that this method itself has nothing inherently quantum in it, and neither are we quantizing the electromagnetic field, for now. It consists only of linear algebra applied to a vector space formed by functions. As we will see, the method is a very useful way to deal with waves in general, which, together with the wave-particle duality, also explain its usefulness in quantum mechanics.
 
-This first approach will allow us to understand some general structural aspects of \eqref{eq:paraxial} before even finding a specific solution. This will allow us to grasp the physics described by the paraxial equation and serve as a motivation for introducing a particular class of solutions.
+This first approach will allow us to understand some general structural aspects of \eqref{eq:paraxial} before even finding a specific solution. This will help us to grasp the physics described by the paraxial equation and serve as a motivation for introducing a particular class of solutions.
 
 We first observe that Eq.~\eqref{eq:paraxial} is symmetric with respect to $x$ and $y$, we may search solutions in terms of separation of variables $u(x, y, z) = u_x(x, z) u_y(y, z)$. This yields an equation
 \begin{equation}
@@ -565,15 +565,15 @@ which has a solution
     \qquad \hat{\mathcal{T}}_z=\exp\left(-ikz\hat{H}\right).
 \end{equation}
 
-In some sense, we have solved the paraxial wave equation. Of course, this way of expressing the solution seems not to give us a lot of information: what does $\hat{\mathcal{T}}_zu_0$ represent physically? On the other hand, we are also not posing a well-defined question, and, therefore, we get a somewhat vague answer.
+This way of expressing the solution, at a first glance, seems not to give us a lot of information: what does $\hat{\mathcal{T}}_zu_0$ represent physically?
 
-To better understand what this solution is telling us, let us try a better question: what does the beam trajectory looks like? We could quantify this by the beam centroid
+To better understand what this solution is telling us, let us try to answer the question: what does the beam trajectory looks like? We could quantify this by the beam centroid
 \begin{equation}
     \label{eq:centroid}
     \expval{\hat{x}_z} \equiv \langle u_z,  \hat{x} u_z \rangle = \int_{-\infty}^{\infty} x \abs{u_z(x)}^2 dx.
 \end{equation}
 
-The notation here is once again borrowed from quantum mechanics, where $\expval{\bullet}$ denotes the expectation value of an observable. We use it here as a mere consequence of the fact that the centroid is, by definition, an average weighted by the field profile $\abs{u_z(x)}^2$. This is the so-called Schrödinger picture, where the operator $\hat{x}$ is fixed and the state is evolved from $u_0$ to $u_z$.
+The notation here is once again borrowed from quantum mechanics, where $\expval{\bullet}$ denotes the expectation value of an observable. We use it here as a mere consequence of the fact that the centroid is, by definition, an average weighted by the field profile $\abs{u_z(x)}^2$. This is the so-called Schrödinger picture, where the operator $\hat{x}$ is fixed, and the state is evolved from $u_0$ to $u_z$.
 
 An analogous view is the Heisenberg picture, which is based on the fact that
 \begin{equation}
@@ -582,9 +582,9 @@ An analogous view is the Heisenberg picture, which is based on the fact that
 where we have used the evolved operator
 \begin{equation}
     \label{eq:evolved_position}
-    \hat{x}_z = \hat{\mathcal{T}}_z^\dagger\hat{x}\hat{\mathcal{T}}_z.
+    \hat{x}_z = \hat{\mathcal{T}}_z^\dagger\hat{x}\hat{\mathcal{T}}_z,
 \end{equation}
-That is to say, in order to calculate quantities like \eqref{eq:centroid}, we may either hold the operator fixed and evolve the state, or evolve the operator and hold the state fixed. In this section, we will explore the latter option, as it will give us a lot of information which is valid for arbitrary states.
+and the superscript $\dagger$ denotes the adjoint. That is to say, in order to calculate quantities like \eqref{eq:centroid}, we may either hold the operator fixed and evolve the state, or evolve the operator and hold the state fixed. In this section, we will explore the latter option, as it will allow us to study properties of the paraxial wave equation which are independent of the initial state.
 
 In order to express the centroid of Eq.~\eqref{eq:centroid} in a clearer way, let us take the derivative of Eq.~\eqref{eq:evolved_position} with respect to $z$:
 \begin{equation}
@@ -592,7 +592,7 @@ In order to express the centroid of Eq.~\eqref{eq:centroid} in a clearer way, le
     \frac{d \hat{x}_z}{dz}
     =\frac{i}{\lambdabar}\comm{\hat{H}}{\hat{x}_z}.
 \end{equation}
-Here $\comm{\bullet}{\bullet}$ denotes the commutator, and we used that $\hat{\mathcal{T}}_z$ commutes with $\hat{H}$. With $\hat{p}_z = \hat{\mathcal{T}}_z^\dagger\hat{p}\hat{\mathcal{T}}_z$, this also gives $\hat{H} = \hat{\mathcal{T}}_z^\dagger \hat{H} \hat{\mathcal{T}}_z = \hat{p}_z^2/2$, while $\comm{\hat{x}_z}{\hat{p}_z} = \hat{\mathcal{T}}_z^\dagger \comm{\hat{x}}{\hat{p}} \hat{\mathcal{T}}_z = i\lambdabar\hat{I}$. Evaluating the commutators for $\hat{x}_z$ and, analogously, $\hat{p}_z$, we get
+Here we used that $\hat{\mathcal{T}}_z$ commutes with $\hat{H}$. With $\hat{p}_z = \hat{\mathcal{T}}_z^\dagger\hat{p}\hat{\mathcal{T}}_z$, this also gives $\hat{H} = \hat{\mathcal{T}}_z^\dagger \hat{H} \hat{\mathcal{T}}_z = \hat{p}_z^2/2$, while $\comm{\hat{x}_z}{\hat{p}_z} = \hat{\mathcal{T}}_z^\dagger \comm{\hat{x}}{\hat{p}} \hat{\mathcal{T}}_z = i\lambdabar\hat{I}$. Evaluating the commutators for $\hat{x}_z$ and, analogously, $\hat{p}_z$, we get
 \begin{equation}
     \frac{d\hat{x}_z}{dz}=\hat{p}_z,
     \qquad
@@ -600,24 +600,24 @@ Here $\comm{\bullet}{\bullet}$ denotes the commutator, and we used that $\hat{\m
 \end{equation}
 Integrating from the input plane, we obtain
 \begin{equation}
+    \label{eq:evoulution_xp}
     \hat{x}_z=\hat{x}_0+z\hat{p}_0,
     \qquad
     \hat{p}_z=\hat{p}_0.
 \end{equation}
-
 Finally, this gives us a simple expression for the centroid:
 \begin{equation}
     \expval{\hat{x}_z}=\expval{\hat{x}_0}+z\expval{\hat{p}_0}.
 \end{equation}
-We have then derived that, for any possible initial transverse profile, the centroid follows a straight line, which resembles the basic premise of ray optics. Furthermore, this expression also gives an interpretation for the operator $\hat{p}$: the slope of the centroid trajectory is $\expval{\hat{p}_0}$, which, for the small angles of the paraxial regime, is the angle it makes with the $z$ axis.
+We have then derived that, for any possible initial transverse profile, the centroid follows a straight line, which resembles the basic premise of ray optics \cite{saleh2019fundamentals}. Furthermore, this expression also gives an interpretation for the operator $\hat{p}$: the slope of the centroid trajectory is $\expval{\hat{p}_0}$, which, for the small angles of the paraxial regime, is the angle it makes with the $z$ axis.
 
-The centroid, however, says nothing about the size of the beam. The same operator solution also describes how the beam spreads about its centroid. Define the centered operators
+The same method can be used to study the size of the beam as it propagates. Let us define the centered operators
 \begin{equation}
     \Delta\hat{x}_z=\hat{x}_z-\expval{\hat{x}_z}\hat{I},
     \qquad
     \Delta\hat{p}_z=\hat{p}_z-\expval{\hat{p}_z}\hat{I},
 \end{equation}
-whose squared expectations give the variances $\Delta x_z^2=\expval{\Delta\hat{x}_z^2}$ and $\Delta p_z^2=\expval{\Delta\hat{p}_z^2}$. Subtracting the centroid equation from the operator solution gives $\Delta\hat{x}_z=\Delta\hat{x}_0+z\Delta\hat{p}_0$ and $\Delta\hat{p}_z=\Delta\hat{p}_0$, so that
+whose squared expectations give the variances $\Delta x_z^2=\expval{\Delta\hat{x}_z^2}$ and $\Delta p_z^2=\expval{\Delta\hat{p}_z^2}$. The value of $\Delta x_z^2$ is the mean-square width of the beam at the plane $z$. Subtracting the centroid equation from the operator solution gives $\Delta\hat{x}_z=\Delta\hat{x}_0+z\Delta\hat{p}_0$ and $\Delta\hat{p}_z=\Delta\hat{p}_0$, so that
 \begin{equation}
     \Delta x_z^2
     =\Delta x_0^2
@@ -625,253 +625,261 @@ whose squared expectations give the variances $\Delta x_z^2=\expval{\Delta\hat{x
     +z^2\Delta p_0^2.
 \end{equation}
 
-Completing the square gives the waist position $z_0$ and the position variance there:
+Completing the square gives the waist position $z_w$ and the position variance there:
 \begin{equation}
-    z_0=-\frac{\expval{\acomm{\Delta\hat{x}_0}{\Delta\hat{p}_0}}}{2\Delta p_0^2},
+    z_w=-\frac{\expval{\acomm{\Delta\hat{x}_0}{\Delta\hat{p}_0}}}{2\Delta p_0^2},
     \qquad
-    \Delta x_{z_0}^2=\Delta x_0^2-z_0^2\Delta p_0^2.
+    \Delta x_{z_w}^2=\Delta x_0^2-z_w^2\Delta p_0^2.
 \end{equation}
-Here the subscript $0$ refers to the input plane and $z_0$ to the waist plane. The width law is therefore
+The width law is therefore
 \begin{equation}
-    \boxed{\Delta x_z^2=\Delta x_{z_0}^2+\Delta p_0^2(z-z_0)^2.}
+    \boxed{\Delta x_z^2=\Delta x_{z_w}^2+\Delta p_0^2(z-z_w)^2.}
 \end{equation}
-The coefficient of the linear term determines whether the beam is initially spreading or narrowing. A positive coefficient puts the waist upstream of the input plane, and a negative one puts it downstream.
+The coefficient of the linear term determines whether the beam is initially spreading or narrowing. A positive coefficient puts the waist plane upstream of the input plane, and a negative one puts it downstream.
 
-The root-mean-square width is smallest at the waist and grows approximately linearly with distance from it far away. This illustrates the power of the operator method. The operator evolution is independent of the initial state, so the same width law follows for any normalized input envelope with finite position and momentum variances. The input moments determine the entire width evolution in free space without requiring us to solve for the propagated field. Even if the transverse intensity changes shape, its root-mean-square width follows this law.
+The root-mean-square width is smallest at the waist plane and grows approximately linearly with distance from it far away. This illustrates the power of the operator method. The operator evolution is independent of the initial state, so the same width law follows for any normalized input envelope with finite position and momentum variances. The input moments determine the entire width evolution in free space without requiring us to solve for the propagated field. Even if the transverse intensity changes shape, its root-mean-square width follows this law.
 
-Far from the waist, $\Delta x_z/|z-z_0|$ approaches $\Delta p_0$: the beam spreads about its centroid with half-angle $\Delta p_0$. Figure~\ref{fig:beam_moments} summarizes how the first and second moments evolve. For a given waist width $\Delta x_{z_0}$, how small can we make this divergence?
+Far from the waist plane, $\Delta x_z/|z-z_w|$ approaches $\Delta p_0$: the beam spreads about its centroid with half-angle $\Delta p_0$. Figure~\ref{fig:beam_moments} summarizes how the first and second moments influence the propagation.
 
 \begin{figure}[htb]
     \centering
     \input{figures/beam_moments/beam_moments.tex}
-    \caption{Free propagation of the first and second moments of a paraxial beam. The color map is the intensity $\abs{u(x,z)}^2$ of a tilted Gaussian beam, computed numerically. The dashed line is the centroid $\expval{\hat{x}_z}$, which starts at $\expval{\hat{x}_0}$ and has slope $\expval{\hat{p}_0}$. The solid lines are $\expval{\hat{x}_z}\pm\Delta x_z$: the width reaches its minimum $\Delta x_{z_0}$ at the waist $z_0$ and, far from it, approaches the dotted asymptotes, which open with half-angle $\Delta p_0$ about the centroid. The quantities labeled with $z$ are shown at two arbitrary planes. The transverse scale is exaggerated.}
+    \caption{Free propagation of the first and second moments of a paraxial beam. The dashed line is the centroid $\expval{\hat{x}_z}$, which starts at $\expval{\hat{x}_0}$ and has slope $\expval{\hat{p}_0}$. The solid lines are $\expval{\hat{x}_z}\pm\Delta x_z$: the width reaches its minimum $\Delta x_{z_w}$ at the waist plane $z_w$ and, far from it, approaches the dotted asymptotes, which open with half-angle $\Delta p_0$ about the centroid.}
     \label{fig:beam_moments}
 \end{figure}
 
+From the figure, it is clear that $\expval{\hat{x}}$, $\expval{\hat{p}}$ and $z_w$ can be made to vanish by a redefinition of the coordinate system. Unless otherwise stated, we will adopt this convention from now on.
+
 \section{Minimally diverging beams: the Gaussian profile}
+
+As we have seen in the previous section, the value of $\Delta p$ controls how much our beam spreads as it propagates. It is then natural to ask how one could minimize this spreading, so that the beam maintains a stable size compatible with the optical elements along its path.
+
+As we will see in this section, $\Delta p$ cannot be made to vanish. This is derived from an uncertainty relation analogous to what is found in quantum mechanics. Once again, it has no quantum content here: it is simply a statement about expectation values of non-commuting linear operators. After deriving bounds on the spreading, we will find the class of solutions that saturate this bound. These will be precisely the Gaussian beams.
 
 \subsection{Uncertainty relations}
 
-The waist width measures how tightly the field is confined in position, while the divergence measures how narrowly its transverse momentum is distributed. Both are properties of the same field. The position and momentum operators satisfy $\comm{\hat{x}}{\hat{p}}=i\lambdabar\hat{I}$, and this commutator sets a lower bound on how small their spreads can be simultaneously. We can therefore pose the diffraction problem as an uncertainty problem: for a prescribed position variance at the waist, what momentum variance is allowed, and which fields attain the lower bound?
+Let us now derive the uncertainty relations that will bound the attainable values of $\Delta p$. Throughout, $u$ is a normalized envelope, and the expectation value of an operator $\hat{A}$ is $\expval{\hat{A}}=\langle u,\hat{A}u\rangle$. We write $D(\hat{A})$ for the domain of $\hat{A}$.
 
 \begin{prop}[Schwarz inequality for operator moments]
-    Let $A$ and $B$ be self-adjoint operators and $\ket{u}$ be a normalized state in $D(A^2) \cap D(B^2) \cap D(AB) \cap D(BA)$. Then
+    Let $\hat{A}$ and $\hat{B}$ be self-adjoint operators and $u$ be a normalized envelope in $D(\hat{A}^2) \cap D(\hat{B}^2) \cap D(\hat{A}\hat{B}) \cap D(\hat{B}\hat{A})$. Then
     \begin{equation}
-        \expval{A^2} \expval{B^2} \ge \abs{\expval{AB}}^2
-        = \frac{1}{4}\left(\abs{\expval{\acomm{A}{B}}}^2 + \abs{\expval{\comm{A}{B}}}^2\right).
+        \expval{\hat{A}^2} \expval{\hat{B}^2} \ge \abs{\expval{\hat{A}\hat{B}}}^2
+        = \frac{1}{4}\left(\abs{\expval{\acomm{\hat{A}}{\hat{B}}}}^2 + \abs{\expval{\comm{\hat{A}}{\hat{B}}}}^2\right).
     \end{equation}
-    The bound is saturated if and only if $A\ket{u}$ and $B\ket{u}$ are linearly dependent. If $B\ket{u} \ne 0$, this is equivalent to
+    The bound is saturated if and only if $\hat{A}u$ and $\hat{B}u$ are linearly dependent. If $\hat{B}u \ne 0$, this is equivalent to
     \begin{equation}
-        (A - \alpha B)\ket{u} = 0
+        \hat{A}u = q^* \hat{B}u
     \end{equation}
-    for some $\alpha \in \mathbb{C}$. If $B\ket{u}=0$, the bound is always saturated, regardless of $A\ket{u}$.
+    for some $q \in \mathbb{C}$.\footnote{Naming this constant $q^*$ follows the usual convention for Gaussian beams: for the minimally diverging envelopes of Sec.~\ref{sec:complex_beam_parameter}, $q$ is the complex beam parameter \cite{saleh2019fundamentals}.} If $\hat{B}u=0$, the bound is always saturated, regardless of $\hat{A}u$.
 \end{prop}
 
 \begin{proof}
-    Applying the Cauchy--Schwarz inequality to $A\ket{u}$ and $B\ket{u}$ gives
+    Since $\hat{A}$ is self-adjoint, $\expval{\hat{A}\hat{B}}=\langle \hat{A}u,\hat{B}u\rangle$ and $\expval{\hat{A}^2}=\langle \hat{A}u,\hat{A}u\rangle$. The Cauchy--Schwarz inequality \cite{reed1980methods} applied to $\hat{A}u$ and $\hat{B}u$ then gives
     \begin{equation}
-        \abs{\expval{AB}}^2
-        = \abs{\langle Au \mid Bu\rangle}^2
-        \le \norm{A\ket{u}}^2 \norm{B\ket{u}}^2
-        = \expval{A^2}\expval{B^2},
+        \abs{\expval{\hat{A}\hat{B}}}^2
+        = \abs{\langle \hat{A}u, \hat{B}u\rangle}^2
+        \le \norm{\hat{A}u}^2 \norm{\hat{B}u}^2
+        = \expval{\hat{A}^2}\expval{\hat{B}^2},
     \end{equation}
-    with equality precisely when the two vectors are linearly dependent. When $B\ket{u}\ne 0$, linear dependence means that $A\ket{u}=\alpha B\ket{u}$ for some $\alpha\in\mathbb{C}$. When $B\ket{u}=0$, both sides of the inequality vanish, so equality holds even if $A\ket{u}\ne 0$; in that case, no finite $\alpha$ can satisfy $A\ket{u}=\alpha B\ket{u}$. Furthermore,
+    with equality precisely when $\hat{A}u$ and $\hat{B}u$ are linearly dependent. When $\hat{B}u\ne 0$, linear dependence means that $\hat{A}u=q^* \hat{B}u$ for some $q\in\mathbb{C}$. When $\hat{B}u=0$, both sides of the inequality vanish, so equality holds even if $\hat{A}u\ne 0$; in that case, no finite $q$ can satisfy $\hat{A}u=q^* \hat{B}u$. Furthermore,
     \begin{equation}
-        \expval{AB} = \frac{1}{2}\expval{\acomm{A}{B}} + \frac{1}{2}\expval{\comm{A}{B}}.
+        \expval{\hat{A}\hat{B}} = \frac{1}{2}\expval{\acomm{\hat{A}}{\hat{B}}} + \frac{1}{2}\expval{\comm{\hat{A}}{\hat{B}}}.
     \end{equation}
-    Since $\expval{BA}=\expval{AB}^*$, the anticommutator expectation is real and the commutator expectation is purely imaginary. Taking the squared modulus therefore gives the stated identity.
+    Since $\expval{\hat{B}\hat{A}}=\expval{\hat{A}\hat{B}}^*$, the anticommutator expectation is real and the commutator expectation is purely imaginary. Taking the squared modulus therefore gives the stated identity.
 \end{proof}
 
-\begin{cor}[Schr\"odinger--Robertson uncertainty relation]
-    Let $a$ and $b$ be self-adjoint operators and $\ket{u}$ be a normalized state in $D(a^2) \cap D(b^2) \cap D(ab) \cap D(ba)$. Define the centered operators
+\begin{cor}[Schr\"odinger--Robertson uncertainty relation \cite{sakurai2013modern}]
+    Let $\hat{A}$ and $\hat{B}$ be self-adjoint operators and $u$ be a normalized envelope in $D(\hat{A}^2) \cap D(\hat{B}^2) \cap D(\hat{A}\hat{B}) \cap D(\hat{B}\hat{A})$. Define the centered operators
     \begin{equation}
-        A = a - \expval{a}I, \qquad B = b - \expval{b}I,
+        \Delta\hat{A} = \hat{A} - \expval{\hat{A}}\hat{I}, \qquad \Delta\hat{B} = \hat{B} - \expval{\hat{B}}\hat{I},
     \end{equation}
-    and the variances $(\Delta a)^2=\expval{A^2}$ and $(\Delta b)^2=\expval{B^2}$. Then
+    and the variances $\Delta A^2=\expval{\Delta\hat{A}^2}$ and $\Delta B^2=\expval{\Delta\hat{B}^2}$. Then
     \begin{equation}
-        (\Delta a)^2(\Delta b)^2
-        \ge \frac{1}{4}\abs{\expval{\comm{a}{b}}}^2
-        + \frac{1}{4}\abs{\expval{\acomm{a}{b}} - 2\expval{a}\expval{b}}^2.
+        \Delta A^2\,\Delta B^2
+        \ge \frac{1}{4}\abs{\expval{\comm{\hat{A}}{\hat{B}}}}^2
+        + \frac{1}{4}\abs{\expval{\acomm{\hat{A}}{\hat{B}}} - 2\expval{\hat{A}}\expval{\hat{B}}}^2.
     \end{equation}
-    Equality holds if and only if $A\ket{u}$ and $B\ket{u}$ are linearly dependent. In particular, if $B\ket{u}\ne 0$, equality holds precisely when $A\ket{u}=\alpha B\ket{u}$ for some $\alpha\in\mathbb{C}$; if $B\ket{u}=0$, equality holds automatically.
+    Equality holds if and only if $\Delta\hat{A}u$ and $\Delta\hat{B}u$ are linearly dependent. In particular, if $\Delta\hat{B}u\ne 0$, equality holds precisely when $\Delta\hat{A}u=q^*\Delta\hat{B}u$ for some $q\in\mathbb{C}$; if $\Delta\hat{B}u=0$, equality holds automatically.
 \end{cor}
 
 \begin{proof}
-    Apply the preceding proposition to $A$ and $B$, noting that
+    Apply the preceding proposition to $\Delta\hat{A}$ and $\Delta\hat{B}$, noting that
     \begin{equation}
-        \comm{A}{B}=\comm{a}{b}, \qquad
-        \expval{\acomm{A}{B}}=\expval{\acomm{a}{b}}-2\expval{a}\expval{b}.
+        \comm{\Delta\hat{A}}{\Delta\hat{B}}=\comm{\hat{A}}{\hat{B}}, \qquad
+        \expval{\acomm{\Delta\hat{A}}{\Delta\hat{B}}}=\expval{\acomm{\hat{A}}{\hat{B}}}-2\expval{\hat{A}}\expval{\hat{B}}.
     \end{equation}
     The equality condition follows from the same proposition.
 \end{proof}
 
+The second term on the right-hand side is non-negative. Dropping it gives the weaker Robertson uncertainty relation
+\begin{equation}
+    \Delta A^2\,\Delta B^2
+    \ge \frac{1}{4}\abs{\expval{\comm{\hat{A}}{\hat{B}}}}^2,
+\end{equation}
+which is saturated only when the Schr\"odinger--Robertson bound is saturated and, in addition, the anticommutator term vanishes. For position and transverse momentum at the plane $z$, the commutator is $\comm{\hat{x}_z}{\hat{p}_z}=i\lambdabar\hat{I}$, and we obtain the Heisenberg uncertainty relation
+\begin{equation}
+    \label{eq:heisenberg_uncertainty}
+    \Delta x_z^2\,\Delta p_z^2 \ge \frac{\lambdabar^2}{4}.
+\end{equation}
+
 \subsection{Beam quality factor}
 
-Keeping only the commutator term in the Schr\"odinger--Robertson inequality gives the Robertson uncertainty relation,
-\begin{equation}
-    \expval{A^2}\expval{B^2}
-    \ge \frac{1}{4}\abs{\expval{\comm{a}{b}}}^2,
-\end{equation}
-where $A$ and $B$ are the centered operators defined above. For position and transverse momentum, this is the Heisenberg uncertainty inequality,
-\begin{equation}
-    \expval{(\Delta\hat{x}(z))^2}\expval{(\Delta\hat{p}(z))^2}
-    \ge \frac{\lambdabar^2}{4}.
-\end{equation}
-At the waist, the derivative of $\expval{(\Delta\hat{x}(z))^2}$ vanishes. By the free-propagation equations, this derivative is $\expval{\acomm{\Delta\hat{x}(z)}{\Delta\hat{p}(z)}}$, so the anticommutator term in the stronger inequality vanishes there.
+Under free propagation, $\Delta p_z=\Delta p_0$ at every plane, while $\Delta x_z$ is smallest at the waist plane $z_w$. There, the derivative of $\Delta x_z^2$ vanishes. Differentiating the width law and using $\Delta\hat{x}_z=\Delta\hat{x}_0+z\Delta\hat{p}_0$, this derivative is $\expval{\acomm{\Delta\hat{x}_z}{\Delta\hat{p}_z}}$, so the anticommutator term of the Schr\"odinger--Robertson relation vanishes at the waist plane. The Heisenberg relation \eqref{eq:heisenberg_uncertainty} is therefore as tight as the stronger one there, and it gives $\Delta x_{z_w}\Delta p_0\ge\lambdabar/2$.
 
-We define the beam quality factor for this transverse direction by
+We define the beam quality factor \cite{Siegman:98} for this transverse direction by
 \begin{equation}
-    M^2=\frac{2}{\lambdabar}
-    \sqrt{\expval{(\Delta\hat{x}(z_0))^2}
-          \expval{(\Delta\hat{p}(0))^2}}
+    M^2=\frac{2}{\lambdabar}\,\Delta x_{z_w}\Delta p_0
     \ge 1.
 \end{equation}
-The square roots of these two expectations give the RMS waist width and the RMS divergence, respectively. Thus $M^2$ is the ratio of the actual divergence to the minimum divergence for the same waist width. Equivalently, the momentum variance that controls the width law is
+Here $\Delta x_{z_w}$ is the waist width and $\Delta p_0$ is the RMS divergence, the half-angle of the asymptotes in Fig.~\ref{fig:beam_moments}. Thus $M^2$ is the ratio of the actual divergence to the minimum divergence for the same waist width. Equivalently, the momentum variance that controls the width law is
 \begin{equation}
-    \expval{(\Delta\hat{p}(0))^2}
-    =\frac{M^4\lambdabar^2}{4\expval{(\Delta\hat{x}(z_0))^2}}.
+    \Delta p_0^2
+    =\frac{M^4\lambdabar^2}{4\Delta x_{z_w}^2} \ge \frac{\lambdabar^2}{4\Delta x_{z_w}^2}.
 \end{equation}
-Can a beam attain $M^2=1$? To answer this, we determine which states saturate the uncertainty relation.
+Can a beam attain $M^2=1$? To answer this, we determine which envelopes saturate the uncertainty relation.
 
-\subsection{Minimally diverging solution}
+\subsection{Minimally diverging envelopes: the Gaussian beam}
+\label{sec:complex_beam_parameter}
 
-We seek the states that saturate the position--momentum uncertainty relation at a fixed plane. We suppress the plane argument on the operators and write $x_0=\expval{\hat{x}}$ and $p_0=\expval{\hat{p}}$ for the means at that plane. With the centered operators $\Delta\hat{x}$ and $\Delta\hat{p}$ introduced above, the covariance is $C_{xp}=\tfrac{1}{2}\expval{\acomm{\Delta\hat{x}}{\Delta\hat{p}}}$.
-The Schr\"odinger--Robertson relation becomes
+We now find the envelopes that saturate the uncertainty relations for position and transverse momentum. We work at a fixed plane and drop the plane subscript. Since the beam is centered, $\Delta\hat{x}=\hat{x}$ and $\Delta\hat{p}=\hat{p}$, and the Schr\"odinger--Robertson relation reads
 \begin{equation}
-    \expval{(\Delta\hat{x})^2}\expval{(\Delta\hat{p})^2} \ge \frac{\lambdabar^2}{4}+C_{xp}^2.
+    \Delta x^2\,\Delta p^2 \ge \frac{\lambdabar^2}{4}+\frac{1}{4}\expval{\acomm{\hat{x}}{\hat{p}}}^2.
 \end{equation}
-A normalized state saturates this bound precisely when
+By the corollary, a normalized envelope $u$ saturates this bound precisely when
 \begin{equation}
-    \Delta\hat{x}\ket{u}=\alpha\Delta\hat{p}\ket{u}.
+    \label{eq:saturation_condition}
+    \hat{x}u=q^*\hat{p}u
 \end{equation}
-Here $\Delta\hat{p}\ket{u}$ cannot vanish: a momentum eigenfunction on the full real line is not square-integrable. Likewise, $\alpha=0$ would require a normalizable position eigenstate and is excluded. In the position representation, $u(x)=\braket{x|u}$ therefore satisfies
+for some $q\in\mathbb{C}$. The alternative $\hat{p}u=0$ is excluded, since it would make $u$ constant, which is not square-integrable. Likewise, $q=0$ would require $\hat{x}u=0$, that is, $u=0$ almost everywhere. Since $\hat{p}=-i\lambdabar\,d/dx$, the condition \eqref{eq:saturation_condition} is the first-order differential equation
 \begin{equation}
-    (x-x_0)u(x)=\alpha\left(-i\lambdabar\frac{d}{dx}-p_0\right)u(x),
-    \qquad
-    \frac{du}{dx}=\frac{i}{\lambdabar}\left(p_0+\frac{x-x_0}{\alpha}\right)u(x).
+    \frac{du}{dx}=\frac{ix}{\lambdabar q^*}u(x),
 \end{equation}
-Integrating gives a Gaussian with a possible quadratic phase. Writing $\alpha=\alpha_R+i\alpha_I$, its normalized form, up to a constant phase, is
+whose normalized solution is
 \begin{equation}
     \label{eq:minimum_uncertainty_gaussian}
-    u_\alpha(x)=\left(\frac{-\alpha_I}{\pi\lambdabar|\alpha|^2}\right)^{1/4}
-    \exp\left[\frac{ip_0(x-x_0)}{\lambdabar}
-    +\frac{i(x-x_0)^2}{2\lambdabar\alpha}\right],
-    \qquad \alpha_I<0.
+    G(x; q)\equiv e^{-i\zeta(q)/2}\left(\frac{\operatorname{Im}q}{\pi\lambdabar|q|^2}\right)^{1/4}
+    \exp\left[\frac{ix^2}{2\lambdabar q^*}\right],
+    \qquad \operatorname{Im}q>0.
 \end{equation}
-Indeed, the real part of the quadratic exponent is $\alpha_I(x-x_0)^2/(2\lambdabar|\alpha|^2)$, so normalizability requires $\alpha_I<0$. The Gaussian integral fixes the prefactor, and the resulting state has means $x_0$ and $p_0$.
+Indeed, the real part of the exponent is $-\operatorname{Im}q\,x^2/(2\lambdabar|q|^2)$, so normalizability requires $\operatorname{Im}q>0$. The Gaussian integral fixes the prefactor apart from a phase $\zeta(q)$, which we will set in the next subsection.
 
-The equality condition gives the moments in terms of $\alpha$:
+The saturation condition also fixes the moments. Since the inner product is antilinear in its first slot, \eqref{eq:saturation_condition} gives
 \begin{equation}
-    \expval{\Delta\hat{x}\,\Delta\hat{p}}=\alpha^*\expval{(\Delta\hat{p})^2}
-    =C_{xp}+\frac{i\lambdabar}{2},
+    \expval{\hat{x}\hat{p}}=\langle\hat{x}u,\hat{p}u\rangle=q\,\Delta p^2,
     \qquad
-    \expval{(\Delta\hat{x})^2}=|\alpha|^2\expval{(\Delta\hat{p})^2}.
+    \Delta x^2=\langle\hat{x}u,\hat{x}u\rangle=|q|^2\Delta p^2.
 \end{equation}
-Consequently,
+On the other hand, splitting the product into its symmetric and antisymmetric parts and using $\comm{\hat{x}}{\hat{p}}=i\lambdabar\hat{I}$,
 \begin{equation}
-    \expval{(\Delta\hat{p})^2}=-\frac{\lambdabar}{2\alpha_I}, \qquad
-    \expval{(\Delta\hat{x})^2}=-\frac{\lambdabar|\alpha|^2}{2\alpha_I}, \qquad
-    C_{xp}=-\frac{\lambdabar\alpha_R}{2\alpha_I}.
+    \expval{\hat{x}\hat{p}}
+    =\frac{1}{2}\expval{\acomm{\hat{x}}{\hat{p}}}+\frac{1}{2}\expval{\comm{\hat{x}}{\hat{p}}}
+    =\frac{1}{2}\expval{\acomm{\hat{x}}{\hat{p}}}+\frac{i\lambdabar}{2}.
 \end{equation}
-Thus every state in \eqref{eq:minimum_uncertainty_gaussian} saturates the Schr\"odinger--Robertson relation, whereas the Heisenberg bound from the preceding subsection is saturated only when $\alpha_R=0$. In that case $\alpha=-iz_R$ with $z_R>0$. Its significance will become apparent when we consider free propagation. The normalized field is
+The anticommutator of two self-adjoint operators is self-adjoint, so its expectation value is real. Since $\Delta p^2$ is also real, the imaginary parts of the two expressions for $\expval{\hat{x}\hat{p}}$ give $\operatorname{Im}q\,\Delta p^2=\lambdabar/2$, and their real parts give $\tfrac{1}{2}\expval{\acomm{\hat{x}}{\hat{p}}}=\operatorname{Re}q\,\Delta p^2$. Together with $\Delta x^2=|q|^2\Delta p^2$, this yields
 \begin{equation}
-    u_{-iz_R}(x)=(\pi\lambdabar z_R)^{-1/4}
-    \exp\left[-\frac{(x-x_0)^2}{2\lambdabar z_R}+\frac{ip_0(x-x_0)}{\lambdabar}\right].
+    \label{eq:gaussian_moments}
+    \Delta p^2=\frac{\lambdabar}{2\operatorname{Im}q}, \qquad
+    \Delta x^2=\frac{\lambdabar|q|^2}{2\operatorname{Im}q}, \qquad
+    \expval{\acomm{\hat{x}}{\hat{p}}}=\frac{\lambdabar\operatorname{Re}q}{\operatorname{Im}q}.
+\end{equation}
+Thus, every envelope in \eqref{eq:minimum_uncertainty_gaussian} saturates the Schr\"odinger--Robertson relation, whereas the Heisenberg relation \eqref{eq:heisenberg_uncertainty} is saturated only when $\operatorname{Re}q=0$. This is the condition that the anticommutator vanishes, so, by the previous subsection, the plane considered is the waist plane, and the beam attains $M^2=1$.
+
+The complex beam parameter also encodes the usual width and curvature of a Gaussian beam. Write the exponent of \eqref{eq:minimum_uncertainty_gaussian} as
+\begin{equation}
+    \frac{ikx^2}{2q^*}=-\frac{x^2}{w^2}+\frac{ikx^2}{2R},
+\end{equation}
+where $w>0$ is the radius at which the field amplitude falls to $1/e$ of its central value and $R$ is the wavefront radius of curvature. Then
+\begin{equation}
+    \label{eq:q_width_curvature}
+    \frac{1}{q}=\frac{1}{R}-\frac{2i}{kw^2},
+\end{equation}
+and $\Delta x^2=w^2/4$. These are the familiar textbook expressions \cite{saleh2019fundamentals}. In particular, $\operatorname{Re}q=0$ precisely when $1/R=0$: at the waist plane the wavefront is flat, and $q=iz_R$, with
+\begin{equation}
+    z_R=\frac{kw_0^2}{2},
+\end{equation}
+where $w_0=2\Delta x_{z_w}$ is the waist spot size. We call $z_R$ the Rayleigh range; its meaning will become clear when we propagate the beam.
+
+\subsection{Free propagation of the fundamental Gaussian}
+
+We will now see how the formalism introduced here allows us to trivially propagate the fundamental Gaussian beam. For that, let us introduce the operator
+\begin{equation}
+    \hat{\mathsf{a}}(q)=\frac{\hat{x}-q^*\hat{p}}{\sqrt{2\lambdabar\operatorname{Im}q}}.
+\end{equation}
+The normalization factor will be useful later when constructing the higher order modes. Then, the saturation condition \eqref{eq:saturation_condition} is
+\begin{equation}
+    \hat{\mathsf{a}}(q) G(x; q) = 0,
+\end{equation}
+that is, $G(x; q)$ is the unique (up to a multiplicative constant) eigenstate of $\hat{\mathsf{a}}(q)$ with eigenvalue $0$.
+
+In order to perform the propagation, we use Eq.~\eqref{eq:evoulution_xp} to conclude that
+\begin{equation}
+    \hat{\mathcal{T}}_z^\dagger \hat{\mathsf{a}}(q) \hat{\mathcal{T}}_z = \frac{\hat{x}-(q^*-z)\hat{p}}{\sqrt{2\lambdabar\operatorname{Im}q}} = \hat{\mathsf{a}}(q-z).
+\end{equation}
+By noticing that $\hat{\mathcal{T}}_{-z} = \hat{\mathcal{T}}_z^\dagger$, we may write the intertwining identity
+\begin{equation}
+    \hat{\mathcal{T}}_z \hat{\mathsf{a}}(q) = \hat{\mathsf{a}}(q+z) \hat{\mathcal{T}}_z. 
+\end{equation}
+We then see that the propagated Gaussian $\hat{\mathcal{T}}_z G(x; q)$ satisfies
+\begin{equation}
+    \hat{\mathsf{a}}(q+z) \hat{\mathcal{T}}_z G(x; q) = \hat{\mathcal{T}}_z \hat{\mathsf{a}}(q) G(x; q) = 0.
+\end{equation}
+In other words, $\hat{\mathcal{T}}_z G(x; q)$ is an eigenstate of $\hat{\mathsf{a}}(q+z)$ with zero eigenvalue and, therefore, we must have
+\begin{equation}
+    \label{eq:gaussian_proportionality}
+    \hat{\mathcal{T}}_z G(x; q) \propto G(x; q+z).
 \end{equation}
 
-This Gaussian has zero centered anticommutator expectation, so the plane considered here is its waist. It attains $M^2=1$.
-
-\subsection{Complex beam parameter}
-
-The parameter $\alpha$ also encodes the width and wavefront curvature of a Gaussian beam. To connect it with the usual complex beam parameter, define
-\begin{equation}
-    q=\alpha^*.
-\end{equation}
-Then $\operatorname{Im}q>0$, and the quadratic factor in \eqref{eq:minimum_uncertainty_gaussian} is
-\begin{equation}
-    \exp\left[\frac{ik(x-x_0)^2}{2q^*}\right].
-\end{equation}
-Writing the same factor in terms of the field radius $w>0$ and wavefront radius of curvature $R$ as
-\begin{equation}
-    \exp\left[-\frac{(x-x_0)^2}{w^2}+\frac{ik(x-x_0)^2}{2R}\right]
-\end{equation}
-shows that
-\begin{equation}
-    \frac{1}{q^*}=\frac{1}{R}+\frac{2i}{kw^2}, \qquad
-    \frac{1}{q}=\frac{1}{R}-\frac{2i}{kw^2}.
-\end{equation}
-Here $w$ is the radius at which the field amplitude falls to $1/e$ of its central value, and $\expval{(\Delta\hat{x})^2}=w^2/4$. The conjugation in the field expression follows from our positive quadratic phase and the convention $\hat{p}=-i\lambdabar\partial_x$.
-
-Under free propagation, the centered operators obey $\Delta\hat{x}(z)=\Delta\hat{x}(0)+z\Delta\hat{p}(0)$ and $\Delta\hat{p}(z)=\Delta\hat{p}(0)$. Thus the equality condition gives $\alpha(z)=\alpha(0)+z$ and hence
+Equation~\eqref{eq:gaussian_proportionality} says that free propagation preserves the Gaussian profile and only changes its beam parameter, which at the plane $z$ is
 \begin{equation}
     \label{eq:q_free_propagation}
     q(z)=q(0)+z.
 \end{equation}
-Taking the waist to be at $z=0$, where $\alpha=-iz_R$, gives
+We first read the geometry of the beam off this law, and then choose the phase $\zeta(q)$ so that the proportionality \eqref{eq:gaussian_proportionality} becomes an equality.
+
+By \eqref{eq:q_free_propagation}, the imaginary part of $q$ is conserved, while its real part grows linearly with $z$. Since $\operatorname{Re}q$ vanishes at the waist plane $z=0$, where $q=iz_R$, we have $q(z)=z+iz_R$, so that
 \begin{equation}
-    q(z)=z+iz_R, \qquad z_R=\frac{kw_0^2}{2},
+    \frac{1}{q(z)}=\frac{z}{z^2+z_R^2}-\frac{iz_R}{z^2+z_R^2}.
 \end{equation}
-where $w_0$ is the waist radius and $z_R$ is the Rayleigh range. Consequently,
+Comparing with \eqref{eq:q_width_curvature}, we find the spot size and the wavefront curvature at every plane:
 \begin{equation}
     w^2(z)=w_0^2\left(1+\frac{z^2}{z_R^2}\right), \qquad
     \frac{1}{R(z)}=\frac{z}{z^2+z_R^2}.
 \end{equation}
-The real part of $q$ therefore measures distance from the waist, while its imaginary part fixes the Rayleigh range. These freely propagating Gaussian states saturate the Schr\"odinger--Robertson relation at every plane, with the Heisenberg product reaching its minimum at the waist.
+This gives the meaning of the Rayleigh range: at $z=\pm z_R$, the spot size has grown by a factor of $\sqrt{2}$, $w=\sqrt{2}\,w_0$. The Rayleigh range thus sets the natural length scale of the beam along the propagation direction: within $|z|\lesssim z_R$, the beam stays close to its waist spot size, while for $|z|\gg z_R$ it spreads linearly with distance. The real part of $q$ therefore measures distance from the waist plane, while its imaginary part fixes the Rayleigh range. These freely propagating Gaussian envelopes saturate the Schr\"odinger--Robertson relation at every plane, with the Heisenberg product reaching its minimum at the waist plane. Figure~\ref{fig:gaussian_beam} summarizes these parameters.
 
-\subsection{Free propagation of the fundamental Gaussian}
+\begin{figure}[htb]
+    \centering
+    \input{figures/gaussian_beam/gaussian_beam.tex}
+    \caption{Free propagation of a Gaussian beam with its waist plane at $z=0$. Top: intensity $\abs{G(x;q(z))}^2$. The solid lines are $\pm w(z)$, which equal the waist spot size $w_0$ at the waist plane and $\sqrt{2}\,w_0$ at $z=\pm z_R$, and approach the dotted asymptotes $\pm w_0z/z_R$ far from the waist plane. The grey lines are wavefronts, whose curvature $1/R(z)$ vanishes at the waist plane and is largest at $z=\pm z_R$; the curvature is exaggerated for visibility. Bottom: the Gouy phase $\zeta(q(z))=\arctan(z/z_R)$.}
+    \label{fig:gaussian_beam}
+\end{figure}
 
-For a beam centered at the origin with zero mean momentum, use $\comm{\hat{x}}{\hat{p}}=i\lambdabar I$. For $\operatorname{Im}q>0$, define
+We now turn to the phase. The proportionality \eqref{eq:gaussian_proportionality} determines the propagated envelope only up to a constant. Since $\hat{\mathcal{T}}_z$ is unitary and both sides are normalized, this constant has unit modulus. So far, however, the phase $\zeta(q)$ in \eqref{eq:minimum_uncertainty_gaussian} is arbitrary. We now use this freedom to absorb the constant, and require that
 \begin{equation}
-    a(q)=\frac{\hat{x}-q^*\hat{p}}{\sqrt{2\lambdabar\operatorname{Im}q}}.
+    \label{eq:gaussian_propagation}
+    \hat{\mathcal{T}}_z G(x;q)=G(x;q+z)
 \end{equation}
-The normalization factor will be useful later when constructing the higher order modes. The Gaussian state derived above, with $\alpha=q^*$ and $x_0=p_0=0$, satisfies $a(q)\ket{0;q}=0$.
-
-For free propagation, the paraxial evolution operator is
+for every $q$ and $z$. With this choice, $u_z=G(\cdot\,;q(z))$ solves the paraxial equation, $\partial_z u=(i\lambdabar/2)\,\partial_x^2u$. Let us write the prefactor of \eqref{eq:minimum_uncertainty_gaussian} as $A(q)=e^{-i\zeta(q)/2}N(q)$, with $N(q)=[\operatorname{Im}q/(\pi\lambdabar|q|^2)]^{1/4}$, so that $u_z=A(q)\exp[ix^2/(2\lambdabar q^*)]$, with $q=q(z)$ and $dq^*/dz=1$. Substituting into the paraxial equation, we find
 \begin{equation}
-    U(z)=\exp\left(-\frac{iz\hat{p}^2}{2\lambdabar}\right).
+    \frac{dA}{dz}=-\frac{A}{2q^*},
 \end{equation}
-Since $U^\dagger(z)\hat{x}U(z)=\hat{x}+z\hat{p}$ and $U^\dagger(z)\hat{p}U(z)=\hat{p}$, using \eqref{eq:q_free_propagation} with $q_0=q(0)$ gives the intertwining identity
+so that $A\propto(q^*)^{-1/2}$. The modulus of the constant is fixed by normalization. Its phase is fixed by choosing $G$ to be real and positive at the waist plane, where $q^*=-iz_R$. Together, these give
 \begin{equation}
-    U^\dagger(z)a(q(z))U(z)
-    =\frac{\hat{x}+z\hat{p}-(q_0^*+z)\hat{p}}{\sqrt{2\lambdabar\operatorname{Im}q_0}}=a(q_0),
+    \label{eq:gaussian_closed_form}
+    G(x;q)=\left(\frac{\operatorname{Im}q}{\pi\lambdabar}\right)^{1/4}
+    \frac{1}{\sqrt{iq^*}}
+    \exp\left[\frac{ix^2}{2\lambdabar q^*}\right],
 \end{equation}
-where $\operatorname{Im}q(z)=\operatorname{Im}q_0$, so the normalization is unchanged. Equivalently, $a(q(z))U(z)=U(z)a(q_0)$. Consequently,
+where the square root is the principal one, well defined since $\operatorname{Re}(iq^*)=\operatorname{Im}q>0$. Since $\abs{iq^*}=\abs{q}$, the modulus of the prefactor is indeed $N(q)$, and its phase is $-\zeta(q)/2$, with the Gouy phase
 \begin{equation}
-    a(q(z))U(z)\ket{0;q_0}=0.
+    \label{eq:gouy_phase}
+    \zeta(q)=\arg(iq^*)=\arctan\frac{\operatorname{Re}q}{\operatorname{Im}q}.
 \end{equation}
-Since the normalized zero mode of $a(q(z))$ is unique up to an overall phase, there exists a real phase $\theta(z;q_0)$ such that
+Along a beam, $q(z)=z+iz_R$, and the Gouy phase is
 \begin{equation}
-    \label{eq:gaussian_propagation_phase}
-    U(z)\ket{0;q_0}=e^{i\theta(z;q_0)}\ket{0;q(z)}.
+    \zeta(q(z))=\arctan\frac{z}{z_R}.
 \end{equation}
-The intertwining identity does not determine $\theta(z;q_0)$: this phase also depends on the convention used to fix the phase of $\ket{0;q}$. We determine it below by solving the propagation equation with a specified initial phase.
-
-\subsubsection{Gouy phase}
-
-For propagation from a waist, $q(z)=z+iz_R$ with $z_R>0$. The normalized Gaussian determined by the zero-mode equation has the form
-\begin{equation}
-    u_0(x,z)=
-    \left(\frac{\operatorname{Im}q(z)}{\pi\lambdabar|q(z)|^2}\right)^{1/4}
-    \exp\left[\frac{ix^2}{2\lambdabar q(z)^*}+i\theta(z)\right].
-\end{equation}
-Only $\theta(z)$ remains to be determined. We choose $\theta(0)=0$ so that the waist field is real and positive.
-
-At $x=0$, the free paraxial equation gives
-\begin{equation}
-    \frac{\partial_z u_0(0,z)}{u_0(0,z)}
-    =\frac{i\lambdabar}{2}\frac{\partial_x^2u_0(0,z)}{u_0(0,z)}
-    =-\frac{1}{2q(z)^*}.
-\end{equation}
-The on-axis normalization factor is real and positive, so the imaginary part gives
-\begin{equation}
-    \theta'(z)=-\frac{\operatorname{Im}q(z)}{2|q(z)|^2}
-    =-\frac{z_R}{2(z^2+z_R^2)}.
-\end{equation}
-Integrating from the waist yields the fundamental Gouy phase
-\begin{equation}
-    \theta(z)=-\frac{\zeta(z)}{2},
-    \qquad \zeta(z)=\arctan(z/z_R).
-\end{equation}
+It increases from $-\pi/2$ to $\pi/2$ as the beam goes through its waist plane (bottom panel of Fig.~\ref{fig:gaussian_beam}), most of the change happening within a few Rayleigh ranges of it. Relative to the carrier $e^{ikz}$, the Gaussian therefore accumulates an extra phase of $-\pi/2$ across its focal region.
 
 \section{Higher order Hermite--Gaussian modes}
 
@@ -923,7 +931,7 @@ Thus every higher order Hermite--Gaussian mode is preserved under free propagati
 The geometric Gouy angle $\zeta(z)$ depends only on the Gaussian beam parameter, whereas the phase of a mode also depends on its order. The explicit wavefunctions are given by the following proposition.
 
 \begin{prop}[Hermite--Gaussian modes]
-Let $z_R>0$, $q(z)=z+iz_R$, and choose the fundamental waist mode to be real and positive. For every nonnegative integer $m$, the propagated ladder state $u_m(x,z)=\langle x|U(z)|m;iz_R\rangle$ has the expression
+Let $z_R>0$, $q(z)=z+iz_R$, and choose the fundamental mode to be real and positive at the waist plane. For every nonnegative integer $m$, the propagated ladder state $u_m(x,z)=\langle x|U(z)|m;iz_R\rangle$ has the expression
 \begin{equation}
     \label{eq:propagated_hg_modes}
     u_m(x,z)=\frac{(2/\pi w^2(z))^{1/4}}{\sqrt{2^m m!}}
@@ -972,7 +980,7 @@ Assuming the claimed expression holds at order $m$, substitution into the recurs
 This completes the induction. Inserting the explicit expression for $u_0$ gives \eqref{eq:propagated_hg_modes}.
 \end{proof}
 
-In particular, at the waist $\zeta=0$, so the ladder states have the usual real normalized Hermite polynomial prefactors.
+In particular, at the waist plane $\zeta=0$, so the ladder states have the usual real normalized Hermite polynomial prefactors.
 
 The distinction between angle and mode phase is essential: the fundamental contributes $\zeta/2$, and each creation operator contributes another $\zeta$. Thus the order-$m$ mode acquires $(m+1/2)\zeta$, even though the geometric angle itself is independent of $m$. For propagation between arbitrary planes, the corresponding increment is $(m+1/2)[\zeta(z_2)-\zeta(z_1)]$. In the ladder-defined basis $|m;q\rangle$, the factor $e^{-im\zeta}$ is absorbed into the basis state, which explains the common fundamental phase in the earlier intertwining formula. In the real-polynomial convention it is explicit, and superpositions of different orders acquire relative Gouy phases.
 
@@ -1018,7 +1026,7 @@ For the wavefunction, use the conventional indices
 The induction below remains indexed by the occupations $n_+,n_-$.
 
 \begin{prop}[Laguerre--Gaussian modes]
-Let $q(z)=z+iz_R$, with $z_R>0$, and choose the fundamental waist mode to be real and positive. Write $\rho=\sqrt{2}r/w(z)$ and denote the propagated two-dimensional fundamental Gaussian by
+Let $q(z)=z+iz_R$, with $z_R>0$, and choose the fundamental mode to be real and positive at the waist plane. Write $\rho=\sqrt{2}r/w(z)$ and denote the propagated two-dimensional fundamental Gaussian by
 \begin{equation}
  G(r,z)=\sqrt{\frac{2}{\pi w^2(z)}}
  \exp\left[-\frac{r^2}{w^2(z)}+\frac{ikr^2}{2R(z)}\right]e^{-i\zeta(z)}.
@@ -1085,7 +1093,7 @@ In this notation, the proposition reads
  e^{-i(2p+|\ell|+1)\zeta(z)}.
  \end{aligned}
 \end{equation}
-The constant factor $(-1)^p$ follows from our ladder definitions and the positive real fundamental waist mode. It can be absorbed into a different phase convention for individual modes, but is required for equality with the kets defined above. The index $p$ counts radial nodes away from the origin, and $\ell$ fixes the azimuthal phase and angular momentum:
+The constant factor $(-1)^p$ follows from our ladder definitions and the fundamental mode being real and positive at the waist plane. It can be absorbed into a different phase convention for individual modes, but is required for equality with the kets defined above. The index $p$ counts radial nodes away from the origin, and $\ell$ fixes the azimuthal phase and angular momentum:
 \begin{equation}
  \hat{L}_z u_{p\ell}=-i\partial_\phi u_{p\ell}
  =\ell u_{p\ell}.
@@ -1357,7 +1365,7 @@ Where I talk about \cite{xsxb-f1rh}
 \section{Thin lenses}
 \label{sec:thin_lenses}
 
-Free propagation determines how a Gaussian spreads from its waist. A lens lets us change where that waist forms by changing the wavefront curvature. We first derive the phase introduced by a thin lens, following \cite{saleh2019fundamentals,goodman2017introduction}.
+Free propagation determines how a Gaussian spreads from its waist plane. A lens lets us change where that waist plane forms by changing the wavefront curvature. We first derive the phase introduced by a thin lens, following \cite{saleh2019fundamentals,goodman2017introduction}.
 
 \subsection{Curved surface}
 
@@ -1428,7 +1436,7 @@ For a Gaussian, multiplication by the lens phase leaves $w$ unchanged and change
 \begin{equation}
     \frac{1}{q_{\mathrm{out}}}=\frac{1}{q_{\mathrm{in}}}-\frac{1}{f}.
 \end{equation}
-By \eqref{eq:q_free_propagation}, the new waist is at $z=-\operatorname{Re}q_{\mathrm{out}}$, measured along the continuation of the outgoing beam.
+By \eqref{eq:q_free_propagation}, the new waist plane is at $z=-\operatorname{Re}q_{\mathrm{out}}$, measured along the continuation of the outgoing beam.
 
 \section{Composition of paraxial systems}
 
@@ -1596,7 +1604,7 @@ We evaluate this oscillatory integral by inserting $e^{-\epsilon\kappa^2}$ and t
 \end{equation}
 Positive $z$ propagates the envelope downstream. Negative $z$ reconstructs the same beam at an upstream plane: $K_{-z}(s)=K_z(s)^*$ and $U(-z)=U(z)^\dagger$. At $z=0$ the spectral multiplier is unity, so the propagator is the identity and its kernel is $\delta(s)$.
 
-To see how the Gouy phase emerges, apply this kernel to the real waist Gaussian $u_0(x,0)\propto\exp[-kx^2/(2z_R)]$. At the beam center the Gaussian integral gives
+To see how the Gouy phase emerges, apply this kernel to the Gaussian that is real at its waist plane, $u_0(x,0)\propto\exp[-kx^2/(2z_R)]$. At the beam center the Gaussian integral gives
 \begin{equation}
     \frac{u_0(0,z)}{u_0(0,0)}
     =\left(1+i\frac{z}{z_R}\right)^{-1/2}.
@@ -1691,7 +1699,7 @@ We describe the first lens by its principal focal lengths $f_x$ and $f_y$, with 
 \begin{equation}
  \frac{1}{q_{\mathrm{in}}}=\frac{1}{R_{\mathrm{in}}}-i\frac{2\lambdabar}{w_{\mathrm{in}}^2}.
 \end{equation}
-Here $w_{\mathrm{in}}$ is the beam radius at the lens, not necessarily its waist radius. The first lens operator is
+Here $w_{\mathrm{in}}$ is the beam radius at the lens, not necessarily its waist spot size. The first lens operator is
 \begin{equation}
  V_1=\exp\left[-\frac{i}{2\lambdabar}
  \left(\frac{\hat{x}^2}{f_x}+\frac{\hat{y}^2}{f_y}\right)\right].
@@ -1927,12 +1935,12 @@ We now design quarter-wave converters with two cylindrical lenses focusing along
 
 \subsubsection{Prescribing a flat incident wavefront}
 
-First require $1/R_{\mathrm{in}}=0$, placing the incident waist at the first lens. Let this lens have $f_y=f>0$ and $1/f_x=0$, and leave the focal length of the second lens to be determined. Equations \eqref{eq:converter_equal_width_plane} and \eqref{eq:converter_angle} give
+First require $1/R_{\mathrm{in}}=0$, placing the incident waist plane at the first lens. Let this lens have $f_y=f>0$ and $1/f_x=0$, and leave the focal length of the second lens to be determined. Equations \eqref{eq:converter_equal_width_plane} and \eqref{eq:converter_angle} give
 \begin{equation}
  z_*=2f,\qquad
  \theta=2\arctan\frac{w_{\mathrm{in}}^2}{4\lambdabar f}.
 \end{equation}
-The equal-width plane is fixed by $f$, while the input waist radius sets the converter angle. A quarter-wave converter requires
+The equal-width plane is fixed by $f$, while the input waist spot size sets the converter angle. A quarter-wave converter requires
 \begin{equation}
  w_{\mathrm{in}}^2=4\lambdabar f.
 \end{equation}
@@ -1993,7 +2001,7 @@ Substituting this separation into the equal-width condition fixes the incident c
  \boxed{\frac{1}{R_{\mathrm{in}}}=\frac{1-\sqrt{2}}{2f},\qquad
  w_{\mathrm{in}}^2=4\lambdabar f.}
 \end{equation}
-The required incident curvature is nonzero and negative: the beam must be converging at the first lens. Thus identical lenses require moving the incident waist away from the first lens. Equivalently, the required input beam parameter is
+The required incident curvature is nonzero and negative: the beam must be converging at the first lens. Thus identical lenses require moving the incident waist plane away from the first lens. Equivalently, the required input beam parameter is
 \begin{equation}
  q_{\mathrm{in}}
  =-\frac{f}{\sqrt{2}}+i\left(1+\frac{1}{\sqrt{2}}\right)f.

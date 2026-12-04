@@ -1,0 +1,76 @@
+% Gaussian beam in free space: |G(x;q(z))|^2 heatmap (make_heatmap.py) + pgfplots overlay,
+% with the Gouy phase in a second panel sharing the z axis.
+% Requires tikz (angles), pgfplots and figures/common/style.tex.
+% All parameters come from params.tex, written by make_heatmap.py, so curves and field agree.
+\input{figures/gaussian_beam/params.tex}
+\begin{tikzpicture}[figure overlay]
+  \pgfmathsetmacro{\zw}{2.6}                                  % plane where w(z) is shown
+  \pgfmathsetmacro{\wzw}{\gbWzero*sqrt(1+(\zw/\gbZR)^2)}
+  \pgfmathsetmacro{\wzr}{\gbWzero*sqrt(2)}
+  \pgfmathsetmacro{\ybot}{\gbXmin + 0.5}                       % height of the z_R dimension
+  \pgfmathsetmacro{\zf}{-2*\gbZR}                              % wavefront labelled R(z)
+  \pgfmathsetmacro{\wf}{0.85*\gbWzero*sqrt(1+(\zf/\gbZR)^2)}
+  \begin{axis}[
+      name=beam,
+      scale only axis, width=0.84\linewidth, height=0.42\linewidth,
+      xmin=\gbZmin, xmax=\gbZmax, ymin=\gbXmin, ymax=\gbXmax,
+      axis lines=none, clip=false, samples=120, domain=\gbZmin:\gbZmax,
+    ]
+    \addplot graphics[xmin=\gbZmin, xmax=\gbZmax, ymin=\gbXmin, ymax=\gbXmax]
+      {figures/gaussian_beam/gaussian_beam.png};
+
+    % optical axis
+    \draw[axis arrow] (axis cs:\gbZmin,0) -- (axis cs:\gbZmax+0.25,0) node[right] {$z$};
+    \draw[axis arrow] (axis cs:\gbZmin,\gbXmin+0.5) -- (axis cs:\gbZmin,\gbXmax) node[above] {$x$};
+
+    % far-field asymptotes and spot size w(z)
+    \addplot[asymptote, domain=1.1*\gbZR:\gbZmax] {\gbWzero*x/\gbZR};
+    \addplot[asymptote, domain=1.1*\gbZR:\gbZmax] {-\gbWzero*x/\gbZR};
+    \addplot[asymptote, domain=\gbZmin:-1.1*\gbZR] {\gbWzero*x/\gbZR};
+    \addplot[asymptote, domain=\gbZmin:-1.1*\gbZR] {-\gbWzero*x/\gbZR};
+    \addplot[rms envelope] {\gbWzero*sqrt(1+(x/\gbZR)^2)};
+    \addplot[rms envelope] {-\gbWzero*sqrt(1+(x/\gbZR)^2)};
+
+    % wavefronts z = z_c - (gain) x^2 / (2 R(z_c)), across 0.85 of the spot size
+    \expandafter\pgfplotsinvokeforeach\expandafter{\gbWavefronts}{
+      \addplot[wavefront, variable=\t, samples=40,
+               domain={-0.85*\gbWzero*sqrt(1+(#1/\gbZR)^2)}:{0.85*\gbWzero*sqrt(1+(#1/\gbZR)^2)}]
+        ({#1 - \gbCurvGain*\t^2*(#1)/((#1)^2+\gbZR^2)/2}, {\t});
+    }
+    \draw[guide] (axis cs:{\zf - \gbCurvGain*\wf^2*\zf/((\zf)^2+\gbZR^2)/2},\wf)
+      -- (axis cs:\zf+0.6,\wf+1.3) node[anchor=south, text=black] {$R(z)$};
+
+    % waist spot size, spot size at the Rayleigh range and at a generic plane
+    \draw[dimension] (axis cs:0,0) -- (axis cs:0,\gbWzero);
+    \draw[guide] (axis cs:0,0.5*\gbWzero) -- (axis cs:-0.45,2.2)
+      node[anchor=south, text=black] {$w_0$};
+    \draw[dimension] (axis cs:\gbZR,0) -- (axis cs:\gbZR,\wzr);
+    \draw[guide] (axis cs:\gbZR,0.6*\wzr) -- (axis cs:\gbZR+0.45,2.6)
+      node[anchor=south, text=black] {$\sqrt{2}\,w_0$};
+    \draw[dimension] (axis cs:\zw,0) -- (axis cs:\zw,\wzw)
+      node[midway, right] {$w(z)$};
+
+    % Rayleigh range
+    \draw[guide] (axis cs:0,-\gbWzero) -- (axis cs:0,\ybot-0.3);
+    \draw[guide] (axis cs:\gbZR,-\wzr) -- (axis cs:\gbZR,\ybot-0.3);
+    \draw[dimension] (axis cs:0,\ybot) -- (axis cs:\gbZR,\ybot) node[midway, below] {$z_R$};
+  \end{axis}
+
+  % Gouy phase, on the same z axis
+  \begin{axis}[
+      at={(beam.south west)}, anchor=north west, yshift=-0.8cm,
+      scale only axis, width=0.84\linewidth, height=0.16\linewidth,
+      xmin=\gbZmin, xmax=\gbZmax, ymin=-2.0, ymax=2.0,
+      axis lines=none, clip=false, samples=120, domain=\gbZmin:\gbZmax,
+    ]
+    \draw[axis arrow] (axis cs:\gbZmin,0) -- (axis cs:\gbZmax+0.25,0) node[right] {$z$};
+    \draw[axis arrow] (axis cs:\gbZmin,-2.0) -- (axis cs:\gbZmin,2.0) node[above] {$\zeta(q(z))$};
+    \addplot[asymptote] {pi/2};
+    \addplot[asymptote] {-pi/2};
+    \draw[thin] (axis cs:\gbZmin,pi/2) -- ([xshift=-3pt]axis cs:\gbZmin,pi/2) node[left] {$\pi/2$};
+    \draw[thin] (axis cs:\gbZmin,-pi/2) -- ([xshift=-3pt]axis cs:\gbZmin,-pi/2) node[left] {$-\pi/2$};
+    \addplot[rms envelope] {rad(atan(x/\gbZR))};
+    \draw[guide] (axis cs:\gbZR,0) -- (axis cs:\gbZR,pi/4);
+    \draw[thin] (axis cs:\gbZR,0) -- ([yshift=-3pt]axis cs:\gbZR,0) node[below] {$z_R$};
+  \end{axis}
+\end{tikzpicture}

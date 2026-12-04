@@ -6,14 +6,14 @@
   \pgfmathsetmacro{\zw}{\bmZwaist}
   \pgfmathsetmacro{\xw}{\bmXin + \bmTheta*\bmZwaist}               % centroid at the waist
   \pgfmathsetmacro{\zr}{9}                                         % plane where Delta x_z is shown
-  \pgfmathsetmacro{\zc}{11}                                        % plane where <x_z> is shown
+  \pgfmathsetmacro{\zc}{10.3}                                       % plane where <x_z> is shown
   \pgfmathsetmacro{\xc}{\bmXin + \bmTheta*\zc}
   \pgfmathsetmacro{\za}{4.5}                                       % vertex of the <p_0> angle
   \pgfmathsetmacro{\xa}{\bmXin + \bmTheta*\za}
   \pgfmathsetmacro{\xr}{\bmXin + \bmTheta*\zr}
   \pgfmathsetmacro{\dxr}{sqrt(\bmDxWaist^2 + \bmDp^2*(\zr-\zw)^2)}
   \pgfmathsetmacro{\xend}{\bmXin + \bmTheta*\bmZmax}
-  \pgfmathsetmacro{\ybot}{\bmXmin + 0.6}                         % height of the z_0 dimension
+  \pgfmathsetmacro{\ybot}{\bmXmin + 0.6}                         % height of the z_w dimension
   \begin{axis}[
       scale only axis, width=0.84\linewidth, height=0.62\linewidth,
       xmin=\bmZmin, xmax=\bmZmax, ymin=\bmXmin, ymax=\bmXmax,
@@ -44,7 +44,7 @@
     % waist width and width at a generic plane
     \draw[dimension] (axis cs:\zw,\xw) -- (axis cs:\zw,\xw+\bmDxWaist);
     \draw[guide] (axis cs:\zw,\xw+0.5*\bmDxWaist) -- (axis cs:\zw-1.0,\xw+3.2)
-      node[anchor=south, text=black] {$\Delta x_{z_0}$};
+      node[anchor=south, text=black] {$\Delta x_{z_w}$};
     \draw[dimension] (axis cs:\zr,\xr) -- (axis cs:\zr,\xr+\dxr)
       node[midway, right] {$\Delta x_{z}$};
 
@@ -58,7 +58,7 @@
 
     % waist position
     \draw[guide] (axis cs:\zw,\xw-\bmDxWaist) -- (axis cs:\zw,\ybot-0.4);
-    \draw[dimension] (axis cs:\bmZmin,\ybot) -- (axis cs:\zw,\ybot) node[midway, below] {$z_0$};
+    \draw[dimension] (axis cs:\bmZmin,\ybot) -- (axis cs:\zw,\ybot) node[midway, below] {$z_w$};
   \end{axis}
 
   % propagation angle and divergence

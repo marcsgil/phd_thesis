@@ -20,3 +20,4 @@ the Beijersbergen converter) and the laser colour map, so all figures stay consi
 |---|---|---|
 | `beam_moments/` | free propagation of centroid and width: intensity heatmap + pgfplots overlay (`beam_moments.tex`, reads the generated `params.tex`) | `python3 figures/beam_moments/make_heatmap.py` (also checks the moment laws numerically) |
 | `mode_converter/` | Beijersbergen pi/2 converter, Blender render + TikZ labels | `blender -b figures/mode_converter/mode_converter.blend -P figures/mode_converter/render.py` (after physics changes, first run `update_slices.py` the same way) |
+| `gaussian_beam/` | freely propagating Gaussian: intensity heatmap + pgfplots overlay with w(z), w_0, z_R, wavefronts (curvature exaggerated) and a Gouy-phase panel (`gaussian_beam.tex`, reads the generated `params.tex`) | `.venv/bin/python figures/gaussian_beam/make_heatmap.py` (also checks the closed form, Δx² = w²/4 and the Gouy phase numerically) |
